@@ -6,12 +6,12 @@ MAYAN_EPOCH <- -1137142 # fixed_from_jd(584283) # August 11, -3113
 
 fixed_from_mayan_long_count <- function(count) {
   count <- as.data.frame(count) |> as.matrix()
-  MAYAN_EPOCH + from_radix(count, c(20, 20, 18, 20))
+  MAYAN_EPOCH + from_radix(count, c(20, 18, 20, 20))
 }
 
 mayan_long_count_from_fixed <- function(date) {
   date <- vec_data(date) - MAYAN_EPOCH
-  out <- to_radix(date, c(20, 20, 18, 20))
+  out <- to_radix(date, c(20, 18, 20, 20))
   list(
     baktun = out[, 1],
     katun = out[, 2],
@@ -25,11 +25,11 @@ validate_mayan_long_count <- function(date) {
   if (any(date$kin < 0 | date$kin > 19)) {
     stop("kin must be between 0 and 19")
   }
-  if (any(date$uinal < 0 | date$uinal > 19)) {
-    stop("uinal must be between 0 and 19")
+  if (any(date$uinal < 0 | date$uinal > 17)) {
+    stop("uinal must be between 0 and 17")
   }
-  if (any(date$tun < 0 | date$tun > 17)) {
-    stop("tun must be between 0 and 17")
+  if (any(date$tun < 0 | date$tun > 19)) {
+    stop("tun must be between 0 and 19")
   }
   if (any(date$katun < 0 | date$katun > 19)) {
     stop("katun must be between 0 and 19")
