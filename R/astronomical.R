@@ -243,15 +243,3 @@ jewish_dusk <- function(date, loc) {
 jewish_sabbath_ends <- function(date, loc) {
   dusk(date, loc, rep(angle(7, 5, 0), length(date)))
 }
-
-daytime_temporal_hour <- function(date, loc) {
-  sunrise_time <- sunrise(date, loc)
-  sunset_time <- sunset(date, loc)
-  (sunset_time - sunrise_time) / 12
-}
-
-nighttime_temporal_hour <- function(date, loc) {
-  next_sunrise <- sunrise(date + 1, loc)
-  sunset_time <- sunset(date, loc)
-  (next_sunrise - sunset_time) / 12
-}
