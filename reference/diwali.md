@@ -45,13 +45,13 @@ A vector of dates on the Gregorian calendar
 ``` r
 shiva(2025:2026)
 #> <gregorian[2]>
-#> [1] 2025-Feb-27 2026-Feb-16
+#> [1] 2025-Feb-26 2026-Feb-15
 hindu_lunar_new_year(2025:2026)
 #> <gregorian[2]>
 #> [1] 2025-Mar-30 2026-Mar-19
 rama(2025:2026)
 #> <gregorian[2]>
-#> [1] 2025-Apr-06 2026-Mar-27
+#> [1] 2025-Apr-06 2026-Mar-26
 mesha_sankranti(2025:2026)
 #> <gregorian[2]>
 #> [1] 2025-Apr-14 2026-Apr-14
