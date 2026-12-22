@@ -11,3 +11,18 @@ test_that("tibetan", {
     gregorian_date(2025:2026, 2, c(28, 18))
   )
 })
+
+test_that("tibetan month names", {
+  # Saga Dawa
+  expect_equal(
+    format(as_tibetan(gregorian_date(2026, 5, 31))),
+    "2153-saga-15"
+  )
+  # Losar
+  expect_equal(format(as_tibetan(losar(2153))), "2153-mchu-1")
+  # Last month
+  expect_equal(
+    format(tibetan_date(2153, 12, FALSE, 1, FALSE)),
+    "2153-rgyal-1"
+  )
+})

@@ -72,6 +72,7 @@ format_tibetan <- function(date) {
   format_date(
     date,
     month_name = c(
+      "mchu",
       "dbo",
       "nagpa",
       "saga",
@@ -82,8 +83,7 @@ format_tibetan <- function(date) {
       "thask",
       "smind",
       "mgo",
-      "rgyal",
-      "mchu"
+      "rgyal"
     )
   )
 }
