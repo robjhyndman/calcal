@@ -1,5 +1,11 @@
 # calcal (development version)
 
+* `as_chinese()` and `chinese_new_year()` no longer fail when given dates both before and after 1929 (#28).
+* Tibetan month names were off by one; month 1 is now "mchu" (#29).
+* Mayan long count dates used the wrong place values for tun and uinal, so most conversions were wrong. `mayan_date()` now allows uinal 0-17 and tun 0-19 (#30).
+* `shiva()` and `rama()` were often a day late (#31).
+* `astronomical_easter()` now returns a date for every year given, not just the first (#32).
+
 # calcal 1.0.4
 * Fixed test
 
