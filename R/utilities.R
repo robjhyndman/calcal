@@ -97,6 +97,7 @@ invert_angular <- function(f, y, a, b) {
   # Default precision is 0.00001
   # Bisection search
   lst <- vctrs::vec_cast_common(y = y, a = a, b = b)
+  lst <- vctrs::vec_recycle_common(!!!lst)
   output <- rep(NA_real_, length(lst$y))
   epsilon <- 1 / 100000
   miss <- is.na(lst$y) | is.na(lst$a) | is.na(lst$b)
