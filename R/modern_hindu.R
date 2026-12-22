@@ -906,30 +906,32 @@ standard_from_sundial <- function(tee, location) {
 
   # Calculate standard time based on temporal hours
   out <- rep(NA_real_, length(date))
-  sunrise_today <- sunrise(date, location)
-  sunset_today <- sunset(date, location)
-  sunset_yesterday <- sunset(date - 1, location)
+  sunrise_today <- date + hr(sunrise(date, location))
+  sunset_today <- date + hr(sunset(date, location))
+  sunset_yesterday <- date - 1 + hr(sunset(date - 1, location))
   if (any(daytime)) {
-    out[daytime] <- sunrise_today + (hour[daytime] - 6) * h[daytime]
+    out[daytime] <- sunrise_today[daytime] +
+      (hour[daytime] - 6) * h[daytime]
   }
   if (any(early_morning)) {
-    out[early_morning] <- sunset_yesterday +
+    out[early_morning] <- sunset_yesterday[early_morning] +
       (hour[early_morning] + 6) * h[early_morning]
   }
   if (any(evening)) {
-    out[evening] <- sunset_today + (hour[evening] - 18) * h[evening]
+    out[evening] <- sunset_today[evening] +
+      (hour[evening] - 18) * h[evening]
   }
   return(out)
 }
 
 daytime_temporal_hour <- function(date, location) {
-  # Length of daytime temporal hour on fixed date at location.
-  (sunset(date, location) - sunrise(date, location)) / 12
+  # Length of daytime temporal hour (in days) on fixed date at location.
+  hr((sunset(date, location) - sunrise(date, location)) %% 24) / 12
 }
 
 nighttime_temporal_hour <- function(date, location) {
-  # Length of nighttime temporal hour on fixed date at location.
-  (sunrise(date + 1, location) - sunset(date, location)) / 12
+  # Length of nighttime temporal hour (in days) on fixed date at location.
+  hr((sunrise(date + 1, location) - sunset(date, location)) %% 24) / 12
 }
 
 sidereal_solar_longitude <- function(tee) {

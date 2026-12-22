@@ -39,19 +39,13 @@ test_that("hindu_holidays", {
         2
     )
   )
-  expect_true(
-    # Get within 1 day for Shiva
-    all(
-      abs(
-        shiva(2024:2026) -
-          gregorian_date(2024:2026, c(3, 2, 2), c(9, 26, 16))
-      ) <=
-        1
-    )
+  expect_equal(
+    shiva(2024:2027),
+    gregorian_date(2024:2027, c(3, 2, 2, 3), c(8, 26, 15, 6))
   )
   expect_equal(
-    rama(2024:2026),
-    gregorian_date(2024:2026, c(4, 4, 3), c(17, 6, 27))
+    rama(2023:2027),
+    gregorian_date(2023:2027, c(3, 4, 4, 3, 4), c(30, 17, 6, 26, 15))
   )
   expect_equal(
     mesha_sankranti(c(2000, 2025:2026)),
@@ -64,6 +58,41 @@ test_that("hindu_holidays", {
   expect_equal(
     hindu_lunar_new_year(2024:2026),
     gregorian_date(2024:2026, c(4, 3, 3), c(9, 30, 19))
+  )
+})
+
+test_that("temporal hours", {
+  date <- vec_data(gregorian_date(2025, c(3, 6, 12), c(20, 21, 21)))
+  # Reykjavik has sunset after midnight in June
+  for (loc in list(UJJAIN, location(64.15, -21.94, 0, 0))) {
+    day <- daytime_temporal_hour(date, loc)
+    night <- nighttime_temporal_hour(date, loc)
+    expect_true(all(day > 0 & night > 0))
+    expect_equal(day[1], 1 / 24, tolerance = 0.05)
+    expect_equal(night[1], 1 / 24, tolerance = 0.05)
+    expect_equal(12 * (day + night), rep(1, 3), tolerance = 0.01)
+  }
+  # No sunrise or sunset
+  polar <- location(82.3, -62.19, 0, -5)
+  expect_true(is.na(daytime_temporal_hour(date[3], polar)))
+  expect_true(is.na(nighttime_temporal_hour(date[3], polar)))
+})
+
+test_that("standard_from_sundial", {
+  date <- vec_data(gregorian_date(2025, 1, 1))
+  rise <- date + as.numeric(sunrise(date + 0:1, UJJAIN)) / 24 + 0:1
+  set <- date + as.numeric(sunset(date + -1:0, UJJAIN)) / 24 + -1:0
+  expect_equal(
+    standard_from_sundial(date + c(0, 6, 12, 18, 24) / 24, UJJAIN) - date,
+    c(
+      mean(c(set[1], rise[1])),
+      rise[1],
+      mean(c(rise[1], set[2])),
+      set[2],
+      mean(c(set[2], rise[2]))
+    ) -
+      date,
+    tolerance = 1e-6
   )
 })
 
