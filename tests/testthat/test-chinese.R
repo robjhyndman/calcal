@@ -49,3 +49,20 @@ test_that("vietnamese", {
     gregorian_date(2025, 6, 1:10) |> vctrs::vec_data()
   )
 })
+
+test_that("chinese dates before and after 1929", {
+  dates <- gregorian_date(c(1920, 2020), 1, 1)
+  expect_equal(
+    as_chinese(dates),
+    c(as_chinese(dates[1]), as_chinese(dates[2]))
+  )
+  # Hong Kong Observatory conversion tables
+  expect_equal(
+    as_chinese(dates),
+    chinese_date(c(76, 78), c(56, 36), c(11, 12), FALSE, c(11, 7))
+  )
+  expect_equal(
+    chinese_new_year(1927:1931),
+    do.call(c, lapply(1927:1931, chinese_new_year))
+  )
+})

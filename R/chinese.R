@@ -338,7 +338,7 @@ chinese_location <- function(date) {
   )
   before_1929 <- tee < 704188 # gregorian_date(1929,1,1) |> vec_data()
   if (any(before_1929)) {
-    field(out[before_1929], "zone") <- rep(1397 / 180, length(tee))
+    field(out, "zone")[before_1929] <- 1397 / 180
   }
   out
 }
