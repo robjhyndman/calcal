@@ -37,7 +37,15 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="calcal-development-version">calcal (development version)<a class="anchor" aria-label="anchor" href="#calcal-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/chinese.html">as_chinese()</a></code> and <code><a href="../reference/chinese_new_year.html">chinese_new_year()</a></code> no longer fail when given dates both before and after 1929 (<a href="https://github.com/robjhyndman/calcal/issues/28" class="external-link">#28</a>).</li>
+<li>Tibetan month names were off by one; month 1 is now “mchu” (<a href="https://github.com/robjhyndman/calcal/issues/29" class="external-link">#29</a>).</li>
+<li>Mayan long count dates used the wrong place values for tun and uinal, so most conversions were wrong. <code><a href="../reference/mayan_date.html">mayan_date()</a></code> now allows uinal 0-17 and tun 0-19 (<a href="https://github.com/robjhyndman/calcal/issues/30" class="external-link">#30</a>).</li>
+<li>
+<code><a href="../reference/diwali.html">shiva()</a></code> and <code><a href="../reference/diwali.html">rama()</a></code> were often a day late (<a href="https://github.com/robjhyndman/calcal/issues/31" class="external-link">#31</a>).</li>
+<li>
+<code><a href="../reference/christian.html">astronomical_easter()</a></code> now returns a date for every year given, not just the first (<a href="https://github.com/robjhyndman/calcal/issues/32" class="external-link">#32</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.4" id="calcal-104">calcal 1.0.4<a class="anchor" aria-label="anchor" href="#calcal-104"></a></h2><p class="text-muted">CRAN release: 2026-02-28</p>
 <ul><li>Fixed test</li>
