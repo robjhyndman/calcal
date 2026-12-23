@@ -28,7 +28,20 @@ test_that("hindu_lunar", {
   )
 })
 
+test_that("hindu_lunar round trip", {
+  # Includes leap months, leap days and expunged days
+  rd <- 738521:739616
+  h <- cal_hindu_lunar$from_rd(rd)
+  expect_true(any(h$leap_day) & any(h$leap_month))
+  expect_equal(cal_hindu_lunar$to_rd(h), rd)
+})
+
 test_that("hindu_holidays", {
+  # Compare with Calendrica 4.0
+  expect_equal(
+    diwali(c(1910, 1972, 2034, 2097)),
+    gregorian_date(c(1910, 1972, 2034, 2097), 11, c(2, 6, 11, 4))
+  )
   expect_true(
     # Get within 2 days for Diwali
     all(

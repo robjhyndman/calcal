@@ -84,17 +84,17 @@ fixed_from_hindu_lunar <- function(l_date) {
       15
     )
 
-  date <- floor(tau)
+  date <- floor(tau) - 1
   hs[!miss] <- hindu_lunar_day_from_moment(hindu_sunrise(date[!miss]))
-  hsrange <- c(l_date$day, amod(l_date$day + 1, 30))
-  j <- !(hs %in% hsrange) & !miss
+  next_day <- amod(l_date$day + 1, 30)
+  j <- !(hs == l_date$day | hs == next_day) & !miss
   while (any(j)) {
     date[j] <- date[j] + 1
     hs[j] <- hindu_lunar_day_from_moment(hindu_sunrise(date[j]))
-    j <- !(hs %in% hsrange) & !miss
+    j <- !(hs == l_date$day | hs == next_day) & !miss
   }
 
-  date # + as.numeric(l_date$leap_day)
+  date + as.numeric(l_date$leap_day)
 }
 
 # Convert from fixed date to Hindu solar
