@@ -13,6 +13,7 @@
 - `mayan_year_bearer()` gives the name of the first day of the Mayan year.
 - New Aztec Xihuitl, Tonalpohualli and calendar round calendars: `aztec_xihuitl_date()`, `aztec_tonalpohualli_date()`, `aztec_round_date()`, and the corresponding `as_` and `cal_` objects.
 - `aztec_xiuhmolpilli()` gives the names of Aztec years.
+- New Akan calendar: `akan_date()`, `as_akan()` and `cal_akan`.
 - `balinese_date()` has a new argument `on_or_before`, giving a reference date used to choose between repeated dates.
 - `hindu_lunar_date()` is now exported.
 - `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar.

@@ -1,5 +1,6 @@
 test_that("empty dates", {
   expect_no_error(afrench_date())
+  expect_no_error(akan_date())
   expect_no_error(apersian_date())
   expect_no_error(armenian_date())
   expect_no_error(aztec_round_date())

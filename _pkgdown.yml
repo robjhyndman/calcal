@@ -45,6 +45,10 @@ reference:
     contents:
       - babylonian_date
       - as_babylonian
+  - title: Akan calendar
+    contents:
+      - akan_date
+      - as_akan
   - title: Aztec calendars
     contents:
       - aztec_xihuitl_date
