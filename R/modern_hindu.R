@@ -486,7 +486,7 @@ hindu_sunset <- function(date) {
 
 # New moon before
 hindu_new_moon_before <- function(tee) {
-  varepsilon <- 2^(-1000)
+  varepsilon <- 2^(-25) # About 3 ms, close to the limit of double precision
   tau <- tee - (1 / deg(360)) * hindu_lunar_phase(tee) * HINDU_SYNODIC_MONTH
 
   binary_search(
@@ -496,8 +496,8 @@ hindu_new_moon_before <- function(tee) {
       hindu_lunar_phase(x) < deg(180)
     },
     function(lo, hi) {
-      hindu_zodiac(lo) == hindu_zodiac(hi)
-    } # {(hi - lo) < varepsilon}
+      hindu_zodiac(lo) == hindu_zodiac(hi) | (hi - lo) < varepsilon
+    }
   )
 }
 
