@@ -26,3 +26,10 @@ test_that("tibetan month names", {
     "2153-rgyal-1"
   )
 })
+
+test_that("tibetan validation", {
+  rd <- 738500:739600
+  expect_equal(vec_data(as_date(cal_tibetan$from_rd(rd), cal_tibetan)), rd)
+  expect_error(tibetan_date(2150, 13, FALSE, 1, FALSE), "between 1 and 12")
+  expect_error(tibetan_date(2150, 1, FALSE, 31, FALSE), "between 1 and 30")
+})

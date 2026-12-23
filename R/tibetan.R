@@ -30,22 +30,31 @@ tibetan_from_fixed <- function(date) {
   # Tibetan lunar date corresponding to fixed date
   cap_Y <- 365 + 4975 / 18382 # Average Tibetan year
   years <- ceiling((date - TIBETAN_ENOCH) / cap_Y)
-  miss <- is.na(date)
+  # The searches use days and months that may not exist
+  to_rd <- function(year, month, leap_month, day, leap_day) {
+    fixed_from_tibetan(list(
+      year = year,
+      month = month,
+      leap_month = leap_month,
+      day = day,
+      leap_day = leap_day
+    ))
+  }
   # Search for year
   year0 <- final_value(years, function(y) {
-    date >= vec_data(tibetan_date(y, 1, FALSE, 1, FALSE))
+    date >= to_rd(y, 1, FALSE, 1, FALSE)
   })
   # Search for month
   month0 <- final_value(rep(1, length(date)), function(m) {
-    date >= vec_data(tibetan_date(year0, m, FALSE, 1, FALSE))
+    date >= to_rd(year0, m, FALSE, 1, FALSE)
   })
 
   # Estimated day
-  est <- date - vec_data(tibetan_date(year0, month0, FALSE, 1, FALSE))
+  est <- date - to_rd(year0, month0, FALSE, 1, FALSE)
 
   # Search for day
   day0 <- final_value(est - 2, function(d) {
-    date >= vec_data(tibetan_date(year0, month0, FALSE, d, FALSE))
+    date >= to_rd(year0, month0, FALSE, d, FALSE)
   })
 
   leap_month <- day0 > 30
@@ -56,8 +65,7 @@ tibetan_from_fixed <- function(date) {
   case1 <- day > day0 & month0 == 1
   case2 <- leap_month & month0 == 12
   year <- year0 - case1 + case2
-  leap_day <- (date ==
-    vec_data(tibetan_date(year, month, leap_month, day, TRUE)))
+  leap_day <- (date == to_rd(year, month, leap_month, day, TRUE))
 
   list(
     year = year,
@@ -89,13 +97,12 @@ format_tibetan <- function(date) {
 }
 
 validate_tibetan <- function(date) {
-  # Validation causes errors because some calculations use invalid dates
-  #  if (any(date$month < 0 | date$month > 13)) {
-  #    stop("Month must be between 1 and 12")
-  #  }
-  #  if (any(date$day < 1 | date$day > 30)) {
-  #    stop("Day must be between 1 and 30")
-  #  }
+  if (any(date$month < 1 | date$month > 12)) {
+    stop("Month must be between 1 and 12")
+  }
+  if (any(date$day < 1 | date$day > 30)) {
+    stop("Day must be between 1 and 30")
+  }
 }
 
 #' @rdname new_calendar
