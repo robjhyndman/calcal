@@ -5,6 +5,7 @@
 * Mayan long count dates used the wrong place values for tun and uinal, so most conversions were wrong. `mayan_date()` now allows uinal 0-17 and tun 0-19 (#30).
 * `shiva()` and `rama()` were often a day late (#31).
 * `astronomical_easter()` now returns a date for every year given, not just the first (#32).
+* `mawlid()` used the wrong month, so was about a month early.
 
 # calcal 1.0.4
 * Fixed test

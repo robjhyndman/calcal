@@ -18,7 +18,7 @@ test_that("islamic", {
   )
   expect_equal(
     mawlid(2025:2026),
-    as_gregorian(c("2025-08-07", "2026-07-28"))
+    as_gregorian(c("2025-09-05", "2026-08-26"))
   )
   expect_equal(
     ramadan(2025:2026),

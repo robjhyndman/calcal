@@ -149,7 +149,7 @@ islamic_new_year <- function(year) {
 #' @rdname islamic_holidays
 #' @export
 mawlid <- function(year) {
-  as_gregorian(islamic_in_gregorian(2, 12, year))
+  as_gregorian(islamic_in_gregorian(3, 12, year))
 }
 
 #' @rdname islamic_holidays
