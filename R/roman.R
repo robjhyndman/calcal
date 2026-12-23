@@ -15,21 +15,36 @@ validate_roman <- function(date) {
   if (any(date$event < 1 | date$event > 3, na.rm = TRUE)) {
     stop("`event` must be between 1 and 3")
   }
-  if (any(date$leap_day)) {
-    # Check the date is really a leap day
-    if (
-      any(
-        date$month[date$leap_day] != 3 |
-          date$event[date$leap_day] != KALENDS |
-          date$count[date$leap_day] != 6
-      )
-    ) {
-      stop("`leap_day` must be a leap day (6 Kalends March)")
-    }
+  # Granularities are converted to integers before validation
+  leap_day <- as.logical(date$leap_day)
+  if (
+    any(
+      leap_day &
+        (date$month != MARCH | date$event != KALENDS | date$count != 6),
+      na.rm = TRUE
+    )
+  ) {
+    stop("`leap_day` must be a leap day (6 Kalends March)")
   }
-  # if (any(count < 1 | count > 19, na.rm = TRUE)) {
-  #  stop("`count` must be between 1 and 19")
-  # }
+  if (any(leap_day & !julian_leap_year(date$year), na.rm = TRUE)) {
+    stop("`leap_day` can only be used in leap years")
+  }
+  # Largest count for each event. Kalends are counted from after the Ides of
+  # the previous month
+  prior_month <- amod(date$month - 1, 12)
+  max_kalends <- c(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)[
+    prior_month
+  ] -
+    ides_of_month(prior_month) +
+    1
+  max_count <- ifelse(
+    date$event == KALENDS,
+    max_kalends,
+    ifelse(date$event == NONES, nones_of_month(date$month) - 1, 8)
+  )
+  if (any(date$count < 1 | date$count > max_count, na.rm = TRUE)) {
+    stop("`count` is outside the range allowed for this month and event")
+  }
 }
 
 format_roman <- function(x, ...) {

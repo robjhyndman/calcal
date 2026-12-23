@@ -29,6 +29,7 @@
 * Vectors containing only missing dates now work for all calendars.
 * `hindu_lunar_date()` is now exported.
 * Impossible dates that were previously converted to a different date now give an error. This affects the ISO, Roman, Coptic, Ethiopic, Islamic, observational Islamic, Saudi, Persian, Bahá'í, French, Tibetan and Julian calendars.
+* Vectors of Roman dates can now include both leap days and other days.
 
 # calcal 1.0.4
 * Fixed test
