@@ -55,9 +55,12 @@ validate_french <- function(date) {
   if (any(date$day < 1 | date$day > 30)) {
     stop("Day must be between 1 and 30")
   }
-  leap_years <- TRUE
   if (any(date$month == 13 & date$day > 6)) {
     stop("13th month can only have 5 or 6 days")
+  }
+  day6 <- date$month == 13 & date$day == 6
+  if (any(day6) && any(!french_leap_year(date$year[day6]))) {
+    stop("13th month can only have 5 days in non-leap years")
   }
 }
 validate_afrench <- function(date) {
