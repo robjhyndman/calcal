@@ -387,10 +387,17 @@ early_month_p <- function(date, location) {
   # start early.
   start <- phasis_on_or_before(date, location)
   prev <- start - 15
+  prev_length <- month_length(prev, location)
 
-  ((date - start) >= 30) |
-    (month_length(prev, location) > 30) |
-    ((month_length(prev, location) == 30) & early_month_p(prev, location))
+  early <- (date - start) >= 30 | prev_length > 30
+  j <- which(!early & prev_length == 30)
+  if (length(j) > 0L) {
+    if (length(location) > 1L) {
+      location <- location[j]
+    }
+    early[j] <- early_month_p(prev[j], location)
+  }
+  early
 }
 
 

@@ -138,3 +138,12 @@ test_that("solar altitude and arc of vision", {
     c(77.0037831084754, 0.5487005074937201)
   )
 })
+
+test_that("months forced to start early", {
+  # Values from the Lisp code
+  expect_equal(
+    early_month_p(736100 + 10 * 0:5, location(60, 0, 0, 0)),
+    c(FALSE, FALSE, FALSE, TRUE, TRUE, TRUE)
+  )
+  expect_false(any(early_month_p(738900 + 29 * 0:5, HEBREW_LOCATION)))
+})
