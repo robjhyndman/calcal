@@ -210,6 +210,13 @@ server <- function(input, output, session) {
     )
   })
 
+  # The date defaults to today in the user's time zone, unlike Sys.Date()
+  observe(updateNumericInput(
+    inputId = "year",
+    value = as.integer(format(input$date, "%Y"))
+  )) |>
+    bindEvent(req(input$date))
+
   output$timeline <- renderPlot(
     {
       validate(
