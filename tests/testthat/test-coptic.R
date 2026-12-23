@@ -25,3 +25,8 @@ test_that("coptic and ethiopic validation", {
     expect_error(new(1739:1740, 13, 6), "13th month")
   }
 })
+
+test_that("coptic months have distinct abbreviations", {
+  expect_match(format(coptic_date(1741, c(2, 10), 1)), "Paop|Paon")
+  expect_length(unique(format(coptic_date(1741, 1:13, 1))), 13)
+})

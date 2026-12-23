@@ -42,7 +42,7 @@ format_coptic <- function(date) {
     date,
     month_name = c(
       "Tho",
-      "Pao",
+      "Paop",
       "Ath",
       "Koi",
       "Tob",
@@ -50,7 +50,7 @@ format_coptic <- function(date) {
       "Parem",
       "Parm",
       "Pash",
-      "Pao",
+      "Paon",
       "Epep",
       "Mes",
       "Epa"

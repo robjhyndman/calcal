@@ -35,6 +35,7 @@
 * Converting a fractional day number before day 0 to a date now gives the day it is in, not the following day.
 * The error for Hebrew dates with too many months now lists the invalid years, not the valid ones.
 * Corrected the spelling of Icelandic weekdays.
+* The Coptic months Paope and Paone are now abbreviated as "Paop" and "Paon", rather than both being "Pao".
 
 # calcal 1.0.4
 * Fixed test
