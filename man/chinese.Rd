@@ -84,7 +84,7 @@ tibble::tibble(
   gregorian = gregorian_date(2025, 1, 1) + 0:364,
   chinese = as_chinese(gregorian)
 )
-as_gregorian(chinese_date(78, 41, 12, FALSE, 3:30))
+as_gregorian(chinese_date(78, 41, 12, FALSE, 3:29))
 as_chinese(gregorian_date(2025, 1, 1:28))
 as_chinese("2016-01-01")
 as_chinese(Sys.Date())

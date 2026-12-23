@@ -7,26 +7,33 @@ CHINESE_MONTH_NAME_EPOCH <- 57
 CHINESE_DAY_NAME_EPOCH <- 45
 
 validate_chinese <- function(date) {
-  if (any(date$year < 1 | date$year > 60)) {
-    stop(
-      "year must be between 1 and 60 in the Chinese sexagenary cycle calendar"
-    )
-  }
-  if (any(date$month < 1 | date$month > 12)) {
-    stop("month must be between 1 and 12")
-  }
-  if (any(date$day < 1 | date$day > 30)) {
-    stop("day must be between 1 and 30")
-  }
+  validate_asian(date, chinese_from_fixed, fixed_from_chinese)
+}
+
+validate_japanese <- function(date) {
+  validate_asian(date, japanese_from_fixed, fixed_from_japanese)
 }
 
 validate_korean <- function(date) {
+  validate_asian(date, korean_from_fixed, fixed_from_korean)
+}
+
+validate_vietnamese <- function(date) {
+  validate_asian(date, vietnamese_from_fixed, fixed_from_vietnamese)
+}
+
+validate_asian <- function(date, from_rd, to_rd) {
+  # Korean years are not in cycles
+  if (!is.null(date$cycle) && any(date$year < 1 | date$year > 60)) {
+    stop("year must be between 1 and 60 in the sexagenary cycle")
+  }
   if (any(date$month < 1 | date$month > 12)) {
     stop("month must be between 1 and 12")
   }
   if (any(date$day < 1 | date$day > 30)) {
     stop("day must be between 1 and 30")
   }
+  validate_exists(date, date$day == 30 | date$leap_month == 1, from_rd, to_rd)
 }
 
 asian_from_fixed <- function(date, locfn) {
@@ -166,7 +173,7 @@ cal_japanese <- new_calendar(
   name = "japanese",
   short_name = "Jap",
   granularities = c("cycle", "year", "month", "leap_month", "day"),
-  validate_granularities = validate_chinese,
+  validate_granularities = validate_japanese,
   format = format_date,
   from_rd = japanese_from_fixed,
   to_rd = fixed_from_japanese
@@ -192,7 +199,7 @@ cal_vietnamese <- new_calendar(
   name = "vietnamese",
   short_name = "Viet",
   granularities = c("cycle", "year", "month", "leap_month", "day"),
-  validate_granularities = validate_chinese,
+  validate_granularities = validate_vietnamese,
   format = format_date,
   from_rd = vietnamese_from_fixed,
   to_rd = fixed_from_vietnamese
@@ -225,7 +232,7 @@ cal_vietnamese <- new_calendar(
 #'   gregorian = gregorian_date(2025, 1, 1) + 0:364,
 #'   chinese = as_chinese(gregorian)
 #' )
-#' as_gregorian(chinese_date(78, 41, 12, FALSE, 3:30))
+#' as_gregorian(chinese_date(78, 41, 12, FALSE, 3:29))
 #' as_chinese(gregorian_date(2025, 1, 1:28))
 #' as_chinese("2016-01-01")
 #' as_chinese(Sys.Date())

@@ -121,3 +121,20 @@ test_that("korean years before 0", {
   expect_equal(cal_korean$from_rd(rd)$year, c(-257, -131, -7))
   expect_equal(cal_korean$to_rd(cal_korean$from_rd(rd)), rd)
 })
+
+test_that("chinese, japanese, korean and vietnamese validation", {
+  # Month 6 was repeated in 2025, and month 12 of 2024 had 29 days
+  for (cal in list(cal_chinese, cal_japanese, cal_korean, cal_vietnamese)) {
+    rd <- 739200:739900
+    parts <- cal$from_rd(rd)
+    expect_equal(vec_data(as_date(parts, cal)), rd)
+    short <- which(parts$day == 29 & c(diff(parts$day) < 0, FALSE))[1]
+    bad <- lapply(parts, `[`, short)
+    bad$day <- 30
+    expect_error(as_date(bad, cal), "does not exist")
+  }
+  expect_no_error(chinese_date(78, 42, 6, TRUE, 1))
+  expect_error(chinese_date(78, 42, 5, TRUE, 1), "does not exist")
+  expect_error(korean_date(4358, 5, TRUE, 1), "does not exist")
+  expect_error(chinese_date(78, 61, 5, FALSE, 1), "between 1 and 60")
+})

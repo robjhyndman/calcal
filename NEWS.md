@@ -28,7 +28,7 @@
 * Times are no longer shown with 60 seconds, and `as_time_of_day()` no longer fails for some exact times.
 * Vectors containing only missing dates now work for all calendars.
 * `hindu_lunar_date()` is now exported.
-* Impossible dates that were previously converted to a different date now give an error. This affects the ISO, Roman, Coptic, Ethiopic, Islamic, observational Islamic, Saudi, Babylonian, Persian, Bahá'í, French, Tibetan and Julian calendars.
+* Impossible dates that were previously converted to a different date now give an error. This affects the ISO, Roman, Coptic, Ethiopic, Islamic, observational Islamic, Saudi, Babylonian, Persian, Bahá'í, French, Tibetan, Julian, Chinese, Japanese, Korean and Vietnamese calendars.
 * Vectors of Roman dates can now include both leap days and other days.
 * `ohebrew_date()`, `samaritan_date()` and `babylonian_date()` no longer reject some valid dates.
 * Korean dates in years before 0 were converted to the wrong day.
