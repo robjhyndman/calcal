@@ -36,6 +36,7 @@
 * The error for Hebrew dates with too many months now lists the invalid years, not the valid ones.
 * Corrected the spelling of Icelandic weekdays.
 * The Coptic months Paope and Paone are now abbreviated as "Paop" and "Paon", rather than both being "Pao".
+* A few Tibetan dates before 167 BCE were a month early.
 
 # calcal 1.0.4
 * Fixed test

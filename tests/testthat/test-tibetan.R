@@ -43,7 +43,9 @@ test_that("tibetan dates that do not exist", {
 })
 
 test_that("tibetan lunar months are counted exactly", {
-  # Some dates before 500 BCE were wrong due to rounding error
-  rd <- seq(-400000, -180000, by = 101)
-  expect_equal(cal_tibetan$to_rd(cal_tibetan$from_rd(rd)), rd)
+  # Values from the Lisp code. These were a month early due to rounding error
+  expect_equal(
+    vec_data(tibetan_date(c(-603, -40), c(1, 5), FALSE, 10, FALSE)),
+    c(-266995, -61226)
+  )
 })

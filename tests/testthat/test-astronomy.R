@@ -149,12 +149,13 @@ test_that("months forced to start early", {
 })
 
 test_that("phasis_on_or_after with several locations", {
-  loc <- c(BABYLON, ISLAMIC_LOCATION, HEBREW_LOCATION, ISLAMIC_LOCATION)
-  date <- c(738900, 738900, 738936, 738927)
   # Values from the Lisp code
   expect_equal(
-    phasis_on_or_after(date, loc),
-    c(738928, 738927, 738957, 738927)
+    phasis_on_or_after(
+      c(738900, 739050, 739080),
+      c(ISLAMIC_LOCATION, location(60, 0, 0, 0), location(60, 0, 0, 0))
+    ),
+    c(738927, 739077, 739198)
   )
 })
 
