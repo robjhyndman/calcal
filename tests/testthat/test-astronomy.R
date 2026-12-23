@@ -91,3 +91,8 @@ test_that("vectorized searches give the same results as single searches", {
     expect_equal(cal$to_rd(parts), rd)
   }
 })
+
+test_that("ephemeris_correction has no jumps between 2050 and 2151", {
+  tee <- vec_data(gregorian_date(2045:2155, 7, 1))
+  expect_true(all(abs(diff(ephemeris_correction(tee))) * 86400 < 5))
+})

@@ -39,9 +39,11 @@ ephemeris_correction <- function(tee) {
   y1820 <- (year - 1820) / 100
   result <- (1 / 86400) * poly(y1820, c(-20, 0, 32))
   if (any(case1)) {
+    # The final sign differs from Calendrica 4.0. See item 14 of the errata at
+    # https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf
     result[case1] <- (1 / 86400) *
       (-20 +
-        32 * ((year[case1] - 1820) / 100)^2 +
+        32 * ((year[case1] - 1820) / 100)^2 -
         0.5628 * (2150 - year[case1]))
   }
   if (any(case2)) {
