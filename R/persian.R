@@ -72,14 +72,29 @@ arithmetic_persian_from_fixed <- function(date) {
 }
 
 validate_persian <- function(date) {
+  validate_persian_months(date, persian_leap_year)
+}
+
+validate_apersian <- function(date) {
+  validate_persian_months(date, arithmetic_persian_leap_year)
+}
+
+validate_persian_months <- function(date, leap_year) {
+  if (any(date$year == 0)) {
+    stop("There is no year 0 on the Persian calendar")
+  }
   if (any(date$month < 1 | date$month > 12)) {
     stop("Month must be between 1 and 12")
   }
   if (any(date$day < 1 | date$day > 31)) {
     stop("Day must be between 1 and 31")
   }
-  if (any(date$day == 31 & date$month > 7)) {
-    stop("Only first 7 months can have 31 days")
+  if (any(date$day == 31 & date$month > 6)) {
+    stop("Only first 6 months can have 31 days")
+  }
+  last <- date$month == 12 & date$day == 30
+  if (any(last) && any(!leap_year(date$year[last]))) {
+    stop("Month 12 can only have 30 days in leap years")
   }
 }
 
@@ -123,7 +138,7 @@ cal_apersian <- new_calendar(
   name = "apersian",
   short_name = "APer",
   c("year", "month", "day"),
-  validate_persian,
+  validate_apersian,
   format_persian,
   arithmetic_persian_from_fixed,
   fixed_from_arithmetic_persian
@@ -178,6 +193,11 @@ persian_new_year_on_or_before <- function(date) {
   next_value(floor(approx) - 1, function(day) {
     solar_longitude(midday_in_tehran(day)) <= SPRING + deg(2)
   })
+}
+
+persian_leap_year <- function(p_year) {
+  next_year <- p_year + 1 + (p_year == -1) # No year zero
+  persian_date(next_year, 1, 1) - persian_date(p_year, 1, 1) > 365
 }
 
 arithmetic_persian_leap_year <- function(p_year) {
