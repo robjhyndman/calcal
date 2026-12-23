@@ -25,9 +25,9 @@ test_that("icelandic validation", {
   rd <- 736000:740100
   parts <- cal_icelandic$from_rd(rd)
   expect_equal(vec_data(as_date(parts, cal_icelandic)), rd)
-  # Summer has a leap week in some years
-  long <- unique(parts$year[parts$season == 1 & parts$week == 27])
-  expect_no_error(icelandic_date(long, 1, 27, 4))
+  # Summer has week 28 only in leap years
+  long <- unique(parts$year[parts$season == 1 & parts$week == 28])
+  expect_no_error(icelandic_date(long, 1, 28, 4))
   expect_error(icelandic_date(long[1] + 1, 1, 28, 4), "does not exist")
   expect_error(icelandic_date(long[1] + 1, 1, 28, 0), "does not exist")
 })
