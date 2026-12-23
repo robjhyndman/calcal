@@ -43,6 +43,8 @@
 - [`balinese_date()`](https://pkg.robjhyndman.com/calcal/reference/balinese_date.md)
   gains an `on_or_before` argument, giving a reference date used to
   choose between repeated dates.
+- Balinese dates are now printed using the names of the saptawara,
+  pancawara and wuku (e.g., Buda-Keliwon-Dunggulan).
 - [`hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
   is now exported.
 

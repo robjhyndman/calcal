@@ -81,6 +81,13 @@ as_balinese(date)
 
 A balinese vector object
 
+## Details
+
+Dates are printed in the customary way, giving the names of the day in
+the 7-day week (saptawara), the day in the 5-day week (pancawara), and
+the week within the 210-day cycle (wuku); for example,
+Buda-Keliwon-Dunggulan. These three names identify each of the 210 days.
+
 ## See also
 
 [kajeng_keliwon](https://pkg.robjhyndman.com/calcal/reference/kajeng_keliwon.md)
@@ -91,11 +98,10 @@ A balinese vector object
 gregorian_date(2025, 6, 1:10) |>
   as_balinese()
 #> <balinese[10]>
-#>  [1] TRUE-02-02-03-04-05-01-07-02-00  FALSE-01-03-04-05-06-02-08-03-03
-#>  [3] FALSE-01-01-01-01-01-03-01-04-09 FALSE-01-02-02-02-02-04-02-05-07
-#>  [5] TRUE-02-03-03-03-03-05-03-06-06  FALSE-01-01-04-04-04-06-04-07-01
-#>  [7] TRUE-02-02-01-05-05-07-05-08-08  FALSE-01-03-02-01-06-01-06-09-01
-#>  [9] TRUE-02-01-03-02-01-02-07-01-04  FALSE-01-02-04-03-02-03-08-02-01
+#>  [1] Redite-Wage-Krulut       Soma-Keliwon-Krulut      Anggara-Umanis-Krulut   
+#>  [4] Buda-Paing-Krulut        Wraspati-Pon-Krulut      Sukra-Wage-Krulut       
+#>  [7] Saniscara-Keliwon-Krulut Redite-Umanis-Merakih    Soma-Paing-Merakih      
+#> [10] Anggara-Pon-Merakih     
 balinese_date(0, 1, 1, 1, 3, 1, 1, 5, 7, 3, on_or_before = "2025-12-31") |>
   as_gregorian()
 #> <gregorian[1]>
