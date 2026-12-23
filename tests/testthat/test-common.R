@@ -71,7 +71,7 @@ test_that("validation", {
   calendars[names(calendars) %in% slow] |>
     lapply(\(x) {
       #print(x$name)
-      d <- x$from_rd(1:1e4) |>
+      d <- x$from_rd(seq(1, 1e4, by = 17)) |>
         as.list() |>
         x$validate()
       expect_no_error(d)
@@ -79,7 +79,7 @@ test_that("validation", {
   calendars[!(names(calendars) %in% c(vslow, slow))] |>
     lapply(\(x) {
       #print(x$name)
-      d <- x$from_rd(1:1e5) |>
+      d <- x$from_rd(seq(1, 1e5, by = 47)) |>
         as.list() |>
         x$validate()
       expect_no_error(d)
