@@ -175,3 +175,8 @@ test_that("new moons before and after widely spaced moments", {
   expect_equal(nth_new_moon(n + 1) > tee, c(TRUE, NA, TRUE, TRUE, TRUE))
   expect_equal(new_moon_at_or_after(tee), n + 1)
 })
+
+test_that("moonlag at high latitudes", {
+  # No sunset or moonset
+  expect_true(is.na(moonlag(340770, location(82.93285, -120.6631, 53, -8))))
+})

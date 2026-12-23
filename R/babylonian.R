@@ -138,8 +138,9 @@ moonlag <- function(date, location) {
   # Time between sunset and moonset on date at location
   # Returns NA if there is no sunset on date
   moon <- moonset_moment(date, location)
-  out <- moon - sunset_moment(date, location)
-  out[is.na(moon)] <- hr(24) # Arbitrary
+  sun <- sunset_moment(date, location)
+  out <- moon - sun
+  out[is.na(moon) & !is.na(sun)] <- hr(24) # Arbitrary
   out
 }
 
