@@ -17,6 +17,7 @@
 - `aztec_xiuhmolpilli()` gives the names of Aztec years.
 - New Akan calendar: `akan_date()`, `as_akan()` and `cal_akan`.
 - `balinese_date()` has a new argument `on_or_before`, giving a reference date used to choose between repeated dates.
+- New Jewish holidays and special days: `yom_ha_zikkaron()`, `sh_ela()` and `birkath_ha_hama()`.
 - `hindu_lunar_date()` is now exported.
 - `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar.
 

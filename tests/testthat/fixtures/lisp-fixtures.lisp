@@ -156,6 +156,8 @@
     (rosh_hashanah ,(lambda (y) (hebrew-in-gregorian 7 1 y)))
     (sukkot ,(lambda (y) (hebrew-in-gregorian 7 15 y)))
     (shavuot ,(lambda (y) (hebrew-in-gregorian 3 6 y)))
+    (yom_ha_zikkaron yom-ha-zikkaron) (sh_ela sh-ela)
+    (birkath_ha_hama birkath-ha-hama)
     (mawlid mawlid) (islamic_new_year ,(islamic 1 1))
     (ramadan ,(islamic 9 1)) (eid_al_fitr ,(islamic 10 1))
     (eid_al_adha ,(islamic 12 10))

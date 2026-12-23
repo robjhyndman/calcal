@@ -10,6 +10,9 @@
 \alias{rosh_hashanah}
 \alias{sukkot}
 \alias{shavuot}
+\alias{yom_ha_zikkaron}
+\alias{sh_ela}
+\alias{birkath_ha_hama}
 \title{Jewish Holidays}
 \usage{
 yom_kippur(year)
@@ -29,6 +32,12 @@ rosh_hashanah(year)
 sukkot(year)
 
 shavuot(year)
+
+yom_ha_zikkaron(year)
+
+sh_ela(year)
+
+birkath_ha_hama(year)
 }
 \arguments{
 \item{year}{A numeric vector of Gregorian years}
@@ -37,7 +46,19 @@ shavuot(year)
 A vector of dates on the Gregorian calendar
 }
 \description{
-Functions to return Gregorian dates for various Jewish holidays
+Functions to return Gregorian dates for various Jewish holidays and special
+days.
+}
+\details{
+Yom ha-Zikkaron is Israel's Memorial Day, usually on 4 Iyyar. The
+rules used since 2004 are applied to all years: it is
+moved to Wednesday if 4 Iyyar is a Thursday or Friday, and to Monday if
+it is a Sunday.
+
+Sh'ela is the day on which prayers for rain begin outside Israel, and
+birkath ha-hama is the blessing of the sun, which occurs once every 28
+years. \code{birkath_ha_hama()} returns dates only for those years in which it
+occurs, so the result may be shorter than \code{year}.
 }
 \examples{
 tibble::tibble(
@@ -52,6 +73,9 @@ tibble::tibble(
   sukkot = sukkot(year),
   hanukkah = hanukkah(year)
 )
+yom_ha_zikkaron(2025:2030)
+sh_ela(2025:2030)
+birkath_ha_hama(2000:2040)
 }
 \seealso{
 \link{hebrew_date}

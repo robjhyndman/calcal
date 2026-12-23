@@ -325,3 +325,17 @@ test_that("yahrzeit", {
     as_gregorian(738969)
   )
 })
+
+test_that("yom ha-zikkaron, sh'ela and birkath ha-hama", {
+  expect_equal(
+    yom_ha_zikkaron(2022:2026),
+    gregorian_date(2022:2026, c(5, 4, 5, 4, 4), c(4, 25, 13, 30, 21))
+  )
+  expect_equal(sh_ela(2022:2024), gregorian_date(2022:2024, 12, c(5, 6, 5)))
+  # Every 28 years
+  expect_equal(
+    birkath_ha_hama(1950:2040),
+    gregorian_date(c(1953, 1981, 2009, 2037), 4, 8)
+  )
+  expect_equal(birkath_ha_hama(2025), gregorian_date())
+})

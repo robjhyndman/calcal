@@ -264,7 +264,18 @@ fixed_from_molad <- function(moon) {
 
 #' Jewish Holidays
 #'
-#' Functions to return Gregorian dates for various Jewish holidays
+#' Functions to return Gregorian dates for various Jewish holidays and special
+#' days.
+#'
+#' Yom ha-Zikkaron is Israel's Memorial Day, usually on 4 Iyyar. The
+#' rules used since 2004 are applied to all years: it is
+#' moved to Wednesday if 4 Iyyar is a Thursday or Friday, and to Monday if
+#' it is a Sunday.
+#'
+#' Sh'ela is the day on which prayers for rain begin outside Israel, and
+#' birkath ha-hama is the blessing of the sun, which occurs once every 28
+#' years. `birkath_ha_hama()` returns dates only for those years in which it
+#' occurs, so the result may be shorter than `year`.
 #'
 #' @param year A numeric vector of Gregorian years
 #' @seealso [hebrew_date]
@@ -282,6 +293,9 @@ fixed_from_molad <- function(moon) {
 #'   sukkot = sukkot(year),
 #'   hanukkah = hanukkah(year)
 #' )
+#' yom_ha_zikkaron(2025:2030)
+#' sh_ela(2025:2030)
+#' birkath_ha_hama(2000:2040)
 #' @rdname jewish
 #' @export
 yom_kippur <- function(year) {
@@ -426,6 +440,29 @@ sukkot <- function(year) {
 #' @export
 shavuot <- function(year) {
   as_gregorian(hebrew_in_gregorian(SIVAN, 6, year))
+}
+
+#' @rdname jewish
+#' @export
+yom_ha_zikkaron <- function(year) {
+  h_year <- year - gregorian_year_from_fixed(HEBREW_EPOCH)
+  iyyar4 <- vec_data(hebrew_date(h_year, IYYAR, 4))
+  dow <- day_of_week_from_fixed(iyyar4)
+  # Wednesday if it falls on Thursday or Friday, and Monday if on Sunday
+  as_gregorian(iyyar4 - (dow == 4) - 2 * (dow == 5) + (dow == 0))
+}
+
+#' @rdname jewish
+#' @export
+sh_ela <- function(year) {
+  as_gregorian(coptic_in_gregorian(3, 26, year))
+}
+
+#' @rdname jewish
+#' @export
+birkath_ha_hama <- function(year) {
+  dates <- coptic_in_gregorian(7, 30, year)
+  as_gregorian(dates[coptic_from_fixed(dates)$year %% 28 == 17])
 }
 
 #' @export
