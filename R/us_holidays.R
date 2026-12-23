@@ -64,6 +64,8 @@ unlucky_fridays <- function(year) {
   ab <- vec_data(gregorian_year_range(year))
   out <- as_gregorian(ab[1]:(ab[2] - 1))
   out[
-    day_of_week(out, numeric = TRUE) == FRIDAY & granularity(out, "day") == 13
+    day_of_week(out, numeric = TRUE) == FRIDAY &
+      granularity(out, "day") == 13 &
+      granularity(out, "year") %in% year
   ]
 }

@@ -22,3 +22,17 @@ test_that("holidays based on the nth weekday work for several years", {
   )
   expect_equal(epiphany(years), gregorian_date(years, 1, c(7, 5, 4)))
 })
+
+test_that("only requested years are returned", {
+  fns <- list(
+    new_moons,
+    full_moons,
+    unlucky_fridays,
+    sacred_wednesdays,
+    kajeng_keliwon,
+    tumpek
+  )
+  for (f in fns) {
+    expect_equal(f(c(2020, 2025)), c(f(2020), f(2025)))
+  }
+})

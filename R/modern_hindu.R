@@ -768,9 +768,10 @@ sacred_wednesdays <- function(year) {
   # TYPE gregorian-year -> list-of-fixed-dates
   # List of Wednesdays in Gregorian year $g-year$
   # that are day 8 of Hindu lunar months.
-  sacred_wednesdays_in_range(
+  out <- sacred_wednesdays_in_range(
     gregorian_year_range(year) |> vec_data()
   )
+  out[granularity(out, "year") %in% year]
 }
 
 sacred_wednesdays_in_range <- function(range) {

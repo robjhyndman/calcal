@@ -668,8 +668,8 @@ moonrise <- function(date, location) {
 new_moons <- function(year) {
   first <- new_moon_at_or_after(vec_data(gregorian_date(min(year), JANUARY, 1)))
   last <- new_moon_before(vec_data(gregorian_date(max(year) + 1, JANUARY, 1)))
-  nm <- nth_new_moon(first:last)
-  as_gregorian(nm)
+  nm <- as_gregorian(nth_new_moon(first:last))
+  nm[granularity(nm, "year") %in% year]
 }
 
 #' @rdname new_moons

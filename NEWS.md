@@ -21,6 +21,7 @@
 * Astronomical calculations for 2051-2150 were up to two minutes out, due to an error in the original code that is corrected in the [published errata](https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf).
 * Korean dates before April 1908 now use local time in Seoul.
 * Observational Hebrew years sometimes started a month early.
+* `new_moons()`, `unlucky_fridays()` and `sacred_wednesdays()` now only return dates in the requested years.
 
 # calcal 1.0.4
 * Fixed test
