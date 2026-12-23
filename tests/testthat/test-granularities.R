@@ -13,3 +13,27 @@ test_that("granularities", {
   )
   expect_equal(granularity(as_roman(date), "count"), 18:12)
 })
+
+test_that("day_of_year and days_remaining", {
+  # First and last days of years
+  limits <- list(
+    list(hebrew_date(5785, 7, 1), hebrew_date(5785, 6, 29)),
+    list(as_chinese("2025-01-29"), as_chinese("2026-02-16")),
+    list(icelandic_date(2025, 1, 1, 4), icelandic_date(2025, 2, 26, 3)),
+    list(as_bahai("2025-03-21"), as_bahai("2026-03-20")),
+    list(as_islamic("2025-06-27"), as_islamic("2026-06-16")),
+    list(as_iso("2024-12-30"), as_iso("2025-12-28")),
+    # No year 0
+    list(julian_date(-1, 1, 1), julian_date(-1, 12, 31))
+  )
+  for (x in limits) {
+    expect_equal(day_of_year(x[[1]]), 1)
+    expect_equal(days_remaining(x[[2]]), 0)
+    expect_equal(day_of_year(x[[2]]), days_remaining(x[[1]]) + 1)
+    expect_equal(day_of_year(x[[2]]), as.numeric(x[[2]] - x[[1]]) + 1)
+  }
+  expect_equal(day_of_year(as_gregorian(c("2024-12-31", NA))), c(366, NA))
+  expect_equal(day_of_year(gregorian_date()), numeric())
+  expect_error(day_of_year(as_roman("2025-01-01")), "Roman")
+  expect_error(day_of_year(as_mayan("2025-01-01")), "years")
+})

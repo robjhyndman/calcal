@@ -42,6 +42,8 @@ Compute days, weeks, or months from a vector of dates. These work for Gregorian
 dates, and for some other calendars where it makes sense. In particular, \code{day_of_week}
 has been implemented for many calendars that contain the concept of a week. Similarly,
 \code{day_of_month}, \code{day_of_year} and \code{days_remaining} will work for several calendars.
+For \code{day_of_year} and \code{days_remaining}, the calendar must have a \code{year} granularity, and
+the Roman calendar is not supported.
 }
 \details{
 \code{week_of_year()} returns the ISO 8601 week number with \code{first_day} as Monday.

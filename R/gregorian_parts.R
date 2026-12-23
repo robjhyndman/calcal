@@ -4,6 +4,8 @@
 #' dates, and for some other calendars where it makes sense. In particular, `day_of_week`
 #' has been implemented for many calendars that contain the concept of a week. Similarly,
 #' `day_of_month`, `day_of_year` and `days_remaining` will work for several calendars.
+#' For `day_of_year` and `days_remaining`, the calendar must have a `year` granularity, and
+#' the Roman calendar is not supported.
 #'
 #' @details
 #' \code{week_of_year()} returns the ISO 8601 week number with \code{first_day} as Monday.
@@ -97,36 +99,46 @@ day_of_month <- function(date) {
 
 #' @rdname gregorian-parts
 #' @export
-# Day number in year of Gregorian date date
-# Called day_number in CC book and code
-# Rewritten to work for any calendar with year granularity
+# Day number in year. Called day_number in CC book and code
+# Rewritten to work for any calendar with a clear start to each year
 day_of_year <- function(date) {
-  gran <- granularity_names(date)
-  if (!("year" %in% gran)) {
-    stop("Date must contain years")
-  }
-  date0 <- base_granularities(date)
-  for (f in gran[gran != "year"]) {
-    date0[[f]] <- rep(1, length(date))
-  }
-  date0 <- get_calendar(date)$to_rd(date0)
-  as.numeric(date - date0 + 1)
+  days_to_year_limit(date, -1) + 1
 }
 
 #' @rdname gregorian-parts
 #' @export
 days_remaining <- function(date) {
-  gran <- granularity_names(date)
+  days_to_year_limit(date, 1)
+}
+
+# Number of days from date to the first (direction = -1) or last (direction = 1)
+# day of the year containing it. Because years start in different ways (and may
+# have leap months, etc.), this uses a binary search for the change of year.
+days_to_year_limit <- function(date, direction) {
+  calendar <- get_calendar(date)
+  gran <- granularity_names(calendar)
   if (!("year" %in% gran)) {
     stop("Date must contain years")
   }
-  date0 <- base_granularities(date)
-  date0[["year"]] <- date0[["year"]] + 1
-  for (f in gran[gran != "year"]) {
-    date0[[f]] <- rep(1, length(date))
+  if (calendar$name == "roman_date") {
+    # Dates after the Ides of December are named using the following year
+    stop("Not available for Roman dates. Convert using as_julian() first.")
   }
-  date0 <- get_calendar(date)$to_rd(date0)
-  as.numeric(date0 - date - 1)
+  if (length(date) == 0L) {
+    return(numeric())
+  }
+  # Years may only be unique within cycles
+  year_parts <- gran[seq_len(match("year", gran))]
+  rd <- vec_data(date)
+  year <- calendar$from_rd(rd)[year_parts]
+  days <- rep(0, length(rd))
+  # All years are shorter than 512 days
+  for (step in 2^(8:0)) {
+    try_year <- calendar$from_rd(rd + direction * (days + step))[year_parts]
+    same_year <- Reduce(`&`, Map(`==`, try_year, year))
+    days <- days + step * same_year
+  }
+  days
 }
 
 #' @rdname gregorian-parts
