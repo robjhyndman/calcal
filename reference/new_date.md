@@ -2,9 +2,11 @@
 
 New dates can be calculated using `new_date()` for any calendar. Dates
 can be converted from one calendar to another using `as_date()`.
-`as_date()` also works with the native R `Date` class and several other
-classes. When applied to integers, the conversion is from the RD day
-number (with day 1 being 01-01-01 on the Gregorian calendar).
+`as_date()` also works with the native R `Date` class, character strings
+that can be converted by
+[`as.Date()`](https://rdrr.io/r/base/as.Date.html), and lists of
+granularities. When applied to numbers, the conversion is from the RD
+day number (with day 1 being 01-01-01 on the Gregorian calendar).
 
 ## Usage
 

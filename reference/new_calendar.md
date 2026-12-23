@@ -21,6 +21,8 @@ cal_babylonian
 
 cal_bahai
 
+cal_astro_bahai
+
 cal_balinese
 
 cal_chinese

@@ -5,8 +5,7 @@
 ### Breaking changes
 
 - Impossible dates, such as day 30 of a 29-day month, now give an error
-  for all calendars except the Balinese, rather than being converted to
-  a different date.
+  for all calendars rather than being converted to a different date.
 - [`week_of_year()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
   now gives an error unless dates are Gregorian or ISO, and
   [`week_of_month()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
@@ -16,6 +15,10 @@
 
 ### New features
 
+- New astronomical Bahá’í calendar, followed since 2015:
+  [`astro_bahai_date()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md),
+  [`as_astro_bahai()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
+  and `cal_astro_bahai`.
 - [`hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
   is now exported.
 - [`day_of_year()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
@@ -35,6 +38,10 @@
 - [`diwali()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
   is no longer a day late in some years, due to a fix in converting
   Hindu lunar dates.
+- Hindu lunar and solar dates are now correct when an event is within
+  seconds of sunrise (about one date in 7,500).
+- Old Hindu solar dates are no longer a day out for one month every 576
+  years.
 - Holidays falling on 31 December are no longer omitted (e.g.,
   `ramadan(1997)`).
 - US holidays and
@@ -96,6 +103,8 @@
 - Conversions for the astronomical calendars are much faster, including
   the Chinese, Babylonian, observational Hebrew, observational Islamic,
   Saudi and Samaritan calendars.
+- `Date` objects containing a fraction of a day are now rounded down
+  when converted.
 - Coptic months Paope and Paone are now abbreviated as “Paop” and
   “Paon”, rather than both being “Pao”.
 - Bug fixes.

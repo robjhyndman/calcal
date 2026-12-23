@@ -46,7 +46,7 @@ as_old_hindu_lunar(date)
 
 - leap_month:
 
-  A logical vector indicating if year is a leap year
+  A logical vector indicating if month is a leap month
 
 - leap_day:
 

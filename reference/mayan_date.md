@@ -53,8 +53,8 @@ A mayan vector object
 
 The Mayan long count calendar is a vigesimal (base-20) calendar with
 five components: kin (1 day), uinal (20 kin), tun (18 uinal), katun (20
-tun), and baktun (20 katun). So the full cycle repeats every 20x18x20x20
-= 144,000 days (approximately 394 years).
+tun), and baktun (20 katun). So each baktun is 20x18x20x20 = 144,000
+days (approximately 394 years).
 
 ## See also
 

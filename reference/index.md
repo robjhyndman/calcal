@@ -11,6 +11,7 @@
 - [`new_calendar()`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_babylonian`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_bahai`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_astro_bahai`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_balinese`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_chinese`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_japanese`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
@@ -62,6 +63,8 @@
 
 - [`bahai_date()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
   [`as_bahai()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
+  [`astro_bahai_date()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
+  [`as_astro_bahai()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
   : Bahá'í calendar dates
 
 ## Balinese calendar

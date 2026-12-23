@@ -1,6 +1,9 @@
 # Bahá'í holidays
 
-Dates are returned as Gregorian dates
+Dates are returned as Gregorian dates. `bahai_new_year()` gives the new
+year on the arithmetic Bahá'í calendar, which is always 21 March. The
+other functions use the astronomical calendar, followed since 2015. See
+[`astro_bahai_date()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md).
 
 ## Usage
 
@@ -26,7 +29,8 @@ A vector of dates on the Gregorian calendar
 
 ## See also
 
-[bahai_date](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
+[bahai_date](https://pkg.robjhyndman.com/calcal/reference/bahai.md),
+[astro_bahai_date](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
 
 ## Examples
 
