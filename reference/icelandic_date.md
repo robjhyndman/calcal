@@ -57,6 +57,6 @@ gregorian_date(2025, 4, 20:30) |>
 #>  [9] 2025-Sum-01-Mon 2025-Sum-01-Tue 2025-Sum-01-Wed
 icelandic_date(2025, 1, 6, 0:6) |>
   day_of_week()
-#> [1] "Sunnudagur"   "Manudagur"    "Þriðjudagur"  "Miðvikudagur" "Fimmtudagur" 
-#> [6] "Føstudagur"   "Laugardagur" 
+#> [1] "Sunnudagur"   "Mánudagur"    "Þriðjudagur"  "Miðvikudagur" "Fimmtudagur" 
+#> [6] "Föstudagur"   "Laugardagur" 
 ```

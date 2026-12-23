@@ -57,11 +57,14 @@ A roman vector object
 
 ``` r
 roman_date(66, 4, 1, 1, FALSE)
-#> [1] <NA>
+#> <roman_date[1]>
+#> [1] 66-Apr-Kalends
 new_date(year = 66, month = 4, event = 1, count = 1, leap_day = FALSE, calendar = cal_roman)
-#> [1] <NA>
+#> <roman_date[1]>
+#> [1] 66-Apr-Kalends
 as_roman("2016-01-01")
-#> [1] <NA>
+#> <roman_date[1]>
+#> [1] 2016-Jan-ad_xiv_Kalends
 tibble::tibble(
   x = seq(as.Date("2025-01-01"), as.Date("2025-12-31"), by = "day"),
   y = as_roman(x)

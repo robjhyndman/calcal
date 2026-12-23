@@ -4,7 +4,9 @@ Compute days, weeks, or months from a vector of dates. These work for
 Gregorian dates, and for some other calendars where it makes sense. In
 particular, `day_of_week` has been implemented for many calendars that
 contain the concept of a week. Similarly, `day_of_month`, `day_of_year`
-and `days_remaining` will work for several calendars.
+and `days_remaining` will work for several calendars. For `day_of_year`
+and `days_remaining`, the calendar must have a `year` granularity, and
+the Roman calendar is not supported.
 
 ## Usage
 
@@ -58,6 +60,13 @@ begin in the previous calendar year.
 first week with at least 4 days in the month; equivalently, it is the
 week containing the 4th day of the month. There is no week 0; instead
 week 1 of a month may begin in the previous calendar month.
+
+These definitions of weeks are based on Gregorian years and months, so
+`week_of_year()` is only available for Gregorian and ISO dates, and
+`week_of_month()` is only available for Gregorian dates. Dates on other
+calendars can be converted using
+[`as_gregorian()`](https://pkg.robjhyndman.com/calcal/reference/gregorian.md)
+first.
 
 `days_remaining()` returns the number of days remaining in the year.
 

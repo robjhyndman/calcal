@@ -71,7 +71,7 @@ as_islamic("2016-01-01")
 #> [1] 1437-Rab1-20
 as_islamic(Sys.Date())
 #> <islamic[1]>
-#> [1] 1448-Raj-12
+#> [1] 1448-Raj-13
 tibble::tibble(
   x = seq(as.Date("2025-01-01"), as.Date("2025-12-31"), by = "day"),
   y = as_islamic(x)
@@ -93,9 +93,9 @@ tibble::tibble(
 islamic_date(2025, 5, 1:10) |> day_of_week()
 #>  [1] "al-Ithnayn"   "ath-Thulatha" "al-Arba'a"    "al-Khamis"    "al-Jumu'ah"  
 #>  [6] "as-Sabt"      "al-Ahad"      "al-Ithnayn"   "ath-Thulatha" "al-Arba'a"   
-islamic_date(2025, 4, 19:30)
-#> <islamic[12]>
+islamic_date(2025, 4, 19:29)
+#> <islamic[11]>
 #>  [1] 2025-Rab2-19 2025-Rab2-20 2025-Rab2-21 2025-Rab2-22 2025-Rab2-23
 #>  [6] 2025-Rab2-24 2025-Rab2-25 2025-Rab2-26 2025-Rab2-27 2025-Rab2-28
-#> [11] 2025-Rab2-29 2025-Jum1-01
+#> [11] 2025-Rab2-29
 ```

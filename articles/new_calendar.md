@@ -99,7 +99,7 @@ validate_gregorian <- function(date) {
     stop("day must be between 1 and 30")
   } else if (any(date$day > 29 & date$month == 2, na.rm = TRUE)) {
     stop("days in February must be between 1 and 29")
-  } else if (any(date$day > 28 & date$month == 2 & leap_year(date$year), na.rm = TRUE)) {
+  } else if (any(date$day > 28 & date$month == 2 & !leap_year(date$year), na.rm = TRUE)) {
     stop("days in February must be between 1 and 28 when not a leap year")
   } else if (any(date$day < 1 | date$day > 31, na.rm = TRUE)) {
     stop("day must be between 1 and 31")
@@ -179,8 +179,8 @@ granularity(nd, "day")
 day_of_week(nd)
 #> [1] "Friday"    "Saturday"  "Sunday"    "Monday"    "Tuesday"   "Wednesday"
 #> [7] "Thursday"
-week_of_year(nd)
-#> [1] 29 29 29 30 30 30 30
+day_of_year(nd)
+#> [1] 199 200 201 202 203 204 205
 month_of_year(nd)
 #> [1] 7 7 7 7 7 7 7
 ```

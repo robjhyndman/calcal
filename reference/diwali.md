@@ -3,12 +3,14 @@
 Functions to return Gregorian dates for various Hindu holidays based on
 the Hindu calendars. Hindu Lunar New Year is the first day of the lunar
 month of Caitra (month 1). The Birthday of Rama is on the 8th or 9th day
-of the first month (Caitra). Diwali is on the new moon day in the month
-of Kartik (month 8). The Great Night of Shiva is at the end of the 11
-month of Magha. Mesha Sankranti is the day when the sun enters the sign
-of Aries (Mesha). Sacred Wednesdays are the 8th day of the lunar month
-that falls on a Wednesday. Dates may vary by a day or two due to
-variations of the lunar calendar and local traditions.
+of the first month (Caitra). Diwali is taken to be the first day of the
+month of Kartika (month 8), but is usually celebrated a day or two
+earlier, on the last day when the moon is in its 30th lunar day (tithi)
+at sunset. The Great Night of Shiva is at the end of the 11 month of
+Magha. Mesha Sankranti is the day when the sun enters the sign of Aries
+(Mesha). Sacred Wednesdays are the 8th day of the lunar month that falls
+on a Wednesday. Dates may vary by a day or two due to variations of the
+lunar calendar and local traditions.
 
 ## Usage
 

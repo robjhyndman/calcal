@@ -29,8 +29,8 @@ A vector of dates
 ``` r
 full_moons(2025)
 #> <gregorian[12]>
-#>  [1] 2025-Jan-14 2025-Feb-13 2025-Mar-14 2025-Apr-13 2025-May-12 2025-Jun-10
-#>  [7] 2025-Jul-10 2025-Aug-08 2025-Sep-07 2025-Oct-06 2025-Nov-05 2025-Dec-05
+#>  [1] 2025-Jan-13 2025-Feb-12 2025-Mar-14 2025-Apr-13 2025-May-12 2025-Jun-11
+#>  [7] 2025-Jul-10 2025-Aug-09 2025-Sep-07 2025-Oct-07 2025-Nov-05 2025-Dec-04
 new_moons(2025)
 #> <gregorian[12]>
 #>  [1] 2025-Jan-29 2025-Feb-28 2025-Mar-29 2025-Apr-27 2025-May-27 2025-Jun-25

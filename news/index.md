@@ -2,25 +2,104 @@
 
 ## calcal (development version)
 
+### Breaking changes
+
+- Impossible dates, such as day 30 of a 29-day month, now give an error
+  for all calendars except the Balinese, rather than being converted to
+  a different date.
+- [`week_of_year()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
+  now gives an error unless dates are Gregorian or ISO, and
+  [`week_of_month()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
+  gives an error unless dates are Gregorian.
+- Roman dates now have class `roman_date` rather than `roman`, which
+  clashed with `utils::roman`.
+
+### New features
+
+- [`hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
+  is now exported.
+- [`day_of_year()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
+  and
+  [`days_remaining()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
+  now work for all calendars with years, except the Roman calendar.
+
+### Minor improvements and fixes
+
+- [`mawlid()`](https://pkg.robjhyndman.com/calcal/reference/islamic_holidays.md)
+  now uses the correct month. Previously it was about a month early.
+- [`shiva()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
+  and [`rama()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
+  are no longer a day late in many years
+  ([@mitchelloharawild](https://github.com/mitchelloharawild),
+  [\#31](https://github.com/robjhyndman/calcal/issues/31)).
+- [`diwali()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
+  is no longer a day late in some years, due to a fix in converting
+  Hindu lunar dates.
+- Holidays falling on 31 December are no longer omitted (e.g.,
+  `ramadan(1997)`).
+- US holidays and
+  [`epiphany()`](https://pkg.robjhyndman.com/calcal/reference/christian.md)
+  now return a date for every year given, not just the first.
+- [`astronomical_easter()`](https://pkg.robjhyndman.com/calcal/reference/christian.md)
+  now returns a date for every year given, not just the first
+  ([@mitchelloharawild](https://github.com/mitchelloharawild),
+  [\#32](https://github.com/robjhyndman/calcal/issues/32)).
+- [`new_moons()`](https://pkg.robjhyndman.com/calcal/reference/new_moons.md),
+  [`unlucky_fridays()`](https://pkg.robjhyndman.com/calcal/reference/us_holidays.md)
+  and
+  [`sacred_wednesdays()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
+  now return dates only in the requested years.
+- [`full_moons()`](https://pkg.robjhyndman.com/calcal/reference/new_moons.md)
+  now uses the actual phase of the moon. Previously about half the dates
+  were a day out.
+- [`moonset()`](https://pkg.robjhyndman.com/calcal/reference/sunrise.md)
+  no longer gives missing or false times for locations away from
+  Greenwich.
+- [`sunrise()`](https://pkg.robjhyndman.com/calcal/reference/sunrise.md)
+  and
+  [`sunset()`](https://pkg.robjhyndman.com/calcal/reference/sunrise.md)
+  now give correct times at high latitudes when several locations are
+  used together.
+- Mayan long count dates now use the correct place values, and
+  [`mayan_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_date.md)
+  allows uinal 0-17 and tun 0-19
+  ([@mitchelloharawild](https://github.com/mitchelloharawild),
+  [\#30](https://github.com/robjhyndman/calcal/issues/30)).
+- Tibetan month names are no longer off by one; month 1 is now “mchu”
+  ([@mitchelloharawild](https://github.com/mitchelloharawild),
+  [\#29](https://github.com/robjhyndman/calcal/issues/29)).
+- [`day_of_week()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
+  is no longer a day out for Persian dates.
+- Icelandic dates are now correct when a vector includes both seasons.
+- Samaritan dates are no longer sometimes a day out, and observational
+  Hebrew years no longer sometimes start a month early.
+- Japanese, Korean and Vietnamese dates near leap months are no longer
+  sometimes converted to the wrong month.
+- Korean dates before April 1908 now use local time in Seoul.
+- Astronomical calculations for 2051-2150 now include a correction from
+  the [published
+  errata](https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf)
+  of up to two minutes.
+- Korean dates before year 0, some Tibetan dates before 167 BCE, and
+  fractional days before day 0 are now converted to the correct day.
+- [`ohebrew_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md),
+  [`samaritan_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
+  and
+  [`babylonian_date()`](https://pkg.robjhyndman.com/calcal/reference/babylonian_date.md)
+  no longer reject some valid dates.
 - [`as_chinese()`](https://pkg.robjhyndman.com/calcal/reference/chinese.md)
   and
   [`chinese_new_year()`](https://pkg.robjhyndman.com/calcal/reference/chinese_new_year.md)
-  no longer fail when given dates both before and after 1929
-  ([\#28](https://github.com/robjhyndman/calcal/issues/28)).
-- Tibetan month names were off by one; month 1 is now “mchu”
-  ([\#29](https://github.com/robjhyndman/calcal/issues/29)).
-- Mayan long count dates used the wrong place values for tun and uinal,
-  so most conversions were wrong.
-  [`mayan_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_date.md)
-  now allows uinal 0-17 and tun 0-19
-  ([\#30](https://github.com/robjhyndman/calcal/issues/30)).
-- [`shiva()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
-  and [`rama()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
-  were often a day late
-  ([\#31](https://github.com/robjhyndman/calcal/issues/31)).
-- [`astronomical_easter()`](https://pkg.robjhyndman.com/calcal/reference/christian.md)
-  now returns a date for every year given, not just the first
-  ([\#32](https://github.com/robjhyndman/calcal/issues/32)).
+  now work with dates both before and after 1929
+  ([@mitchelloharawild](https://github.com/mitchelloharawild),
+  [\#28](https://github.com/robjhyndman/calcal/issues/28)).
+- Conversions for the astronomical calendars are much faster, including
+  the Chinese, Babylonian, observational Hebrew, observational Islamic,
+  Saudi and Samaritan calendars.
+- Coptic months Paope and Paone are now abbreviated as “Paop” and
+  “Paon”, rather than both being “Pao”.
+- Bug fixes.
+- Documentation improvements.
 
 ## calcal 1.0.4
 

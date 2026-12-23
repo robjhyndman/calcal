@@ -37,15 +37,60 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="calcal-development-version">calcal (development version)<a class="anchor" aria-label="anchor" href="#calcal-development-version"></a></h2>
-<ul><li>
-<code><a href="../reference/chinese.html">as_chinese()</a></code> and <code><a href="../reference/chinese_new_year.html">chinese_new_year()</a></code> no longer fail when given dates both before and after 1929 (<a href="https://github.com/robjhyndman/calcal/issues/28" class="external-link">#28</a>).</li>
-<li>Tibetan month names were off by one; month 1 is now “mchu” (<a href="https://github.com/robjhyndman/calcal/issues/29" class="external-link">#29</a>).</li>
-<li>Mayan long count dates used the wrong place values for tun and uinal, so most conversions were wrong. <code><a href="../reference/mayan_date.html">mayan_date()</a></code> now allows uinal 0-17 and tun 0-19 (<a href="https://github.com/robjhyndman/calcal/issues/30" class="external-link">#30</a>).</li>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>Impossible dates, such as day 30 of a 29-day month, now give an error for all calendars except the Balinese, rather than being converted to a different date.</li>
 <li>
-<code><a href="../reference/diwali.html">shiva()</a></code> and <code><a href="../reference/diwali.html">rama()</a></code> were often a day late (<a href="https://github.com/robjhyndman/calcal/issues/31" class="external-link">#31</a>).</li>
-<li>
-<code><a href="../reference/christian.html">astronomical_easter()</a></code> now returns a date for every year given, not just the first (<a href="https://github.com/robjhyndman/calcal/issues/32" class="external-link">#32</a>).</li>
+<code><a href="../reference/gregorian-parts.html">week_of_year()</a></code> now gives an error unless dates are Gregorian or ISO, and <code><a href="../reference/gregorian-parts.html">week_of_month()</a></code> gives an error unless dates are Gregorian.</li>
+<li>Roman dates now have class <code>roman_date</code> rather than <code>roman</code>, which clashed with <code>utils::roman</code>.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/hindu_solar_date.html">hindu_lunar_date()</a></code> is now exported.</li>
+<li>
+<code><a href="../reference/gregorian-parts.html">day_of_year()</a></code> and <code><a href="../reference/gregorian-parts.html">days_remaining()</a></code> now work for all calendars with years, except the Roman calendar.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/islamic_holidays.html">mawlid()</a></code> now uses the correct month. Previously it was about a month early.</li>
+<li>
+<code><a href="../reference/diwali.html">shiva()</a></code> and <code><a href="../reference/diwali.html">rama()</a></code> are no longer a day late in many years (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/31" class="external-link">#31</a>).</li>
+<li>
+<code><a href="../reference/diwali.html">diwali()</a></code> is no longer a day late in some years, due to a fix in converting Hindu lunar dates.</li>
+<li>Holidays falling on 31 December are no longer omitted (e.g., <code>ramadan(1997)</code>).</li>
+<li>US holidays and <code><a href="../reference/christian.html">epiphany()</a></code> now return a date for every year given, not just the first.</li>
+<li>
+<code><a href="../reference/christian.html">astronomical_easter()</a></code> now returns a date for every year given, not just the first (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/32" class="external-link">#32</a>).</li>
+<li>
+<code><a href="../reference/new_moons.html">new_moons()</a></code>, <code><a href="../reference/us_holidays.html">unlucky_fridays()</a></code> and <code><a href="../reference/diwali.html">sacred_wednesdays()</a></code> now return dates only in the requested years.</li>
+<li>
+<code><a href="../reference/new_moons.html">full_moons()</a></code> now uses the actual phase of the moon. Previously about half the dates were a day out.</li>
+<li>
+<code><a href="../reference/sunrise.html">moonset()</a></code> no longer gives missing or false times for locations away from Greenwich.</li>
+<li>
+<code><a href="../reference/sunrise.html">sunrise()</a></code> and <code><a href="../reference/sunrise.html">sunset()</a></code> now give correct times at high latitudes when several locations are used together.</li>
+<li>Mayan long count dates now use the correct place values, and <code><a href="../reference/mayan_date.html">mayan_date()</a></code> allows uinal 0-17 and tun 0-19 (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/30" class="external-link">#30</a>).</li>
+<li>Tibetan month names are no longer off by one; month 1 is now “mchu” (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/29" class="external-link">#29</a>).</li>
+<li>
+<code><a href="../reference/gregorian-parts.html">day_of_week()</a></code> is no longer a day out for Persian dates.</li>
+<li>Icelandic dates are now correct when a vector includes both seasons.</li>
+<li>Samaritan dates are no longer sometimes a day out, and observational Hebrew years no longer sometimes start a month early.</li>
+<li>Japanese, Korean and Vietnamese dates near leap months are no longer sometimes converted to the wrong month.</li>
+<li>Korean dates before April 1908 now use local time in Seoul.</li>
+<li>Astronomical calculations for 2051-2150 now include a correction from the <a href="https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf" class="external-link">published errata</a> of up to two minutes.</li>
+<li>Korean dates before year 0, some Tibetan dates before 167 BCE, and fractional days before day 0 are now converted to the correct day.</li>
+<li>
+<code><a href="../reference/hebrew.html">ohebrew_date()</a></code>, <code><a href="../reference/hebrew.html">samaritan_date()</a></code> and <code><a href="../reference/babylonian_date.html">babylonian_date()</a></code> no longer reject some valid dates.</li>
+<li>
+<code><a href="../reference/chinese.html">as_chinese()</a></code> and <code><a href="../reference/chinese_new_year.html">chinese_new_year()</a></code> now work with dates both before and after 1929 (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/28" class="external-link">#28</a>).</li>
+<li>Conversions for the astronomical calendars are much faster, including the Chinese, Babylonian, observational Hebrew, observational Islamic, Saudi and Samaritan calendars.</li>
+<li>Coptic months Paope and Paone are now abbreviated as “Paop” and “Paon”, rather than both being “Pao”.</li>
+<li>Bug fixes.</li>
+<li>Documentation improvements.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.4" id="calcal-104">calcal 1.0.4<a class="anchor" aria-label="anchor" href="#calcal-104"></a></h2><p class="text-muted">CRAN release: 2026-02-28</p>
 <ul><li>Fixed test</li>

@@ -32,6 +32,11 @@ moonrise(date, location)
 
 Time of sunrise
 
+## Details
+
+Only the time of day is returned. At high latitudes, sunset can occur
+after midnight, in which case the time is on the day after `date`.
+
 ## Examples
 
 ``` r
