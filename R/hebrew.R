@@ -21,20 +21,20 @@ HEBREW_EPOCH <- -1373427 # vec_data(julian_date(bce(3761), OCTOBER, 7))
 
 validate_hebrew <- function(date) {
   max_month <- last_month_of_hebrew_year(date$year)
-  if (any(date$month > max_month)) {
-    stop(paste(
-      "Too many months in the year",
-      date$year[date$month <= max_month]
-    ))
+  bad <- date$month > max_month
+  if (any(bad)) {
+    stop(
+      "Too many months in the year ",
+      paste(unique(date$year[bad]), collapse = ", ")
+    )
   }
   days_month <- last_day_of_hebrew_month(date$year, date$month)
-  if (any(date$day > days_month)) {
-    stop(paste(
-      "Too many days in month",
-      date$year[date$day > days_month],
-      "-",
-      date$month[date$day > days_month]
-    ))
+  bad <- date$day > days_month
+  if (any(bad)) {
+    stop(
+      "Too many days in month ",
+      paste(unique(paste(date$year, "-", date$month)[bad]), collapse = ", ")
+    )
   }
   stopifnot(date$month >= 1, date$day >= 1, date$day <= 30)
 }

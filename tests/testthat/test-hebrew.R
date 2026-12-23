@@ -285,3 +285,8 @@ test_that("hebrew_birthday", {
   expect_equal(birthday(738000), c(741308, 743140))
   expect_equal(birthday(738200), c(741124, 742956))
 })
+
+test_that("hebrew validation messages list the invalid dates", {
+  expect_error(hebrew_date(5784:5786, 13, 1), "the year 5785, 5786$")
+  expect_error(hebrew_date(5784:5785, 2:3, 30), "in month 5784 - 2$")
+})

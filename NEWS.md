@@ -33,6 +33,7 @@
 * `ohebrew_date()`, `samaritan_date()` and `babylonian_date()` no longer reject some valid dates.
 * Korean dates in years before 0 were converted to the wrong day.
 * Converting a fractional day number before day 0 to a date now gives the day it is in, not the following day.
+* The error for Hebrew dates with too many months now lists the invalid years, not the valid ones.
 
 # calcal 1.0.4
 * Fixed test
