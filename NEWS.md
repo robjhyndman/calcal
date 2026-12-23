@@ -9,6 +9,7 @@
 ## New features
 
 - New astronomical Bahá'í calendar, followed since 2015: `astro_bahai_date()`, `as_astro_bahai()` and `cal_astro_bahai`.
+- New astronomical Hindu solar and lunar calendars: `astro_hindu_solar_date()`, `astro_hindu_lunar_date()`, and the corresponding `as_` and `cal_` objects.
 - New Mayan Haab, Tzolkin and calendar round calendars: `mayan_haab_date()`, `mayan_tzolkin_date()`, `mayan_round_date()`, and the corresponding `as_` and `cal_` objects.
 - `mayan_year_bearer()` gives the name of the first day of the Mayan year.
 - New Aztec Xihuitl, Tonalpohualli and calendar round calendars: `aztec_xihuitl_date()`, `aztec_tonalpohualli_date()`, `aztec_round_date()`, and the corresponding `as_` and `cal_` objects.

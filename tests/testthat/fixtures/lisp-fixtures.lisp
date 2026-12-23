@@ -24,6 +24,24 @@
               (* 0.5628L0 (- 2150 year))))
       (funcall *ephemeris-correction* tee))))
 
+;;; Define the start of the sidereal zodiac from the autumn equinox of 285 CE
+;;; (item 16 of the published errata)
+(defparameter *sidereal-start*
+  (precession (solar-longitude-after
+               autumn (fixed-from-julian (julian-date (ce 285) september 1)))))
+(defun sidereal-solar-longitude (tee)
+  (mod (+ (solar-longitude tee) (- (precession tee)) *sidereal-start*) 360))
+
+;;; Use universal time, and the same depression angle for sunrise and sunset,
+;;; in the astronomical Hindu calendars (item 15 of the published errata)
+(defun alt-hindu-sunrise (date)
+  (universal-from-standard
+   (* 1/24 1/60 (round (* (dawn date hindu-location (angle 0 47 0)) 24 60)))
+   hindu-location))
+(defun astro-hindu-sunset (date)
+  (universal-from-standard
+   (dusk date hindu-location (angle 0 47 0)) hindu-location))
+
 (defun csv (stream name key values)
   (format stream "~(~a~),~d~{,~d~}~%" name key
           (mapcar (lambda (v) (cond ((eq v nil) 0) ((eq v t) 1) (t v)))
@@ -80,6 +98,8 @@
     (old_hindu_lunar old-hindu-lunar-from-fixed fixed-from-old-hindu-lunar)
     (hindu_solar hindu-solar-from-fixed fixed-from-hindu-solar)
     (hindu_lunar hindu-lunar-from-fixed fixed-from-hindu-lunar)
+    (astro_hindu_solar astro-hindu-solar-from-fixed fixed-from-astro-hindu-solar)
+    (astro_hindu_lunar astro-hindu-lunar-from-fixed fixed-from-astro-hindu-lunar)
     (tibetan tibetan-from-fixed fixed-from-tibetan)
     (persian persian-from-fixed fixed-from-persian)
     (apersian arithmetic-persian-from-fixed fixed-from-arithmetic-persian)

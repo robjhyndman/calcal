@@ -100,6 +100,10 @@ reference:
       - hindu_lunar_date
       - old_hindu_solar_date
       - old_hindu_lunar_date
+      - astro_hindu_solar_date
+      - astro_hindu_lunar_date
+      - as_astro_hindu_solar
+      - as_astro_hindu_lunar
       - as_hindu_solar
       - as_hindu_lunar
       - as_old_hindu_solar

@@ -3,7 +3,7 @@
 %   R/babylonian.R, R/bahai.R, R/bali.R, R/chinese.R, R/coptic.R, R/egyptian.R,
 %   R/french.R, R/gregorian.R, R/hebrew.R, R/icelandic.R, R/islamic.R, R/iso.R,
 %   R/julian.R, R/lunar_calendars_astronomy.R, R/mayan.R, R/modern_hindu.R,
-%   R/old_hindu.R, R/persian.R, R/roman.R, R/tibetan.R
+%   R/modern_hindu_astro.R, R/old_hindu.R, R/persian.R, R/roman.R, R/tibetan.R
 \name{new_calendar}
 \alias{new_calendar}
 \alias{cal_akan}
@@ -40,6 +40,8 @@
 \alias{cal_mayan_round}
 \alias{cal_hindu_lunar}
 \alias{cal_hindu_solar}
+\alias{cal_astro_hindu_solar}
+\alias{cal_astro_hindu_lunar}
 \alias{cal_old_hindu_solar}
 \alias{cal_old_hindu_lunar}
 \alias{cal_persian}
@@ -125,6 +127,10 @@ cal_mayan_round
 cal_hindu_lunar
 
 cal_hindu_solar
+
+cal_astro_hindu_solar
+
+cal_astro_hindu_lunar
 
 cal_old_hindu_solar
 

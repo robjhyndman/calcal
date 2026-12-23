@@ -226,3 +226,28 @@ test_that("sundial functions are vectorised", {
   expect_equal(standard_from_sundial(tee, loc), each(tee))
   expect_equal(standard_from_sundial(739000.1, loc), each(739000.1))
 })
+
+test_that("astronomical Hindu calendars", {
+  # Tamil New Year, and the start of the lunar year (Ugadi)
+  expect_equal(
+    as_astro_hindu_solar(gregorian_date(2022:2025, 4, 14)),
+    astro_hindu_solar_date(1944:1947, 1, 1)
+  )
+  ugadi <- as.list(as_astro_hindu_lunar(
+    c("2022-04-02", "2023-03-22", "2024-04-09", "2025-03-30")
+  ))
+  expect_equal(ugadi$year, 2079:2082)
+  expect_equal(ugadi$month, rep(1, 4))
+  expect_equal(ugadi$day, rep(1, 4))
+  # Leap months in 2023 and 2026
+  leap <- as.list(as_astro_hindu_lunar(c("2023-08-01", "2026-06-01")))
+  expect_equal(leap$month, c(5, 3))
+  expect_equal(leap$leap_month, c(TRUE, TRUE))
+  expect_error(
+    astro_hindu_lunar_date(2081, 5, TRUE, 10, FALSE),
+    "does not exist"
+  )
+  expect_error(astro_hindu_solar_date(1946, 13, 1), "month must be")
+  expect_error(astro_hindu_solar_date(1946, 9, 32), "does not exist")
+  expect_equal(is.na(as_astro_hindu_lunar(c(NA, 739000))), c(TRUE, FALSE))
+})
