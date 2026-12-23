@@ -12,29 +12,74 @@ HINDU_ANOMALISTIC_MONTH <- 1577917828 / (57753336 - 488199)
 HINDU_SOLAR_ERA <- 3179
 HINDU_LUNAR_ERA <- 3044
 
-# Convert from fixed date to Hindu lunar
+# Convert between fixed dates and Hindu dates. The traditional and astronomical
+# calendars have the same structure, but use different functions for the
+# positions of the sun and moon.
+
 hindu_lunar_from_fixed <- function(date) {
+  hindu_lunar_parts(
+    date,
+    sunrise = hindu_sunrise,
+    lunar_day = hindu_lunar_day_from_moment,
+    new_moons = function(tee) {
+      last <- hindu_new_moon_before(tee)
+      list(last = last, following = hindu_new_moon_before(floor(last) + 35))
+    },
+    longitude = hindu_solar_longitude,
+    calendar_year = hindu_calendar_year
+  )
+}
+
+fixed_from_hindu_lunar <- function(l_date) {
+  hindu_lunar_rd(
+    l_date,
+    sunrise = hindu_sunrise,
+    lunar_day = hindu_lunar_day_from_moment,
+    longitude = hindu_solar_longitude,
+    year_length = HINDU_SIDEREAL_YEAR,
+    from_fixed = hindu_lunar_from_fixed
+  )
+}
+
+hindu_solar_from_fixed <- function(date) {
+  hindu_solar_parts(
+    date,
+    critical = function(date) hindu_sunrise(date + 1),
+    longitude = hindu_solar_longitude,
+    calendar_year = hindu_calendar_year
+  )
+}
+
+fixed_from_hindu_solar <- function(s_date) {
+  hindu_solar_rd(
+    s_date,
+    critical = function(date) hindu_sunrise(date + 1),
+    longitude = hindu_solar_longitude,
+    year_length = HINDU_SIDEREAL_YEAR
+  )
+}
+
+hindu_lunar_parts <- function(
+  date,
+  sunrise,
+  lunar_day,
+  new_moons,
+  longitude,
+  calendar_year
+) {
   date <- vec_data(date)
   miss <- is.na(date)
-  year <- critical <- day <- last_new_moon <- next_new_moon <- solar_month <- rep(
-    NA_real_,
-    length(date)
-  )
+  year <- day <- solar_month <- rep(NA_real_, length(date))
   leap_day <- leap_month <- rep(NA, length(date))
-  critical[!miss] <- hindu_sunrise(date[!miss])
-  day[!miss] <- hindu_lunar_day_from_moment(critical[!miss])
-  leap_day[!miss] <- (day[!miss] ==
-    hindu_lunar_day_from_moment(hindu_sunrise(date[!miss] - 1)))
-  last_new_moon[!miss] <- hindu_new_moon_before(critical[!miss])
-  next_new_moon[!miss] <- hindu_new_moon_before(
-    floor(last_new_moon[!miss]) + 35
-  )
-  solar_month[!miss] <- hindu_zodiac(last_new_moon[!miss])
-  leap_month[!miss] <- (solar_month[!miss] ==
-    hindu_zodiac(next_new_moon[!miss]))
+  critical <- sunrise(date[!miss])
+  day[!miss] <- lunar_day(critical)
+  leap_day[!miss] <- day[!miss] == lunar_day(sunrise(date[!miss] - 1))
+  moons <- new_moons(critical)
+  solar_month[!miss] <- zodiac(longitude(moons$last))
+  leap_month[!miss] <- solar_month[!miss] == zodiac(longitude(moons$following))
   month <- amod(solar_month + 1, 12)
   year_date <- date + 180 * as.numeric(month <= 2)
-  year[!miss] <- hindu_calendar_year(year_date[!miss]) - HINDU_LUNAR_ERA
+  year[!miss] <- calendar_year(year_date[!miss]) - HINDU_LUNAR_ERA
   list(
     year = year,
     month = month,
@@ -44,10 +89,16 @@ hindu_lunar_from_fixed <- function(date) {
   )
 }
 
-# Convert from Hindu lunar to fixed date
-fixed_from_hindu_lunar <- function(l_date) {
+hindu_lunar_rd <- function(
+  l_date,
+  sunrise,
+  lunar_day,
+  longitude,
+  year_length,
+  from_fixed
+) {
   approx <- HINDU_EPOCH +
-    HINDU_SIDEREAL_YEAR *
+    year_length *
       (l_date$year + HINDU_LUNAR_ERA + (l_date$month - 1) / 12)
   miss <- is.na(approx)
   s <- k <- tau <- hs <- rep(NA_real_, length(approx))
@@ -55,17 +106,17 @@ fixed_from_hindu_lunar <- function(l_date) {
     approx[!miss] -
       HINDU_SIDEREAL_YEAR *
         mod3(
-          (hindu_solar_longitude(approx[!miss]) / deg(360)) -
+          (longitude(approx[!miss]) / deg(360)) -
             (l_date$month[!miss] - 1) / 12,
           -0.5,
           0.5
         )
   )
-  k[!miss] <- hindu_lunar_day_from_moment(s[!miss] + hr(6))
+  k[!miss] <- lunar_day(s[!miss] + hr(6))
   # Estimate date
   est <- s + l_date$day
   inside <- (3 < k & k < 27) & !miss
-  mid <- hindu_lunar_from_fixed(s - 15)
+  mid <- from_fixed(s - 15)
   cond2 <- !inside &
     !miss &
     (mid$month != l_date$month |
@@ -78,67 +129,73 @@ fixed_from_hindu_lunar <- function(l_date) {
   # Refine estimate
   tau[!miss] <- est[!miss] -
     mod3(
-      hindu_lunar_day_from_moment(est[!miss] + hr(6)) - l_date$day[!miss],
+      lunar_day(est[!miss] + hr(6)) - l_date$day[!miss],
       -15,
       15
     )
 
   date <- floor(tau) - 1
-  hs[!miss] <- hindu_lunar_day_from_moment(hindu_sunrise(date[!miss]))
+  hs[!miss] <- lunar_day(sunrise(date[!miss]))
   next_day <- amod(l_date$day + 1, 30)
   j <- !(hs == l_date$day | hs == next_day) & !miss
   while (any(j)) {
     date[j] <- date[j] + 1
-    hs[j] <- hindu_lunar_day_from_moment(hindu_sunrise(date[j]))
+    hs[j] <- lunar_day(sunrise(date[j]))
     j <- !(hs == l_date$day | hs == next_day) & !miss
   }
 
   date + as.numeric(l_date$leap_day)
 }
 
-# Convert from fixed date to Hindu solar
-hindu_solar_from_fixed <- function(date) {
+# critical is a function giving the moment that determines the month of a date
+hindu_solar_parts <- function(date, critical, longitude, calendar_year) {
   date <- vec_data(date)
   miss <- is.na(date)
-  critical <- month <- year <- approx <- rep(NA_real_, length(date))
-  critical[!miss] <- hindu_sunrise(date[!miss] + 1)
-  month[!miss] <- hindu_zodiac(critical[!miss])
-  year[!miss] <- hindu_calendar_year(critical[!miss]) - HINDU_SOLAR_ERA
+  month <- year <- start <- rep(NA_real_, length(date))
+  tee <- critical(date[!miss])
+  month[!miss] <- zodiac(longitude(tee))
+  year[!miss] <- calendar_year(tee) - HINDU_SOLAR_ERA
   # Find start of month
-  approx[!miss] <- date[!miss] -
-    3 -
-    (floor(hindu_solar_longitude(critical[!miss])) %% deg(30))
-  start <- approx
-  j <- rep(FALSE, length(approx))
-  j[!miss] <- hindu_zodiac(hindu_sunrise(start[!miss] + 1)) != month[!miss]
-  while (any(j)) {
-    start[j] <- start[j] + 1
-    j[j] <- hindu_zodiac(hindu_sunrise(start[j] + 1)) != month[j]
-  }
+  approx <- date[!miss] - 3 - (floor(longitude(tee)) %% deg(30))
+  start[!miss] <- first_in_solar_month(
+    approx,
+    month[!miss],
+    critical,
+    longitude
+  )
   day <- date - start + 1
   list(year = year, month = month, day = day)
 }
 
-# Convert from Hindu solar to fixed date
-fixed_from_hindu_solar <- function(s_date) {
+hindu_solar_rd <- function(s_date, critical, longitude, year_length) {
   start <- floor(
-    (s_date$year + HINDU_SOLAR_ERA + (s_date$month - 1) / 12) *
-      HINDU_SIDEREAL_YEAR
+    (s_date$year + HINDU_SOLAR_ERA + (s_date$month - 1) / 12) * year_length
   ) +
     HINDU_EPOCH
-
-  # Search for correct month
-  d <- start - 3
-  j <- rep(FALSE, length(d))
-  miss <- is.na(d)
-  j[!miss] <- hindu_zodiac(hindu_sunrise(d[!miss] + 1)) != s_date$month[!miss]
-  while (any(j)) {
-    d[j] <- d[j] + 1
-    j[j] <- hindu_zodiac(hindu_sunrise(d[j] + 1)) != s_date$month[j]
-  }
-  d + s_date$day - 1
+  miss <- is.na(start)
+  start[!miss] <- first_in_solar_month(
+    start[!miss] - 3,
+    s_date$month[!miss],
+    critical,
+    longitude
+  )
+  start + s_date$day - 1
 }
 
+# First date on or after start in the given solar month
+first_in_solar_month <- function(start, month, critical, longitude) {
+  j <- zodiac(longitude(critical(start))) != month
+  while (any(j)) {
+    start[j] <- start[j] + 1
+    j[j] <- zodiac(longitude(critical(start[j]))) != month[j]
+  }
+  start
+}
+
+# Sign of the zodiac (1 to 12) containing a solar longitude
+zodiac <- function(longitude) {
+  1 + longitude %/% deg(30)
+}
 
 validate_hindu_solar <- function(date) {
   validate_solar(date, hindu_solar_from_fixed, fixed_from_hindu_solar)
@@ -372,7 +429,7 @@ hindu_solar_longitude <- function(tee) {
 
 # Zodiac sign
 hindu_zodiac <- function(tee) {
-  1 + (hindu_solar_longitude(tee) %/% 30)
+  zodiac(hindu_solar_longitude(tee))
 }
 
 # Lunar longitude
