@@ -21,8 +21,10 @@ sidereal_from_moment <- function(tee) {
 
 ephemeris_correction <- function(tee) {
   year <- gregorian_year_from_fixed(floor(tee))
-  u <- (gregorian_date(year, JULY, 1) - gregorian_date(1900, JANUARY, 1)) /
-    36525
+  # Centuries from 1 January 1900 to 1 July in year.
+  # Avoid creating dates here as this function is called very often
+  july1 <- fixed_from_gregorian(list(year = year, month = JULY, day = 1))
+  u <- (july1 - 693596) / 36525
 
   case1 <- (2051 <= year & year <= 2150) & !is.na(year)
   case2 <- (2006 <= year & year <= 2050) & !is.na(year)
@@ -204,7 +206,7 @@ solar_longitude_after <- function(lambda, tee) {
 }
 
 season_in_gregorian <- function(season, g_year) {
-  jan1 <- gregorian_new_year(g_year)
+  jan1 <- vec_data(gregorian_new_year(g_year))
   solar_longitude_after(season, jan1)
 }
 
