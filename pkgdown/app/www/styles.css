@@ -104,3 +104,8 @@ body {
   --_sidebar-bg: var(--calcal-pale);
   background-color: #fff;
 }
+
+/* Scroll the timeline sideways on small screens rather than squashing it */
+#timeline {
+  min-width: 700px;
+}

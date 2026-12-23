@@ -114,6 +114,17 @@ holidays <- list(
   )
 )
 
+# Okabe-Ito colours closest to those associated with each tradition: purple
+# (liturgical), blue (tekhelet), green, saffron, red and turquoise
+tradition_colours <- c(
+  "Christian" = "#CC79A7",
+  "Jewish" = "#0072B2",
+  "Islamic" = "#009E73",
+  "Hindu" = "#E69F00",
+  "Chinese and Tibetan" = "#D55E00",
+  "Persian and Baháʼí" = "#56B4E9"
+)
+
 convert <- function(cals, date) {
   tibble(
     Calendar = names(cals),
@@ -199,30 +210,44 @@ server <- function(input, output, session) {
     )
   })
 
-  output$timeline <- renderPlot({
-    validate(
-      need(input$traditions, "Choose at least one tradition."),
-      need(
-        isTRUE(input$year %in% 1:3000),
-        "Enter a whole year between 1 and 3000."
+  output$timeline <- renderPlot(
+    {
+      validate(
+        need(input$traditions, "Choose at least one tradition."),
+        need(
+          isTRUE(input$year %in% 1:3000),
+          "Enter a whole year between 1 and 3000."
+        )
       )
-    )
-    find_holidays(input$traditions, input$year) |>
-      mutate(holiday = reorder(holiday, desc(date), FUN = max)) |>
-      ggplot(aes(x = date, y = holiday, colour = tradition)) +
-      geom_point(size = 3) +
-      geom_text(
-        aes(label = format(date, "%d %b")),
-        hjust = -0.3,
-        show.legend = FALSE
-      ) +
-      scale_x_date(
-        date_breaks = "1 month",
-        date_labels = "%b",
-        expand = expansion(mult = c(0.05, 0.15))
-      ) +
-      labs(x = NULL, y = NULL, colour = "Tradition")
-  }, res = 96)
+      months <- seq(
+        as.Date(gregorian_date(input$year, 1, 1)),
+        by = "month",
+        length.out = 13
+      )
+      find_holidays(input$traditions, input$year) |>
+        mutate(holiday = reorder(holiday, desc(date), FUN = max)) |>
+        ggplot(aes(x = date, y = holiday, colour = tradition)) +
+        geom_point(size = 3) +
+        geom_text(
+          # Labels late in the year go to the left of the point
+          aes(
+            label = format(date, "%d %b"),
+            hjust = if_else(date < months[11], -0.3, 1.3)
+          ),
+          colour = "#003036"
+        ) +
+        scale_colour_manual(values = tradition_colours) +
+        scale_x_date(
+          limits = range(months),
+          breaks = months,
+          minor_breaks = NULL,
+          labels = c(month.abb, ""),
+          expand = expansion(mult = 0.02)
+        ) +
+        labs(x = NULL, y = NULL, colour = "Tradition")
+    },
+    res = 96
+  )
 }
 
 shinyApp(ui, server)
