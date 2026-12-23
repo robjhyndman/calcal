@@ -20,3 +20,19 @@ test_that("persian", {
     739330
   )
 })
+
+test_that("persian weekdays", {
+  # Saturday to Friday
+  week <- gregorian_date(2025, 1, 4:10)
+  days <- c(
+    "Shanbeh",
+    "Yekshanbeh",
+    "Dushanbeh",
+    "Seshanbeh",
+    "Chaharshanbeh",
+    "Panjshanbeh",
+    "Jomeh"
+  )
+  expect_equal(day_of_week(as_persian(week)), days)
+  expect_equal(day_of_week(as_apersian(week)), days)
+})

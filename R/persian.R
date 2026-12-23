@@ -215,13 +215,13 @@ nowruz <- function(g_year) {
 day_of_week.persian <- function(date, ...) {
   dow <- day_of_week_from_fixed(date) + 1
   c(
-    "Shanbeh",
     "Yekshanbeh",
     "Dushanbeh",
     "Seshanbeh",
     "Chaharshanbeh",
     "Panjshanbeh",
-    "Jomeh"
+    "Jomeh",
+    "Shanbeh"
   )[dow]
 }
 

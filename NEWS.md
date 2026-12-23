@@ -11,6 +11,7 @@
 * Holidays falling on 31 December are no longer dropped (e.g., `ramadan(1997)`).
 * `moonset()` gave some missing or false times for locations away from Greenwich.
 * `full_moons()` now uses the actual phase of the moon; previously about half the dates were a day out.
+* `day_of_week()` was a day out for Persian dates.
 
 # calcal 1.0.4
 * Fixed test
