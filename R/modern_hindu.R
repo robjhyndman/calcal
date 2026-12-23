@@ -257,6 +257,7 @@ hindu_solar_date <- function(year, month, day) {
 }
 
 #' @rdname hindu_solar_date
+#' @export
 hindu_lunar_date <- function(year, month, leap_month, day, leap_day) {
   new_date(
     year = year,

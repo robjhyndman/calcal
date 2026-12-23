@@ -27,6 +27,7 @@
 * `sunrise()` and `sunset()` gave wrong times at high latitudes when several locations were used together.
 * Times are no longer shown with 60 seconds, and `as_time_of_day()` no longer fails for some exact times.
 * Vectors containing only missing dates now work for all calendars.
+* `hindu_lunar_date()` is now exported.
 
 # calcal 1.0.4
 * Fixed test

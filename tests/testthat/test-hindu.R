@@ -126,3 +126,7 @@ test_that("old_hindu_lunar", {
     old_hindu_lunar_date(5126, 3, FALSE, 1:10) |> vctrs::vec_data()
   )
 })
+
+test_that("hindu_lunar_date is exported", {
+  expect_true("hindu_lunar_date" %in% getNamespaceExports("calcal"))
+})
