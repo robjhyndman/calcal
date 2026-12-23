@@ -13,6 +13,7 @@
 * `full_moons()` now uses the actual phase of the moon; previously about half the dates were a day out.
 * `day_of_week()` was a day out for Persian dates.
 * Samaritan dates were sometimes a day out.
+* Icelandic dates were wrong when a vector included both seasons.
 
 # calcal 1.0.4
 * Fixed test

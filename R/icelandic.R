@@ -11,15 +11,13 @@ fixed_from_icelandic <- function(i_date) {
     is.na(i_date$season) |
     is.na(i_date$week) |
     is.na(i_date$weekday)
-  start <- rep(0, length(miss))
-  start[i_date$season == iSUMMER & !miss] <- icelandic_summer(i_date$year[
-    !miss
-  ])
-  start[i_date$season != iSUMMER & !miss] <- icelandic_winter(i_date$year[
-    !miss
-  ])
+  start <- rep(NA_real_, length(miss))
+  summer <- i_date$season == iSUMMER & !miss
+  winter <- i_date$season != iSUMMER & !miss
+  start[summer] <- icelandic_summer(i_date$year[summer])
+  start[winter] <- icelandic_winter(i_date$year[winter])
 
-  shift <- rep(SATURDAY, length(date)) - 2 * (i_date$season == iSUMMER)
+  shift <- SATURDAY - 2 * (i_date$season == iSUMMER)
   start + 7 * (i_date$week - 1) + (i_date$weekday - shift) %% 7
 }
 
