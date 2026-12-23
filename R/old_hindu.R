@@ -2,7 +2,6 @@
 # Old Hindu Calendars
 # ==============================================================================
 
-HINDU_EPOCH <- -1132959 # as.numeric(julian_date(bce(3102), FEBRUARY, 18))
 ARYA_SOLAR_YEAR <- 1577917500 / 4320000
 ARYA_SOLAR_MONTH <- ARYA_SOLAR_YEAR / 12
 ARYA_LUNAR_MONTH <- 1577917500 / 53433336
