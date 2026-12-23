@@ -113,3 +113,15 @@ test_that("mayan cycle validation", {
   expect_error(mayan_tzolkin_date(1, 21, 1), "name must be")
   expect_error(mayan_round_date(1, 1, 1, 0, 1), "does not exist")
 })
+
+test_that("mayan_year_bearer", {
+  # Values from the Lisp code
+  expect_equal(
+    mayan_year_bearer(c(738885, 739250, 739340, 739615, NA)),
+    c("Eb", "Caban", "Ik", "Ik", NA)
+  )
+  # No year bearer in Uayeb
+  date <- mayan_haab_date(19, 0:4, "2025-12-31")
+  expect_equal(mayan_year_bearer(date), rep(NA_character_, 5))
+  expect_equal(mayan_year_bearer(c(date[1] - 1, date[5] + 1)), c("Caban", "Ik"))
+})

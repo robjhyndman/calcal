@@ -386,3 +386,23 @@ as_mayan_tzolkin <- function(date) {
 as_mayan_round <- function(date) {
   as_date(date, calendar = cal_mayan_round)
 }
+
+#' Mayan year bearers
+#'
+#' The year bearer is the Tzolkin name of the first day of the Haab year
+#' containing each date. It is always one of Ik, Manik, Eb and Caban.
+#'
+#' @param date Vector of dates on some calendar
+#' @return A character vector of Tzolkin names, with missing values for dates
+#' in the 5 days at the end of the Haab year (Uayeb).
+#' @seealso [mayan_haab_date]
+#' @examples
+#' mayan_year_bearer(gregorian_date(2020:2026, 7, 1))
+#' @export
+mayan_year_bearer <- function(date) {
+  date <- vec_data(as_gregorian(date))
+  start <- mayan_haab_on_or_before(list(month = 1, day = 0), date)
+  out <- mayan_tzolkin_names[mayan_tzolkin_from_fixed(start)$name]
+  out[date - start >= 360] <- NA
+  out
+}

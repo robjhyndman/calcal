@@ -121,6 +121,7 @@ reference:
       - as_mayan_haab
       - as_mayan_tzolkin
       - as_mayan_round
+      - mayan_year_bearer
   - title: Persian calendar
     contents:
       - persian_date
