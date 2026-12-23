@@ -32,15 +32,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: |
-            any::pkgdown
-            any::shinylive
-            any::shiny
-            any::bslib
-            any::dplyr
-            any::purrr
-            any::ggplot2
-            local::.
+          extra-packages: any::pkgdown, local::.
           needs: website
 
       - name: Install Fira Sans for figures
@@ -54,15 +46,6 @@ jobs:
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
-        shell: Rscript {0}
-
-      # shinylive downloads the WebAssembly build of calcal from the repository
-      # it was installed from. A local install would use the CRAN version.
-      - name: Build app
-        run: |
-          install.packages("calcal", repos = "https://robjhyndman.r-universe.dev")
-          stopifnot(grepl("r-universe", packageDescription("calcal")$Repository))
-          shinylive::export("pkgdown/app", "docs/app")
         shell: Rscript {0}
 
       - name: Deploy to GitHub pages 🚀

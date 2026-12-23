@@ -1,0 +1,11 @@
+name: calcal
+title: calcal
+username: robjhyndman
+account: robjhyndman
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18670145
+appGuid:
+bundleId: 12982876
+url: https://robjhyndman.shinyapps.io/calcal/
+version: 1

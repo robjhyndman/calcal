@@ -21,7 +21,7 @@ navbar:
   components:
     app:
       text: App
-      href: https://pkg.robjhyndman.com/calcal/app/
+      href: https://robjhyndman.shinyapps.io/calcal/
 
 reference:
   - title: "Package"
