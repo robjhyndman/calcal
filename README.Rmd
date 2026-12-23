@@ -24,6 +24,8 @@ The goal of calcal is to do calendrical calculations, based on the algorithms de
 
 It is largely a translation of the Lisp code produced by Reingold and Dershowitz for [Calendrica 4.0](https://github.com/EdReingold/calendar-code2).
 
+Dates can be converted between many calendars, including the Gregorian, ISO, Julian, Akan, Aztec, Babylonian, Bahá'í, Balinese, Chinese, Coptic, Egyptian, Ethiopic, French Revolutionary, Hebrew, Hindu, Icelandic, Islamic, Japanese, Korean, Mayan, Persian, Roman, Tibetan and Vietnamese calendars.
+
 ## Installation
 
 You can install the **stable** version from [CRAN](https://CRAN.R-project.org/package=calcal) with:
@@ -84,7 +86,7 @@ tibble(
   # Hindu Holidays
    `Hindu Lunar New Year` = hindu_lunar_new_year(year),
    `Hindu Solar New Year` = mesha_sankranti(year),
-    Diwali = diwali(year),
+    Diwali = diwali(year, method = "sunset"),
     Rama = rama(year),
     Shiva = shiva(year)
 ) |>
