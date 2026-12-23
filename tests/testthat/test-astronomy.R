@@ -160,10 +160,10 @@ test_that("phasis_on_or_after with several locations", {
 })
 
 test_that("sidereal solar longitude", {
-  # Values from the Lisp code
+  # Values from the Lisp code, modified as suggested in the errata (item 16)
   expect_equal(
     sidereal_solar_longitude(c(738000, 739000)),
-    c(101.94523429905047, 10.103583281864474),
+    c(101.95246306075347, 10.110812043567478),
     tolerance = 1e-9
   )
 })

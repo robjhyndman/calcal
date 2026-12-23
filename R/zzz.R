@@ -7,11 +7,9 @@ BAHAI_LOCATION <- location(
   3.5
 )
 
-# Sidereal start constant - precession at Mesha Samkranti of 285 CE
-# (The errata suggest using the autumn equinox of 285 CE, giving 336.1433.)
-SIDEREAL_START <- 336.13605103141117 # precession(
-# universal_from_local(
-#  mesha_sankranti(ce(285)),
-#  HINDU_LOCATION
-# )
-# )
+# Precession at the autumn equinox of 285 CE. This differs from Calendrica 4.0,
+# which uses Mesha Samkranti of 285 CE. See item 16 of the errata at
+# https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf
+SIDEREAL_START <- 336.1432797931142 # precession(solar_longitude_after(
+# AUTUMN, vec_data(julian_date(ce(285), SEPTEMBER, 1))
+# ))
