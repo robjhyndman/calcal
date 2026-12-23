@@ -490,35 +490,45 @@ chinese_prior_leap_month <- function(m_prime, m, locfn) {
   out
 }
 
+CHINESE_STEMS <- c(
+  "Jia",
+  "Yi",
+  "Bing",
+  "Ding",
+  "Wu",
+  "Ji",
+  "Geng",
+  "Xin",
+  "Ren",
+  "Gui"
+)
+CHINESE_BRANCHES <- c(
+  "Zi",
+  "Chou",
+  "Yin",
+  "Mao",
+  "Chen",
+  "Si",
+  "Wu",
+  "Wei",
+  "Shen",
+  "You",
+  "Xu",
+  "Hai"
+)
+
 chinese_name <- function(stem, branch) {
-  paste(
-    c("Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xun", "Ren", "Gui")[
-      stem
-    ],
-    c(
-      "Zi",
-      "Chou",
-      "Yin",
-      "Mao",
-      "Chen",
-      "Si",
-      "Wu",
-      "Wei",
-      "Shen",
-      "You",
-      "Xu",
-      "Hai"
-    )[branch],
-    sep = "-"
-  )
+  paste(CHINESE_STEMS[stem], CHINESE_BRANCHES[branch], sep = "-")
 }
 
+# Number of the stem in a name such as "Jia-Zi"
 chinese_stem <- function(name) {
-  name[1]
+  match(sub("-.*", "", name), CHINESE_STEMS)
 }
 
+# Number of the branch in a name such as "Jia-Zi"
 chinese_branch <- function(name) {
-  name[2]
+  match(sub(".*-", "", name), CHINESE_BRANCHES)
 }
 
 chinese_sexagesimal_name <- function(n) {

@@ -147,3 +147,24 @@ test_that("chinese_new_year_on_or_before for vectors", {
     vec_data(gregorian_date(2024:2025, c(2, 1), c(10, 29)))
   )
 })
+
+test_that("chinese names", {
+  expect_equal(
+    chinese_sexagesimal_name(c(1, 8, 60)),
+    c("Jia-Zi", "Xin-Wei", "Gui-Hai")
+  )
+  expect_equal(
+    chinese_name_difference("Jia-Zi", chinese_sexagesimal_name(2:61)),
+    1:60
+  )
+  # Values from the Lisp code
+  rd <- c(-5000, 1, 738000, 739250)
+  expect_equal(
+    chinese_day_name(rd),
+    chinese_name(c(5, 6, 5, 5), c(7, 4, 3, 5))
+  )
+  expect_equal(
+    chinese_day_name_on_or_before("Jia-Zi", rd),
+    c(-5054, -14, 737986, 739246)
+  )
+})
