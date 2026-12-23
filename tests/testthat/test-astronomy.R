@@ -147,3 +147,13 @@ test_that("months forced to start early", {
   )
   expect_false(any(early_month_p(738900 + 29 * 0:5, HEBREW_LOCATION)))
 })
+
+test_that("phasis_on_or_after with several locations", {
+  loc <- c(BABYLON, ISLAMIC_LOCATION, HEBREW_LOCATION, ISLAMIC_LOCATION)
+  date <- c(738900, 738900, 738936, 738927)
+  # Values from the Lisp code
+  expect_equal(
+    phasis_on_or_after(date, loc),
+    c(738928, 738927, 738957, 738927)
+  )
+})

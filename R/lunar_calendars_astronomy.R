@@ -627,7 +627,12 @@ phasis_on_or_after <- function(date, location) {
   if (any(not_visible, na.rm = TRUE)) {
     tau[not_visible] <- moon[not_visible] + 29 # Next new moon
   }
-  next_value(tau, function(x) {
-    visible_crescent(x, lst$location[seq_along(x)])
+  if (length(location) == 1L) {
+    return(next_value(tau, function(x) {
+      visible_crescent(x, rep(location, length(x)))
+    }))
+  }
+  next_value2(tau, function(x) {
+    visible_crescent(x, lst$location)
   })
 }
