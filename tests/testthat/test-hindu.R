@@ -163,3 +163,29 @@ test_that("full-moon scheme", {
 test_that("karana", {
   expect_equal(karana(c(1, 2, 8, 9, 57:60)), c(0, 1, 7, 1, 7:10))
 })
+
+test_that("Hindu events close to sunrise", {
+  # Values from the Lisp code
+  expect_equal(
+    as_hindu_lunar(c(
+      "1965-06-09",
+      "1967-10-02",
+      "1976-06-15",
+      "1982-10-03",
+      "2033-07-17",
+      "2040-12-29"
+    )),
+    hindu_lunar_date(
+      c(2022, 2024, 2033, 2039, 2090, 2097),
+      c(3, 6, 3, 7, 4, 9),
+      c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE),
+      c(10, 28, 19, 15, 21, 26),
+      FALSE
+    )
+  )
+  expect_equal(
+    granularity(as_hindu_solar(gregorian_date(2165, 11, 17:19)), "day"),
+    c(29, 1, 2)
+  )
+  expect_equal(rama(1848), gregorian_date(1848, 4, 11))
+})

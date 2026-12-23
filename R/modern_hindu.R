@@ -5,7 +5,6 @@ HINDU_LOCATION <- UJJAIN
 # Constants
 HINDU_SIDEREAL_YEAR <- 365 + 279457 / 1080000
 HINDU_EPOCH <- -1132959 # vec_data(julian_date(bce(3102), FEBRUARY, 18))
-HINDU_CREATION <- HINDU_EPOCH - 1955880000 * HINDU_SIDEREAL_YEAR
 HINDU_SIDEREAL_MONTH <- 27 + 4644439 / 14438334
 HINDU_SYNODIC_MONTH <- 29 + 7087771 / 13358334
 HINDU_ANOMALISTIC_YEAR <- 1577917828000 / (4320000000 - 387)
@@ -334,7 +333,16 @@ hindu_arcsin_positive <- function(amp) {
 
 # Mean position calculation
 hindu_mean_position <- function(tee, period) {
-  360 * (((tee - HINDU_CREATION) / period) %% 1)
+  # Fraction of a cycle completed at HINDU_EPOCH, counting from creation.
+  # Counting days from creation itself loses about 10 seconds of precision.
+  offset <- if (period == HINDU_ANOMALISTIC_YEAR) {
+    3143 / 4000
+  } else if (period == HINDU_ANOMALISTIC_MONTH) {
+    3 / 4
+  } else {
+    0
+  }
+  360 * (((tee - HINDU_EPOCH) / period + offset) %% 1)
 }
 
 # True position calculation
