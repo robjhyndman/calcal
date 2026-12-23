@@ -12,6 +12,10 @@ validate_coptic <- function(date) {
   if (any(date$day < 1 | date$day > 30)) {
     stop("day must be between 1 and 30")
   }
+  # Also used for the Ethiopic calendar which has the same leap years
+  if (any(date$month == 13 & date$day > 5 + coptic_leap_year(date$year))) {
+    stop("13th month can only have 5 days, or 6 days in leap years")
+  }
 }
 
 fixed_from_coptic <- function(date) {
