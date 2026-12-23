@@ -240,3 +240,10 @@ test_that("samaritan matches Calendrica 4.0", {
   expect_equal(cal_samaritan$from_rd(rd), parts)
   expect_equal(cal_samaritan$to_rd(parts), rd)
 })
+
+test_that("observational Nisan matches Calendrica 4.0", {
+  expect_equal(
+    observational_hebrew_first_of_nisan(c(1821, 1878, 1916, 2025, 2068)),
+    c(664835, 685655, 699533, 739341, 755051)
+  )
+})

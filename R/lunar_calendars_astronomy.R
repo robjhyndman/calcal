@@ -346,7 +346,7 @@ observational_hebrew_first_of_nisan <- function(g_year) {
 
   # Moment (UT) of sunset on day of equinox.
   set <- universal_from_standard(
-    as.numeric(sunset(floor(equinox), HEBREW_LOCATION)),
+    as.numeric(sunset(floor(equinox), HEBREW_LOCATION)) / 24,
     rep(HEBREW_LOCATION, length(g_year))
   ) +
     floor(equinox)
