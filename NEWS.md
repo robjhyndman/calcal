@@ -14,6 +14,7 @@
 * `day_of_week()` was a day out for Persian dates.
 * Samaritan dates were sometimes a day out.
 * Icelandic dates were wrong when a vector included both seasons.
+* Japanese, Korean and Vietnamese dates near some leap months were converted to the wrong month.
 
 # calcal 1.0.4
 * Fixed test

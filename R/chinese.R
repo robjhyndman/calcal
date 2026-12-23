@@ -97,7 +97,7 @@ fixed_from_asian <- function(date, locfn) {
     new_year[!miss] + (date$month[!miss] - 1) * 29,
     locfn
   )
-  d <- chinese_from_fixed(p)
+  d <- asian_from_fixed(p, locfn)
 
   # If the months match, that's the right month
   # Otherwise, there was a prior leap month that year, so we want the next month

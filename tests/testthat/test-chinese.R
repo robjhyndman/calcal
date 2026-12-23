@@ -66,3 +66,12 @@ test_that("chinese dates before and after 1929", {
     do.call(c, lapply(1927:1931, chinese_new_year))
   )
 })
+
+test_that("dates near leap months that differ from the Chinese calendar", {
+  rd <- as_gregorian(c("2012-05-29", "2012-06-11", "2017-07-27", "2017-08-09"))
+  for (cal in list(cal_japanese, cal_korean)) {
+    expect_equal(cal$to_rd(cal$from_rd(vec_data(rd))), vec_data(rd))
+  }
+  rd <- vec_data(gregorian_date(1997, 1, 1:31))
+  expect_equal(cal_vietnamese$to_rd(cal_vietnamese$from_rd(rd)), rd)
+})
