@@ -7,6 +7,9 @@ JD_EPOCH <- -1721424.5
 MJD_EPOCH <- 678576
 
 validate_julian <- function(date) {
+  if (any(date$year == 0, na.rm = TRUE)) {
+    stop("There is no year 0 on the Julian calendar")
+  }
   if (any(date$month < 1 | date$month > 12, na.rm = TRUE)) {
     stop("month must be between 1 and 12")
   } else if (

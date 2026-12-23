@@ -21,3 +21,13 @@ test_that("julian", {
   expect_no_error(julian_date(NA, NA, 31))
   expect_no_error(julian_date(NA, NA, NA))
 })
+
+test_that("there is no julian year 0", {
+  expect_error(julian_date(0, 1, 1), "year 0")
+  expect_error(roman_date(0, 1, 1, 1, FALSE), "year 0")
+  expect_equal(julian_date(-1, 12, 31) + 1, julian_date(1, 1, 1))
+  # Holidays around the change of era
+  expect_length(orthodox_easter(-3:3), 7)
+  expect_no_error(orthodox_christmas(-3:3))
+  expect_no_error(as_roman(-800:800))
+})
