@@ -159,3 +159,7 @@ test_that("full-moon scheme", {
   rd <- 739000:740100
   expect_equal(fixed_from_hindu_fullmoon(hindu_fullmoon_from_fixed(rd)), rd)
 })
+
+test_that("karana", {
+  expect_equal(karana(c(1, 2, 8, 9, 57:60)), c(0, 1, 7, 1, 7:10))
+})

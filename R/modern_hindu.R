@@ -778,7 +778,7 @@ rama <- function(year) {
 karana <- function(n) {
   out <- amod(n - 1, 7)
   out[n == 1] <- 0
-  out[n > 57] <- n - 50
+  out[n > 57] <- n[n > 57] - 50
   out
 }
 
