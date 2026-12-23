@@ -167,3 +167,11 @@ test_that("sidereal solar longitude", {
     tolerance = 1e-9
   )
 })
+
+test_that("new moons before and after widely spaced moments", {
+  tee <- c(-1e6, NA, 0, 739000.5, 1e6)
+  n <- new_moon_before(tee)
+  expect_equal(nth_new_moon(n) <= tee, c(TRUE, NA, TRUE, TRUE, TRUE))
+  expect_equal(nth_new_moon(n + 1) > tee, c(TRUE, NA, TRUE, TRUE, TRUE))
+  expect_equal(new_moon_at_or_after(tee), n + 1)
+})

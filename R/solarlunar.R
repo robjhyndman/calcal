@@ -410,34 +410,18 @@ nth_new_moon <- function(n) {
   universal_from_dynamical(approx + correction + extra + additional)
 }
 
+# Index of last new moon at or before tee
 new_moon_before <- function(tee) {
-  first <- get_new_moon_at_or_after(min(tee) - 30)
-  last <- get_new_moon_before(max(tee) + 30)
-  j <- round(first:last)
+  tee <- vec_data(tee)
+  # Only need the new moons near each value of tee
+  n <- (tee - nth_new_moon(0)) %/% MEAN_SYNODIC_MONTH
+  j <- sort(unique(c(outer(n, -2:2, `+`))))
   j[findInterval(tee, nth_new_moon(j))]
 }
 
-get_new_moon_before <- function(tee) {
-  t0 <- nth_new_moon(0)
-  phi <- lunar_phase(tee)
-  n <- round((tee - t0) / MEAN_SYNODIC_MONTH - phi / 360)
-  final_value(n - 1, function(k) {
-    nth_new_moon(k) < tee
-  })
-}
-
+# Index of first new moon after tee
 new_moon_at_or_after <- function(tee) {
-  first <- get_new_moon_at_or_after(min(tee) - 30)
-  last <- get_new_moon_before(max(tee) + 30)
-  j <- round(first:last)
-  j[findInterval(tee, nth_new_moon(j))] + 1
-}
-
-get_new_moon_at_or_after <- function(tee) {
-  t0 <- nth_new_moon(0)
-  phi <- lunar_phase(tee)
-  n <- round((tee - t0) / MEAN_SYNODIC_MONTH - phi / 360)
-  next_value(n, function(k) nth_new_moon(k) >= tee)
+  new_moon_before(tee) + 1
 }
 
 lunar_phase_at_or_before <- function(phi, tee) {

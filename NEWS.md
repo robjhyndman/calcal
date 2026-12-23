@@ -37,6 +37,7 @@
 * Corrected the spelling of Icelandic weekdays.
 * The Coptic months Paope and Paone are now abbreviated as "Paop" and "Paon", rather than both being "Pao".
 * A few Tibetan dates before 167 BCE were a month early.
+* Conversions to and from the Chinese, Japanese, Korean and Vietnamese calendars are much faster for dates that are far apart.
 
 # calcal 1.0.4
 * Fixed test
