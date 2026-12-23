@@ -2,7 +2,7 @@
 
 ## Breaking changes
 
-- Impossible dates, such as day 30 of a 29-day month, now give an error for all calendars except the Balinese, rather than being converted to a different date.
+- Impossible dates, such as day 30 of a 29-day month, now give an error for all calendars rather than being converted to a different date.
 - `week_of_year()` now gives an error unless dates are Gregorian or ISO, and `week_of_month()` gives an error unless dates are Gregorian.
 - Roman dates now have class `roman_date` rather than `roman`, which clashed with `utils::roman`.
 

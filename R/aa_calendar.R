@@ -157,7 +157,7 @@ validate_exists <- function(date, check, from_rd, to_rd) {
   if (any(check)) {
     date <- lapply(date, function(x) x[check])
     if (any(unlist(Map(`!=`, from_rd(to_rd(date))[names(date)], date)))) {
-      stop("date does not exist; check the leap months and lengths of months")
+      stop("date does not exist in this calendar")
     }
   }
 }

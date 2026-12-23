@@ -43,7 +43,7 @@ validate_balinese <- function(date) {
     stop("luang must be either 0 or 1")
   }
   if (any(date$dwiwara < 1 | date$dwiwara > 2)) {
-    stop("dwiwara must be either 1 and 2")
+    stop("dwiwara must be either 1 or 2")
   }
   if (any(date$triwara < 1 | date$triwara > 3)) {
     stop("triwara must be between 1 and 3")
@@ -69,6 +69,13 @@ validate_balinese <- function(date) {
   if (any(date$dasawara < 0 | date$dasawara > 9)) {
     stop("dasawara must be between 0 and 9")
   }
+  # Only 210 combinations occur. Any 210 day cycle can be used to check
+  validate_exists(
+    date,
+    rep(TRUE, length(date$luang)),
+    bali_pawukon_from_fixed,
+    function(date) bali_on_or_before(date, 0)
+  )
 }
 
 #' @rdname new_calendar

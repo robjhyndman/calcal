@@ -31,3 +31,20 @@ test_that("Gregorian years include 31 December but not 1 January", {
     kajeng_keliwon(years) %in% gregorian_date(years, 12, 31)
   ))
 })
+
+test_that("balinese validation", {
+  # All 210 days in the cycle are valid
+  parts <- cal_balinese$from_rd(739000:739209)
+  attr(parts, "fixed") <- NULL
+  expect_no_error(cal_balinese$validate_granularities(parts))
+  rd <- suppressWarnings(vec_data(as_date(parts, cal_balinese)))
+  expect_equal(diff(sort(rd)), rep(1, 209))
+  expect_equal((rd - 739000:739209) %% 210, rep(0, 210))
+  # Changing any one week gives a date that does not exist
+  limits <- list(0:1, 1:2, 1:3, 1:4, 1:5, 1:6, 1:7, 1:8, 1:9, 0:9)
+  for (i in seq_along(parts)) {
+    bad <- lapply(parts, `[`, 1)
+    bad[[i]] <- setdiff(limits[[i]], bad[[i]])[1]
+    expect_error(as_date(bad, cal_balinese), "does not exist")
+  }
+})
