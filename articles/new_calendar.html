@@ -78,8 +78,8 @@ Hyndman</h4>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://pkg.robjhyndman.com/calcal/">calcal</a></span><span class="op">)</span></span></code></pre></div>
 <p>Dates in the <code>calcal</code> package are stored as
 <code>rdvec</code> objects which are simply vectors of Rata Die (RD)
-integer values, denoting the number of days since the onset of Monday 1
-January 1 CE on the Gregorian calendar. A calendar is attached to each
+integer values, counting days from Monday 1 January 1 CE on the
+Gregorian calendar, which is day 1. A calendar is attached to each
 <code>rdvec</code> vector as an attribute, which allows for the
 conversion of the RD values to the desired calendar format when
 required. Converting from one calendar to another is simply a matter of
@@ -95,7 +95,7 @@ is a list containing the following elements:</p>
 <code>granularities</code>: A character vector with names of the
 granularities used to define dates on the calendar. For example, for the
 Gregorian calendar, the granularities are <code>"year"</code>,
-<code>"month"</code>, and <code>"day"</code>).</li>
+<code>"month"</code>, and <code>"day"</code>.</li>
 <li>
 <code>validate_granularities</code>: A function to check if the
 granularities are valid. For example, on the Gregorian calendar, this

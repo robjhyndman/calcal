@@ -9,6 +9,12 @@ It is largely a translation of the Lisp code produced by Reingold and
 Dershowitz for [Calendrica
 4.0](https://github.com/EdReingold/calendar-code2).
 
+Dates can be converted between many calendars, including the Gregorian,
+ISO, Julian, Akan, Aztec, Babylonian, Bahá’í, Balinese, Chinese, Coptic,
+Egyptian, Ethiopic, French Revolutionary, Hebrew, Hindu, Icelandic,
+Islamic, Japanese, Korean, Mayan, Persian, Roman, Tibetan and Vietnamese
+calendars.
+
 ## Installation
 
 You can install the **stable** version from
@@ -86,7 +92,7 @@ tibble(
   # Hindu Holidays
    `Hindu Lunar New Year` = hindu_lunar_new_year(year),
    `Hindu Solar New Year` = mesha_sankranti(year),
-    Diwali = diwali(year),
+    Diwali = diwali(year, method = "sunset"),
     Rama = rama(year),
     Shiva = shiva(year)
 ) |>
@@ -98,12 +104,12 @@ tibble(
 #>    <chr>                      <Gre>       <Gre>       <Gre>       <Gre>
 #>  1 Orthodox Christmas   2025-Jan-07 2026-Jan-07 2027-Jan-07 2028-Jan-07
 #>  2 Chinese New Year     2025-Jan-29 2026-Feb-17 2027-Feb-06 2028-Jan-26
-#>  3 Shiva                2025-Feb-27 2026-Feb-16 2027-Mar-07 2028-Feb-24
+#>  3 Shiva                2025-Feb-26 2026-Feb-15 2027-Mar-06 2028-Feb-23
 #>  4 Ramadan              2025-Mar-01 2026-Feb-18 2027-Feb-08 2028-Jan-28
 #>  5 Hindu Lunar New Year 2025-Mar-30 2026-Mar-19 2027-Apr-07 2028-Mar-27
 #>  6 Eid al-Fitr          2025-Mar-31 2026-Mar-20 2027-Mar-10 2028-Feb-27
 #>  7 Qing Ming            2025-Apr-04 2026-Apr-05 2027-Apr-05 2028-Apr-04
-#>  8 Rama                 2025-Apr-06 2026-Mar-27 2027-Apr-15 2028-Apr-04
+#>  8 Rama                 2025-Apr-06 2026-Mar-26 2027-Apr-15 2028-Apr-03
 #>  9 Passover             2025-Apr-13 2026-Apr-02 2027-Apr-22 2028-Apr-11
 #> 10 Hindu Solar New Year 2025-Apr-14 2026-Apr-14 2027-Apr-14 2028-Apr-13
 #> 11 Easter               2025-Apr-20 2026-Apr-05 2027-Mar-28 2028-Apr-16
@@ -113,7 +119,7 @@ tibble(
 #> 15 Rosh Hashanah        2025-Sep-23 2026-Sep-12 2027-Oct-02 2028-Sep-21
 #> 16 Yom Kippur           2025-Oct-02 2026-Sep-21 2027-Oct-11 2028-Sep-30
 #> 17 Sukkot               2025-Oct-07 2026-Sep-26 2027-Oct-16 2028-Oct-05
-#> 18 Diwali               2025-Oct-22 2026-Nov-10 2027-Oct-30 2028-Nov-17
+#> 18 Diwali               2025-Oct-20 2026-Nov-08 2027-Oct-29 2028-Oct-17
 #> 19 Hanukkah             2025-Dec-15 2026-Dec-05 2027-Dec-25 2028-Dec-13
 #> 20 Christmas            2025-Dec-25 2026-Dec-25 2027-Dec-25 2028-Dec-25
 ```

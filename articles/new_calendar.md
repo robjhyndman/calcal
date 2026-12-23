@@ -6,9 +6,9 @@ library(calcal)
 ```
 
 Dates in the `calcal` package are stored as `rdvec` objects which are
-simply vectors of Rata Die (RD) integer values, denoting the number of
-days since the onset of Monday 1 January 1 CE on the Gregorian calendar.
-A calendar is attached to each `rdvec` vector as an attribute, which
+simply vectors of Rata Die (RD) integer values, counting days from
+Monday 1 January 1 CE on the Gregorian calendar, which is day 1. A
+calendar is attached to each `rdvec` vector as an attribute, which
 allows for the conversion of the RD values to the desired calendar
 format when required. Converting from one calendar to another is simply
 a matter of changing the calendar attribute of the vector.
@@ -20,7 +20,7 @@ containing the following elements:
 - `short_name`: A short name to use in tibble headers.
 - `granularities`: A character vector with names of the granularities
   used to define dates on the calendar. For example, for the Gregorian
-  calendar, the granularities are `"year"`, `"month"`, and `"day"`).
+  calendar, the granularities are `"year"`, `"month"`, and `"day"`.
 - `validate_granularities`: A function to check if the granularities are
   valid. For example, on the Gregorian calendar, this function checks
   that the `month` is between 1 and 12, and the `day` is valid for the
