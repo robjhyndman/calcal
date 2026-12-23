@@ -55,8 +55,9 @@ begin in the previous calendar year.
 4 days in the month; equivalently, it is the week containing the 4th day of the month. There is no week 0;
 instead week 1 of a month may begin in the previous calendar month.
 
-Both week functions use Gregorian years and months. Dates on other calendars are converted
-to Gregorian dates first.
+These definitions of weeks are based on Gregorian years and months, so \code{week_of_year()} is only
+available for Gregorian and ISO dates, and \code{week_of_month()} is only available for Gregorian dates.
+Dates on other calendars can be converted using \code{\link{as_gregorian}()} first.
 
 \code{days_remaining()} returns the number of days remaining in the year.
 

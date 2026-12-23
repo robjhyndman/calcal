@@ -142,7 +142,7 @@ Existing helper functions will also work with the new calendar. For example:
 granularity_names(Gcal)
 granularity(nd, "day")
 day_of_week(nd)
-week_of_year(nd)
+day_of_year(nd)
 month_of_year(nd)
 ```
 

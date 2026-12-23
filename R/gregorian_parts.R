@@ -17,8 +17,9 @@
 #' 4 days in the month; equivalently, it is the week containing the 4th day of the month. There is no week 0;
 #' instead week 1 of a month may begin in the previous calendar month.
 #'
-#' Both week functions use Gregorian years and months. Dates on other calendars are converted
-#' to Gregorian dates first.
+#' These definitions of weeks are based on Gregorian years and months, so \code{week_of_year()} is only
+#' available for Gregorian and ISO dates, and \code{week_of_month()} is only available for Gregorian dates.
+#' Dates on other calendars can be converted using \code{\link{as_gregorian}()} first.
 #'
 #' \code{days_remaining()} returns the number of days remaining in the year.
 #'
@@ -147,7 +148,11 @@ days_to_year_limit <- function(date, direction) {
 #' @rdname gregorian-parts
 #' @export
 week_of_month <- function(date, first_day = "Monday") {
-  date <- as_gregorian(date)
+  if (!inherits(date, "gregorian")) {
+    stop(
+      "Only available for Gregorian dates. Convert using as_gregorian() first."
+    )
+  }
   dow <- day_of_week(date, numeric = TRUE, first_day = first_day)
   date <- date + (4 - dow)
   day1 <- gregorian_date(
@@ -161,6 +166,11 @@ week_of_month <- function(date, first_day = "Monday") {
 #' @rdname gregorian-parts
 #' @export
 week_of_year <- function(date, first_day = "Monday") {
+  if (!inherits(date, c("gregorian", "iso"))) {
+    stop(
+      "Only available for Gregorian and ISO dates. Convert using as_gregorian() first."
+    )
+  }
   date <- as_gregorian(date)
   dow <- day_of_week(date, numeric = TRUE, first_day = first_day)
   date <- date + (4 - dow)

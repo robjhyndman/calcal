@@ -22,7 +22,7 @@
 * Korean dates before April 1908 now use local time in Seoul.
 * Observational Hebrew years sometimes started a month early.
 * `new_moons()`, `unlucky_fridays()` and `sacred_wednesdays()` now only return dates in the requested years.
-* `week_of_year()` and `week_of_month()` now work for dates on any calendar, by converting them to Gregorian dates.
+* `week_of_year()` now gives an error unless dates are Gregorian or ISO, and `week_of_month()` gives an error unless dates are Gregorian. Previously, some other calendars gave meaningless results.
 * `as.Date()` now works for empty and missing dates, and for years before 0 or after 9999.
 * `sunrise()` and `sunset()` gave wrong times at high latitudes when several locations were used together.
 * Times are no longer shown with 60 seconds, and `as_time_of_day()` no longer fails for some exact times.
