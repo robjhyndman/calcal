@@ -15,7 +15,8 @@ balinese_date(
   saptawara = integer(),
   asatawara = integer(),
   sangawara = integer(),
-  dasawara = integer()
+  dasawara = integer(),
+  on_or_before = NULL
 )
 
 as_balinese(date)
@@ -41,6 +42,9 @@ as_balinese(date)
 
 \item{dasawara}{A numeric vector}
 
+\item{on_or_before}{Reference dates on any calendar. If \code{NULL}, the last
+occurrence in the current Gregorian year is used, with a warning.}
+
 \item{date}{A vector of dates on some calendar.}
 }
 \value{
@@ -49,12 +53,14 @@ A balinese vector object
 \description{
 The Balinese calendar repeats every 210 days. It has 10 concurrent
 weeks, of lengths 1, 2, ..., 10 days. The 210 day cycles are unnumbered,
-so there is no way to convert a Balinese date into a unique date on
-another calendar.
+so a Balinese date does not identify a unique day. Instead, \code{balinese_date()}
+returns the latest matching day on or before a reference date.
 }
 \examples{
 gregorian_date(2025, 6, 1:10) |>
   as_balinese()
+balinese_date(0, 1, 1, 1, 3, 1, 1, 5, 7, 3, on_or_before = "2025-12-31") |>
+  as_gregorian()
 }
 \seealso{
 \link{kajeng_keliwon}

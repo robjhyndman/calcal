@@ -198,6 +198,15 @@ new_date <- function(..., calendar) {
   as_date(list(...), calendar)
 }
 
+# Dates on calendars that repeat don't identify a unique day.
+# Find the latest day on or before a reference date, using find_rd(date, rd)
+new_cyclic_date <- function(date, calendar, find_rd, on_or_before) {
+  on_or_before <- vec_data(as_gregorian(on_or_before))
+  args <- vec_recycle_common(!!!date, on_or_before = on_or_before)
+  calendar$to_rd <- function(date) find_rd(date, args$on_or_before)
+  as_date(args[names(date)], calendar)
+}
+
 new_rdvec <- function(rd = integer(), calendar = cal_gregorian) {
   out <- new_vctr(vec_cast(rd, double()), class = "rdvec")
   class(out) <- c("rdvec", calendar$name, "vctrs_vctr")

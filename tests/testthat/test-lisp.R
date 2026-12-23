@@ -40,10 +40,14 @@ test_that("calendars match the Lisp code in both directions", {
       lapply(lisp$parts, as.numeric),
       info = name
     )
-    # Balinese dates repeat, so can't be converted back
-    if (name != "balinese") {
-      expect_equal(vec_data(as_date(lisp$parts, cal)), lisp$rd, info = name)
+    if (name == "balinese") {
+      # Dates repeat, so a reference date is needed
+      args <- c(lisp$parts, list(on_or_before = lisp$rd))
+      date <- do.call(paste0(name, "_date"), args)
+    } else {
+      date <- as_date(lisp$parts, cal)
     }
+    expect_equal(vec_data(date), lisp$rd, info = name)
   }
 })
 

@@ -48,3 +48,18 @@ test_that("balinese validation", {
     expect_error(as_date(bad, cal_balinese), "does not exist")
   }
 })
+
+test_that("balinese reference dates", {
+  rd <- 739000:739209
+  parts <- cal_balinese$from_rd(rd)
+  bali <- function(ref) {
+    vec_data(do.call(balinese_date, c(parts, list(on_or_before = ref))))
+  }
+  expect_no_warning(on <- bali(as_gregorian(rd)))
+  expect_equal(on, rd)
+  expect_equal(bali(as_gregorian(rd + 209)), rd)
+  expect_equal(bali(as_gregorian(rd - 1)), rd - 210)
+  # RD 738994 is part way through the previous cycle
+  expect_equal(bali("2024-04-18"), rd - 210 * (1 + (rd - 210 > 738994)))
+  expect_warning(bali(NULL), "on_or_before")
+})

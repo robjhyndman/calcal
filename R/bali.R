@@ -29,7 +29,10 @@ fixed_from_bali <- function(date) {
   } else {
     # Without a fixed date, we can't invert
     # So we will assume the last date of the current Gregorian year
-    warning("Returning the last occurrence in the current Gregorian year")
+    warning(
+      "Returning the last occurrence in the current Gregorian year. ",
+      "Use `on_or_before` to specify a different reference date."
+    )
     today <- as_gregorian(Sys.Date())
     end_of_year <- gregorian_date(as.list(today)$year, 12, 31)
     return(bali_on_or_before(date, vec_data(end_of_year)))
@@ -106,8 +109,8 @@ cal_balinese <- new_calendar(
 #'
 #' The Balinese calendar repeats every 210 days. It has 10 concurrent
 #' weeks, of lengths 1, 2, ..., 10 days. The 210 day cycles are unnumbered,
-#' so there is no way to convert a Balinese date into a unique date on
-#' another calendar.
+#' so a Balinese date does not identify a unique day. Instead, `balinese_date()`
+#' returns the latest matching day on or before a reference date.
 #'
 #' @param luang A numeric vector
 #' @param dwiwara A numeric vector
@@ -119,10 +122,14 @@ cal_balinese <- new_calendar(
 #' @param asatawara A numeric vector
 #' @param sangawara A numeric vector
 #' @param dasawara A numeric vector
+#' @param on_or_before Reference dates on any calendar. If `NULL`, the last
+#' occurrence in the current Gregorian year is used, with a warning.
 #' @return A balinese vector object
 #' @examples
 #' gregorian_date(2025, 6, 1:10) |>
 #'   as_balinese()
+#' balinese_date(0, 1, 1, 1, 3, 1, 1, 5, 7, 3, on_or_before = "2025-12-31") |>
+#'   as_gregorian()
 #' @seealso [kajeng_keliwon]
 #' @export
 balinese_date <- function(
@@ -135,9 +142,10 @@ balinese_date <- function(
   saptawara = integer(),
   asatawara = integer(),
   sangawara = integer(),
-  dasawara = integer()
+  dasawara = integer(),
+  on_or_before = NULL
 ) {
-  new_date(
+  date <- list(
     luang = luang,
     dwiwara = dwiwara,
     triwara = triwara,
@@ -147,9 +155,12 @@ balinese_date <- function(
     saptawara = saptawara,
     asatawara = asatawara,
     sangawara = sangawara,
-    dasawara = dasawara,
-    calendar = cal_balinese
+    dasawara = dasawara
   )
+  if (is.null(on_or_before)) {
+    return(as_date(date, cal_balinese))
+  }
+  new_cyclic_date(date, cal_balinese, bali_on_or_before, on_or_before)
 }
 
 #' @rdname balinese_date
