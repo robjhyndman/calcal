@@ -1,3 +1,14 @@
+/* Colours from the hex sticker, matching app/www/styles.css */
+:root {
+  --calcal-dark: #003036;
+  --calcal-teal: #64b8b4;
+  --calcal-pale: #e6f3f2;
+}
+
+body {
+  background-color: #f6fafa;
+}
+
 h1,
 .h1 {
   font-size: 2.5rem;
@@ -16,27 +27,36 @@ h3,
   font-weight: 700;
 }
 
-.bg-primary .navbar-nav .show>.nav-link,
-.bg-primary .navbar-nav .nav-link.active,
+/* Navbar */
+.navbar {
+  border-bottom: 4px solid var(--calcal-teal);
+}
+
+.bg-primary .navbar-nav .show > .nav-link,
+.bg-primary .navbar-nav .active > .nav-link,
 .bg-primary .navbar-nav .nav-link:hover,
 .bg-primary .navbar-nav .nav-link:focus {
-  color: #ffb81c !important;
+  color: var(--calcal-teal) !important;
 }
 
 .nav-text {
-  color: #ffb81c !important;
+  color: var(--calcal-teal) !important;
 }
 
 .text-muted:not(.nav-text) {
-  color: #777777 !important;
+  color: #56696c !important;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-color: var(--calcal-dark);
 }
 
 .algolia-autocomplete .aa-dropdown-menu .aa-suggestion {
-  color: #234460;
+  color: var(--calcal-dark);
 }
 
 /* Syntax highlighting: Outback light (https://github.com/robjhyndman/outback) */
-pre {background-color: #f2f2f2; color: #2d2523;}
+pre {background-color: var(--calcal-pale); color: #2d2523;}
 pre code span.al /* Alert          */ {color: #736968; font-weight: normal; font-style: normal}
 pre code span.an /* Annotation     */ {color: #736968; font-weight: normal; font-style: normal}
 pre code span.at /* Attribute      */ {color: inherit; font-weight: normal; font-style: normal}

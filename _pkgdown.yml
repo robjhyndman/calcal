@@ -5,8 +5,8 @@ template:
   bslib:
     base_font: { google: "Fira Sans" }
     code_font: "Hack, mono"
-    primary: "#234460"
-    link-color: "#234460"
+    primary: "#003036"
+    link-color: "#00666b"
   includes:
     in_header: <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css">
 
