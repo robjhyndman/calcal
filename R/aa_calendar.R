@@ -174,8 +174,8 @@ as.data.frame.rdvec <- function(x, ...) {
 
 #' @export
 as.Date.rdvec <- function(x, ...) {
-  gdate <- as.data.frame(cal_gregorian$from_rd(vec_data(x)))
-  as.Date(apply(gdate, 1, paste, collapse = "-"))
+  # RD 719163 is 1970-01-01
+  as.Date(vec_data(x) - 719163, origin = "1970-01-01")
 }
 
 #' @rdname new_date

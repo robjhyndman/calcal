@@ -49,3 +49,12 @@ test_that("parts_of_date", {
   )
   expect_true(all(day_of_year(yr2025) + days_remaining(yr2025) == 365))
 })
+
+test_that("as.Date", {
+  expect_equal(as.Date(gregorian_date()), as.Date(character()))
+  expect_equal(as.Date(gregorian_date(NA, 1, 1)), as.Date(NA))
+  # Large and negative years
+  x <- gregorian_date(c(-5, 12025), 1, 1)
+  expect_equal(as_gregorian(as.Date(x)), x)
+  expect_equal(as.Date(as_hebrew("2025-04-19")), as.Date("2025-04-19"))
+})
