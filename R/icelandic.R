@@ -42,9 +42,7 @@ icelandic_from_fixed <- function(date) {
 
 format_icelandic <- function(date) {
   parts <- base_granularities(date)
-  summer <- parts[["season"]] == iSUMMER
-  parts[["season"]] <- rep("Sum", length(parts[["season"]]))
-  parts[["season"]][!summer] <- "Win"
+  parts[["season"]] <- c("Sum", "Win")[parts[["season"]]]
   parts[["weekday"]] <- c("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")[
     parts[["weekday"]] + 1
   ]

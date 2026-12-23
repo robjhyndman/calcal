@@ -38,3 +38,10 @@ test_that("icelandic weekdays", {
     c("M\u00e1nudagur", "F\u00f6studagur")
   )
 })
+
+test_that("missing icelandic dates", {
+  expect_equal(
+    format(icelandic_date(c(2024, NA), 1, 1, 4)),
+    c("2024-Sum-01-Thu", "NA-NA-NA-NA")
+  )
+})
