@@ -263,3 +263,16 @@ test_that("observational dates are validated using their own months", {
   }
   expect_error(ohebrew_date(5785, 14, 1), "between 1 and 13")
 })
+
+test_that("molad", {
+  # Values from the Lisp code
+  expect_equal(
+    molad(c(1, 3761, 5784, 5785), c(7, 13, 1, 7)),
+    c(
+      -1373427.0337962962,
+      70.43005401234568,
+      738984.9565200617,
+      739162.1400848766
+    )
+  )
+})

@@ -213,7 +213,7 @@ last_day_of_hebrew_month <- function(h_year, h_month) {
 
 molad <- function(h_year, h_month) {
   y <- h_year + as.numeric(h_month < TISHRI)
-  months_elapsed <- (y - 1) * 235 %/% 19 + (h_month - TISHRI) %% 12
+  months_elapsed <- h_month - TISHRI + (235 * y - 234) %/% 19
   HEBREW_EPOCH - 876 / 25920 + months_elapsed * (29 + 12 / 24 + 793 / 25920)
 }
 
