@@ -156,11 +156,11 @@ day_of_week.icelandic <- function(date, ...) {
   dow <- day_of_week_from_fixed(date) + 1
   c(
     "Sunnudagur",
-    "Manudagur",
+    "M\u00e1nudagur",
     "\u00deri\u00f0judagur",
     "Mi\u00f0vikudagur",
     "Fimmtudagur",
-    "F\u00f8studagur",
+    "F\u00f6studagur",
     "Laugardagur"
   )[dow]
 }

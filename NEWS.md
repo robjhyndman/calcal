@@ -34,6 +34,7 @@
 * Korean dates in years before 0 were converted to the wrong day.
 * Converting a fractional day number before day 0 to a date now gives the day it is in, not the following day.
 * The error for Hebrew dates with too many months now lists the invalid years, not the valid ones.
+* Corrected the spelling of Icelandic weekdays.
 
 # calcal 1.0.4
 * Fixed test

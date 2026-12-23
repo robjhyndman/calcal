@@ -31,3 +31,10 @@ test_that("icelandic validation", {
   expect_error(icelandic_date(long[1] + 1, 1, 28, 4), "does not exist")
   expect_error(icelandic_date(long[1] + 1, 1, 28, 0), "does not exist")
 })
+
+test_that("icelandic weekdays", {
+  expect_equal(
+    day_of_week(icelandic_date(2025, 1, 6, c(1, 5))),
+    c("M\u00e1nudagur", "F\u00f6studagur")
+  )
+})
