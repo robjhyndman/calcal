@@ -1,0 +1,48 @@
+# Compare with output from the original Lisp code.
+# The files are created by fixtures/lisp-fixtures.lisp
+
+read_lisp_calendar <- function(name, cal) {
+  lisp <- lisp_calendars[lisp_calendars$calendar == name, ]
+  if (name == "korean") {
+    # The Lisp code uses Chinese cycles
+    lisp$V2 <- korean_year(lisp$V1, lisp$V2)
+    lisp$V1 <- NULL
+  }
+  parts <- as.list(lisp[2 + seq_along(cal$granularities)])
+  names(parts) <- cal$granularities
+  if (name == "bahai") {
+    parts$month[parts$month == 0] <- AYYAM_I_HA
+  } else if (name == "icelandic") {
+    # Seasons are angles in the Lisp code
+    parts$season <- ifelse(parts$season == 90, iSUMMER, iWINTER)
+  }
+  list(rd = lisp$rd, parts = parts)
+}
+
+lisp_calendars <- utils::read.csv(
+  test_path("fixtures", "lisp-calendars.csv"),
+  header = FALSE,
+  col.names = c("calendar", "rd", paste0("V", 1:10))
+)
+
+test_that("calendars match the Lisp code in both directions", {
+  calendars <- mget(
+    ls(asNamespace("calcal"), pattern = "^cal_"),
+    envir = asNamespace("calcal")
+  )
+  names(calendars) <- sub("cal_", "", names(calendars))
+  expect_setequal(names(calendars), lisp_calendars$calendar)
+  for (name in names(calendars)) {
+    cal <- calendars[[name]]
+    lisp <- read_lisp_calendar(name, cal)
+    expect_equal(
+      lapply(as.list(as_date(lisp$rd, cal)), as.numeric),
+      lapply(lisp$parts, as.numeric),
+      info = name
+    )
+    # Balinese dates repeat, so can't be converted back
+    if (name != "balinese") {
+      expect_equal(vec_data(as_date(lisp$parts, cal)), lisp$rd, info = name)
+    }
+  }
+})
