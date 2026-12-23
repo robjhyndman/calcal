@@ -168,3 +168,12 @@ test_that("chinese names", {
     c(-5054, -14, 737986, 739246)
   )
 })
+
+test_that("chinese marriage augury and age", {
+  # Values from the Lisp code
+  expect_equal(
+    chinese_year_marriage_augury(78, c(30:42, 60)),
+    c(WIDOW, 3, 1, 0, 3, 1, 0, 3, 0, BRIGHT, 3, 0, 3, 0)
+  )
+  expect_equal(chinese_age(730000, c(720000, 730000, 739250)), c(NA, 1, 26))
+})

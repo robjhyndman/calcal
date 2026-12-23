@@ -585,13 +585,18 @@ qing_ming <- function(year) {
 }
 
 # birthdate and date are dates on some calendar
-# Returns chinese age at date
+# Returns chinese age at date, or NA if date is before birthdate
 chinese_age <- function(birthdate, date) {
   date <- vec_data(date)
   birthdate <- vec_data(birthdate)
   today <- chinese_from_fixed(date)
   birthdate_ch <- chinese_from_fixed(birthdate)
-  60 * (today$cycle - birthdate_ch$cycle) + (today$year - birthdate_ch$year) + 1
+  age <- 60 *
+    (today$cycle - birthdate_ch$cycle) +
+    (today$year - birthdate_ch$year) +
+    1
+  age[date < birthdate] <- NA
+  age
 }
 
 WIDOW <- 0 # Lichun does not occur (double-blind year)
@@ -600,23 +605,15 @@ BRIGHT <- 2 # Lichun occurs once at the start
 DOUBLE_BRIGHT <- 3 # Lichun occurs twice (double-happiness)
 
 chinese_year_marriage_augury <- function(cycle, year) {
-  new_year <- fixed_from_chinese(chinese_date(cycle, year, 1, FALSE, 1))
-  c <- if (year == 60) cycle + 1 else cycle # Next year's cycle
-  y <- if (year == 60) 1 else year + 1 # Next year's number
-  next_new_year <- fixed_from_chinese(chinese_date(c, y, 1, FALSE, 1))
+  new_year <- vec_data(chinese_date(cycle, year, 1, FALSE, 1))
+  next_new_year <- vec_data(
+    chinese_date(cycle + (year == 60), amod(year + 1, 60), 1, FALSE, 1)
+  )
+  # Does Lichun occur at the start and end of the year?
+  start <- current_minor_solar_term(new_year, chinese_location) != 1
+  end <- current_minor_solar_term(next_new_year, chinese_location) != 12
 
-  first_minor_term <- current_minor_solar_term(new_year)
-  next_first_minor_term <- current_minor_solar_term(next_new_year)
-
-  if (first_minor_term == 1 && next_first_minor_term == 12) {
-    WIDOW # No lichun at start or end
-  } else if (first_minor_term == 1 && next_first_minor_term != 12) {
-    BLIND # No lichun at start, only at end
-  } else if (first_minor_term != 1 && next_first_minor_term == 12) {
-    BRIGHT # Lichun at start, not at end
-  } else {
-    DOUBLE_BRIGHT # Lichun at start and end
-  }
+  BRIGHT * start + BLIND * end
 }
 
 japanese_location <- function(date) {
