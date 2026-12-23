@@ -822,34 +822,19 @@ hindu_standard_from_sundial <- function(tee) {
   date <- fixed_from_moment(tee)
   time <- time_from_moment(tee)
   q <- floor(4 * time) # quarter of day
-  a <- if (q == 0) {
-    # early this morning
-    hindu_sunset(date - 1)
-  } else if (q == 3) {
-    # this evening
-    hindu_sunset(date)
-  } else {
-    # daytime today
-    hindu_sunrise(date)
-  }
-  b <- if (q == 0) {
-    hindu_sunrise(date)
-  } else if (q == 3) {
-    hindu_sunrise(date + 1)
-  } else {
-    hindu_sunset(date)
-  }
-  a +
-    2 *
-      (b - a) *
-      (time -
-        if (q == 3) {
-          hr(18)
-        } else if (q == 0) {
-          hr(-6)
-        } else {
-          hr(6)
-        })
+  # Start and end of the current day or night
+  a <- ifelse(
+    q == 0, # early this morning
+    hindu_sunset(date - 1),
+    ifelse(q == 3, hindu_sunset(date), hindu_sunrise(date))
+  )
+  b <- ifelse(
+    q == 0,
+    hindu_sunrise(date),
+    ifelse(q == 3, hindu_sunrise(date + 1), hindu_sunset(date))
+  )
+  start <- ifelse(q == 0, hr(-6), ifelse(q == 3, hr(18), hr(6)))
+  a + 2 * (b - a) * (time - start)
 }
 
 ayanamsha <- function(tee) {
@@ -907,6 +892,9 @@ hindu_lunar_event <- function(l_month, tithi, tee, g_year) {
 standard_from_sundial <- function(tee, location) {
   # TYPE (moment location) -> moment
   # Standard time of temporal moment tee at location.
+  args <- vec_recycle_common(tee, location)
+  tee <- args[[1]]
+  location <- args[[2]]
 
   date <- fixed_from_moment(tee)
   hour <- 24 * time_from_moment(tee)
@@ -917,16 +905,16 @@ standard_from_sundial <- function(tee, location) {
   evening <- hour > 18
   h <- rep(NA_real_, length(date))
   if (any(daytime)) {
-    h[daytime] <- daytime_temporal_hour(date[daytime], location)
+    h[daytime] <- daytime_temporal_hour(date[daytime], location[daytime])
   }
   if (any(early_morning)) {
     h[early_morning] <- nighttime_temporal_hour(
       date[early_morning] - 1,
-      location
+      location[early_morning]
     )
   }
   if (any(evening)) {
-    h[evening] <- nighttime_temporal_hour(date[evening], location)
+    h[evening] <- nighttime_temporal_hour(date[evening], location[evening])
   }
 
   # Calculate standard time based on temporal hours

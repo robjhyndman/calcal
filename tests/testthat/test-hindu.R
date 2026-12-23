@@ -212,3 +212,17 @@ test_that("old Hindu solar months starting at sunrise", {
     rd
   )
 })
+
+test_that("sundial functions are vectorised", {
+  tee <- 739000 + c(0.1, 0.3, 0.6, 0.9)
+  expect_equal(
+    hindu_standard_from_sundial(tee),
+    sapply(tee, hindu_standard_from_sundial)
+  )
+  loc <- c(UJJAIN, MECCA, PARIS, TEHRAN)
+  each <- function(tee) {
+    mapply(\(x, i) standard_from_sundial(x, loc[i]), tee, seq_along(loc))
+  }
+  expect_equal(standard_from_sundial(tee, loc), each(tee))
+  expect_equal(standard_from_sundial(739000.1, loc), each(739000.1))
+})
