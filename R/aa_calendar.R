@@ -120,7 +120,13 @@ as_date.list <- function(date, calendar) {
   # Convert to integers
   lst <- lapply(date, vec_cast, to = integer())
   # Common length recycling
-  lst <- lapply(lst, vec_recycle, size = max(unlist(lapply(lst, length))))
+  if (length(lst[[gnames[1]]]) == 0L) {
+    # No years gives no dates
+    lst <- vec_recycle_common(!!!lst)
+  } else {
+    # Other empty arguments have been omitted, so give an error
+    lst <- lapply(lst, vec_recycle, size = max(lengths(lst)))
+  }
   # Check the granularities are valid
   lst_nomissing <- stats::na.omit(as.data.frame(lst)) |> as.list()
   names(lst_nomissing) <- names(lst)

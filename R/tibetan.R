@@ -269,6 +269,9 @@ tibetan_leap_day_p <- function(t_year, t_month, t_day) {
 #' @seealso [tibetan_date]
 #' @export
 tibetan_new_year <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   dec31 <- gregorian_year_end(year) |> vec_data()
   t_year <- tibetan_from_fixed(dec31)$year
   losars <- losar(seq(min(t_year) - 1, max(t_year)))

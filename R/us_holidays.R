@@ -61,6 +61,9 @@ us_daylight_saving_end <- function(year) {
 #' @rdname us_holidays
 #' @export
 unlucky_fridays <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   ab <- vec_data(gregorian_year_range(year))
   out <- as_gregorian(ab[1]:(ab[2] - 1))
   out[

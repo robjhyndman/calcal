@@ -187,7 +187,7 @@ dates2_in_gregorian <- function(g_year, date0, date1) {
     g_year,
     SIMPLIFY = TRUE
   )
-  c(unlist(out))
+  as.numeric(unlist(out))
 }
 
 dates3_in_gregorian <- function(g_year, date0, date1, date2) {
@@ -204,5 +204,5 @@ dates3_in_gregorian <- function(g_year, date0, date1, date2) {
     g_year,
     SIMPLIFY = TRUE
   )
-  c(unlist(out))
+  as.numeric(unlist(out))
 }

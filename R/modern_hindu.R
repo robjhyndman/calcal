@@ -869,6 +869,9 @@ karana <- function(n) {
 #' @rdname diwali
 #' @export
 sacred_wednesdays <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   # TYPE gregorian-year -> list-of-fixed-dates
   # List of Wednesdays in Gregorian year $g-year$
   # that are day 8 of Hindu lunar months.

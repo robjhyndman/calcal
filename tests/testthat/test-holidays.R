@@ -10,3 +10,12 @@ test_that("holidays for several years are the same as for single years", {
     )
   }
 })
+
+test_that("no years gives no holidays", {
+  for (holiday in holidays) {
+    f <- get(holiday)
+    expect_no_warning(none <- f(numeric()))
+    expect_identical(none, gregorian_date(), info = holiday)
+  }
+  expect_identical(diwali(numeric(), method = "sunset"), gregorian_date())
+})

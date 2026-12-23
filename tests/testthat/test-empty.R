@@ -41,6 +41,9 @@ test_that("empty dates", {
   expect_no_error(vietnamese_date())
   # Omitted arguments are an error, not an empty date
   expect_error(gregorian_date(2025, 1))
+  # But no years gives no dates
+  expect_identical(gregorian_date(numeric(), 1, 1), gregorian_date())
+  expect_error(gregorian_date(numeric(), 1:2, 1), "recycle")
 })
 
 test_that("missing and empty dates on all calendars", {
@@ -63,4 +66,11 @@ test_that("missing dates are formatted with leap months and days", {
   x <- as_chinese(c("2025-08-01", "2025-01-29", NA))
   expect_match(format(x)[1], "*", fixed = TRUE)
   expect_match(format(x)[3], "NA")
+})
+
+test_that("no dates gives no sun or moon times", {
+  melbourne <- location(-37.8136, 144.9631, 31, 10)
+  for (f in list(sunrise, sunset, moonrise, moonset)) {
+    expect_length(f(gregorian_date(), melbourne), 0)
+  }
 })

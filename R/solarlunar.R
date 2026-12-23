@@ -583,11 +583,7 @@ moonset_moment <- function(date, location) {
     date <- as_gregorian(date)
   }
   date <- vec_data(date)
-  lst <- vec_recycle_common(
-    date = date,
-    location = location,
-    .size = max(length(date), length(location))
-  )
+  lst <- vec_recycle_common(date = date, location = location)
   tee <- universal_from_standard(lst$date, lst$location) # Midnight.
   waxing <- lunar_phase(tee) < deg(180)
   alt <- observed_lunar_altitude(tee, lst$location) # Altitude at midnight.
@@ -621,11 +617,7 @@ moonrise_moment <- function(date, location) {
     date <- as_gregorian(date)
   }
   date <- vec_data(date)
-  lst <- vec_recycle_common(
-    date = date,
-    location = location,
-    .size = max(length(date), length(location))
-  )
+  lst <- vec_recycle_common(date = date, location = location)
   tee <- universal_from_standard(lst$date, lst$location) # Midnight.
   waning <- lunar_phase(tee) > deg(180)
   alt <- observed_lunar_altitude(tee, lst$location) # Altitude at midnight.
@@ -660,6 +652,9 @@ moonrise_moment <- function(date, location) {
 #' @return A vector of dates
 #' @export
 new_moons <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   first <- new_moon_at_or_after(vec_data(gregorian_date(min(year), JANUARY, 1)))
   last <- new_moon_before(vec_data(gregorian_date(max(year) + 1, JANUARY, 1)))
   nm <- as_gregorian(nth_new_moon(first:last))
@@ -669,6 +664,9 @@ new_moons <- function(year) {
 #' @rdname new_moons
 #' @export
 full_moons <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   first <- new_moon_at_or_after(gregorian_date(min(year), JANUARY, 1) - 16)
   last <- new_moon_before(gregorian_date(max(year) + 1, JANUARY, 1) + 16)
   fm <- as_gregorian(lunar_phase_at_or_after(FULL, nth_new_moon(first:last)))

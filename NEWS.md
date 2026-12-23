@@ -31,6 +31,7 @@
 - Hindu lunar and solar dates are now correct when an event is within seconds of sunrise (about one date in 7,500).
 - Old Hindu solar dates are no longer a day out for one month every 576 years.
 - Holidays falling on 31 December are no longer omitted (e.g., `ramadan(1997)`).
+- Holiday functions now return no dates when given no years, rather than an error.
 - US holidays and `epiphany()` now return a date for every year given, not just the first.
 - `astronomical_easter()` now returns a date for every year given, not just the first (@mitchelloharawild, #32).
 - `new_moons()`, `unlucky_fridays()` and `sacred_wednesdays()` now return dates only in the requested years.

@@ -220,11 +220,7 @@ sunrise_moment <- function(date, location) {
     date <- as_gregorian(date)
   }
   date <- vec_data(date)
-  lst <- vec_recycle_common(
-    date = date,
-    location = location,
-    .size = max(length(date), length(location))
-  )
+  lst <- vec_recycle_common(date = date, location = location)
   alpha <- refraction(lst$date + hr(6), lst$location) + mins(16)
   dawn(lst$date, lst$location, alpha)
 }
@@ -242,11 +238,7 @@ sunset_moment <- function(date, location) {
     date <- as_gregorian(date)
   }
   date <- vec_data(date)
-  lst <- vec_recycle_common(
-    date = date,
-    location = location,
-    .size = max(length(date), length(location))
-  )
+  lst <- vec_recycle_common(date = date, location = location)
   alpha <- refraction(lst$date + hr(18), lst$location) + mins(16)
   dusk(lst$date, lst$location, alpha)
 }

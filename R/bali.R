@@ -256,6 +256,9 @@ bali_on_or_before <- function(b_date, date) {
 #' @seealso [balinese_date]
 #' @export
 kajeng_keliwon <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   yr_range <- vec_data(gregorian_year_range(year))
   cap_Delta <- bali_day_from_fixed(0)
   out <- positions_in_range(8, 15, cap_Delta, yr_range[1], yr_range[2]) |>
@@ -267,6 +270,9 @@ kajeng_keliwon <- function(year) {
 #' @rdname kajeng_keliwon
 #' @export
 tumpek <- function(year) {
+  if (length(year) == 0L) {
+    return(gregorian_date())
+  }
   yr_range <- vec_data(gregorian_year_range(year))
   cap_Delta <- bali_day_from_fixed(0)
   out <- positions_in_range(13, 35, cap_Delta, yr_range[1], yr_range[2]) |>
