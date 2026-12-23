@@ -29,3 +29,14 @@ test_that("roman validation", {
   expect_error(roman_date(2024, 3, 2, 7, FALSE), "count")
   expect_error(roman_date(2024, 3, 3, 9, FALSE), "count")
 })
+
+test_that("olympiads", {
+  # Values from the Lisp code
+  expect_equal(olympiad_from_julian_year(-1), c(194, 4))
+  for (year in c(-776, -1, 1, 2024)) {
+    expect_equal(
+      julian_year_from_olympiad(olympiad_from_julian_year(year)),
+      year
+    )
+  }
+})

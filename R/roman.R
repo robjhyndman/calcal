@@ -252,5 +252,7 @@ olympiad_from_julian_year <- function(j_year) {
 julian_year_from_olympiad <- function(o_date) {
   cycle <- olympiad_cycle(o_date)
   year <- olympiad_year(o_date)
-  OLYMPIAD_START + 4 * (cycle - 1) + year - 1 + year >= 0
+  years <- OLYMPIAD_START + 4 * (cycle - 1) + year - 1
+  # There is no year 0
+  years + (years >= 0)
 }
