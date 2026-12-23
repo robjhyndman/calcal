@@ -645,15 +645,19 @@ mesha_sankranti <- function(year) {
 #' Hindu calendars.
 #' Hindu Lunar New Year is the first day of the lunar month of Caitra (month 1).
 #' The Birthday of Rama is on the 8th or 9th day of the first month (Caitra).
-#' Diwali is taken to be the first day of the month of Kartika (month 8), but
-#' is usually celebrated a day or two earlier, on the last day when the moon is
-#' in its 30th lunar day (tithi) at sunset.
+#' Diwali is taken to be the first day of the month of Kartika (month 8) by
+#' default, but is usually celebrated a day or two earlier, on the last day when
+#' the moon is in its 30th lunar day (tithi) at sunset. Use `method = "sunset"`
+#' to obtain this date, based on astronomical calculations. (If the 30th lunar
+#' day does not include a sunset, the last sunset before the new moon is used.)
 #' The Great Night of Shiva is at the end of the 11 month of Magha.
 #' Mesha Sankranti is the day when the sun enters the sign of Aries (Mesha).
 #' Sacred Wednesdays are the 8th day of the lunar month that falls on a Wednesday.
 #' Dates may vary by a day or two due to variations of the lunar calendar and local traditions.
 #'
 #' @param year A numeric vector of Gregorian years
+#' @param method Either `"kartika"` for the first day of Kartika, or `"sunset"`
+#' for the last day when the moon is in its 30th lunar day at sunset.
 #' @return A vector of dates on the Gregorian calendar
 #' @seealso [hindu_lunar_date]
 #' @examples
@@ -662,12 +666,26 @@ mesha_sankranti <- function(year) {
 #' rama(2025:2026)
 #' mesha_sankranti(2025:2026)
 #' diwali(2025:2026)
+#' diwali(2025:2026, method = "sunset")
 #' sacred_wednesdays(2025:2026)
 #' @export
-diwali <- function(year) {
+diwali <- function(year, method = c("kartika", "sunset")) {
+  method <- match.arg(method)
+  if (method == "sunset") {
+    return(as_gregorian(diwali_sunset(year)))
+  }
   hindu_lunar_holiday(8, 1, year) |>
     unlist() |>
     as_gregorian()
+}
+
+diwali_sunset <- function(g_year) {
+  # Last day when the moon is in its 30th lunar day at sunset
+  # (item 71 of the published errata)
+  next_jan1 <- gregorian_new_year(g_year + 1) |> vec_data()
+  l_year <- hindu_lunar_from_fixed(next_jan1)$year
+  approx <- hindu_date_occur(l_year, 7, 30)
+  final_value(approx - 2, function(d) lunar_phase(astro_hindu_sunset(d)) > 180)
 }
 
 hindu_lunar_holiday <- function(l_month, l_day, g_year) {

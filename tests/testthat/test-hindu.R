@@ -36,6 +36,25 @@ test_that("hindu_lunar round trip", {
   expect_equal(cal_hindu_lunar$to_rd(h), rd)
 })
 
+test_that("diwali based on the moon at sunset", {
+  expect_equal(
+    diwali(2020:2028, method = "sunset"),
+    gregorian_date(
+      2020:2028,
+      c(11, 11, 10, 11, 11, 10, 11, 10, 10),
+      c(14, 4, 24, 12, 1, 20, 8, 29, 17)
+    )
+  )
+  # Compare with the Lisp code in item 71 of the published errata
+  years <- c(1800, 1844, 1900, 1960, 2085, 2137, 2188, 2200)
+  expect_equal(
+    vec_data(diwali(years, method = "sunset")),
+    c(657361, 673455, 693891, 715802, 761457, 780474, 799078, 803479)
+  )
+  expect_equal(diwali(2025), diwali(2025, method = "kartika"))
+  expect_error(diwali(2025, method = "sunrise"), "should be one of")
+})
+
 test_that("hindu_holidays", {
   # Compare with Calendrica 4.0
   expect_equal(

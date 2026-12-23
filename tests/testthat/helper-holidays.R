@@ -1,8 +1,9 @@
-# All exported functions of year only
+# All exported functions of year, ignoring any method
 holidays <- Filter(
   function(name) {
     f <- getExportedValue("calcal", name)
-    is.function(f) && identical(sub("t_", "", names(formals(f))), "year")
+    is.function(f) &&
+      identical(sub("t_", "", setdiff(names(formals(f)), "method")), "year")
   },
   getNamespaceExports("calcal")
 )
