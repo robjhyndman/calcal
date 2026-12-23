@@ -859,11 +859,14 @@ hindu_tithi_occur <- function(l_month, tithi, tee, l_year) {
   approx <- hindu_date_occur(l_year, l_month, floor(tithi))
   lunar <- hindu_lunar_day_at_or_after(tithi, approx - 2)
   try <- fixed_from_moment(lunar)
-  tee_h <- standard_from_sundial(try + tee, UJJAIN)
+  tee_h <- standard_from_sundial(try + tee, HINDU_LOCATION)
   try +
     as.numeric(
       !(lunar <= tee_h |
-        hindu_lunar_phase(standard_from_sundial(try + 1 + tee, UJJAIN)) >
+        hindu_lunar_phase(standard_from_sundial(
+          try + 1 + tee,
+          HINDU_LOCATION
+        )) >
           12 * tithi)
     )
 }
