@@ -143,16 +143,12 @@ samaritan_from_fixed <- function(date) {
   miss <- is.na(date)
   moon <- new_year <- rep(NA_real_, length(date))
   # First of month
-  moon[!miss] <- nth_new_moon(
-    samaritan_new_moon_at_or_before(
-      samaritan_noon(date[!miss])
-    )
-  )
+  moon[!miss] <- samaritan_new_moon_at_or_before(samaritan_noon(date[!miss]))
   new_year[!miss] <- samaritan_new_year_on_or_before(moon[!miss])
   month <- 1 + round((moon - new_year) / 29.5)
   year <- round((new_year - SAMARITAN_EPOCH) / 365.25) +
     ceiling((month - 5) / 8)
-  day <- trunc(date - moon + 1.5)
+  day <- date - moon + 1
 
   list(year = year, month = month, day = day)
 }
@@ -161,7 +157,7 @@ fixed_from_samaritan <- function(s_date) {
   # TYPE hebrew-date -> fixed-date
   # Fixed date of Samaritan date.
   miss <- is.na(s_date$year) | is.na(s_date$month) | is.na(s_date$day)
-  ny <- nm <- out <- rep(NA_real_, length(s_date$year))
+  ny <- nm <- rep(NA_real_, length(s_date$year))
   ny[!miss] <- samaritan_new_year_on_or_before(
     floor(
       SAMARITAN_EPOCH +
@@ -172,8 +168,7 @@ fixed_from_samaritan <- function(s_date) {
   nm[!miss] <- samaritan_new_moon_at_or_before(
     ny[!miss] + 29.5 * (s_date$month[!miss] - 1) + 15
   )
-  out[!miss] <- round(nth_new_moon(nm[!miss]) + s_date$day[!miss] - 1)
-  out
+  nm + s_date$day - 1
 }
 
 
@@ -392,7 +387,10 @@ samaritan_new_moon_after <- function(tee) {
   # Fixed date of first new moon after UT moment tee.
   # Modern calculation.
   ceiling(
-    apparent_from_universal(new_moon_at_or_after(tee), SAMARITAN_LOCATION) -
+    apparent_from_universal(
+      nth_new_moon(new_moon_at_or_after(tee)),
+      SAMARITAN_LOCATION
+    ) -
       hr(12)
   )
 }
@@ -402,7 +400,11 @@ samaritan_new_moon_at_or_before <- function(tee) {
   # Fixed-date of last new moon before UT moment tee.
   # Modern calculation.
   ceiling(
-    apparent_from_universal(new_moon_before(tee), SAMARITAN_LOCATION) - hr(12)
+    apparent_from_universal(
+      nth_new_moon(new_moon_before(tee)),
+      SAMARITAN_LOCATION
+    ) -
+      hr(12)
   )
 }
 
@@ -414,8 +416,8 @@ samaritan_new_year_on_or_before <- function(date) {
   one_date <- function(date, g_year) {
     # All possible March 11's.
     dates <- julian_in_gregorian(MARCH, 11, g_year - c(1, 0))
-    nnm <- nth_new_moon(samaritan_new_moon_after(samaritan_noon(dates)))
-    utils::tail(nnm[nnm <= date], 1)
+    nm <- samaritan_new_moon_after(samaritan_noon(vec_data(dates)))
+    utils::tail(nm[nm <= date], 1)
   }
   unlist(mapply(one_date, date, g_year))
 }
