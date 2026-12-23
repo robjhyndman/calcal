@@ -16,6 +16,12 @@ authors:
 
 navbar:
   type: light
+  structure:
+    left: [intro, reference, articles, tutorials, news, app]
+  components:
+    app:
+      text: App
+      href: https://pkg.robjhyndman.com/calcal/app/
 
 reference:
   - title: "Package"
