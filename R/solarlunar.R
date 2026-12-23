@@ -687,8 +687,7 @@ new_moons <- function(year) {
 full_moons <- function(year) {
   first <- new_moon_at_or_after(gregorian_date(min(year), JANUARY, 1) - 16)
   last <- new_moon_before(gregorian_date(max(year) + 1, JANUARY, 1) + 16)
-  nm <- nth_new_moon(first:last)
-  fm <- as_gregorian(nm + MEAN_SYNODIC_MONTH / 2)
+  fm <- as_gregorian(lunar_phase_at_or_after(FULL, nth_new_moon(first:last)))
   y <- granularity(fm, "year")
   fm[y %in% year]
 }

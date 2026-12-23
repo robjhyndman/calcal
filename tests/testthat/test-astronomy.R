@@ -61,3 +61,11 @@ test_that("moonset away from Greenwich", {
     tolerance = 1e-4
   )
 })
+
+test_that("full_moons", {
+  # Compare with Calendrica 4.0
+  expect_equal(
+    full_moons(2025),
+    gregorian_date(2025, 1:12, c(13, 12, 14, 13, 12, 11, 10, 9, 7, 7, 5, 4))
+  )
+})
