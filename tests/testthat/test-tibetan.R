@@ -41,3 +41,9 @@ test_that("tibetan dates that do not exist", {
   # Day 1 of the year is skipped in 2028
   expect_equal(format(as_tibetan(losar(2028))), "2028-mchu-2")
 })
+
+test_that("tibetan lunar months are counted exactly", {
+  # Some dates before 500 BCE were wrong due to rounding error
+  rd <- seq(-400000, -180000, by = 101)
+  expect_equal(cal_tibetan$to_rd(cal_tibetan$from_rd(rd)), rd)
+})

@@ -1,18 +1,13 @@
 # Tibetan Calendar Functions
 
 # Tibetan epoch constant
-TIBETAN_ENOCH <- -46410 # vec_data(gregorian_date(-127, DECEMBER, 7))
+TIBETAN_EPOCH <- -46410 # vec_data(gregorian_date(-127, DECEMBER, 7))
 
 fixed_from_tibetan <- function(t_date) {
   # Lunar month count
-  months <- floor(
-    804 /
-      65 *
-      (t_date$year - 1) +
-      67 / 65 * t_date$month -
-      t_date$leap_month +
-      64 / 65
-  )
+  months <- (804 * (t_date$year - 1) + 67 * t_date$month + 64) %/%
+    65 -
+    t_date$leap_month
   # Lunar day count
   days <- 30 * months + t_date$day
   # Mean civil days since epoch
@@ -22,7 +17,7 @@ fixed_from_tibetan <- function(t_date) {
   sun <- -tibetan_sun_equation(12 * solar_anomaly)
   moon <- tibetan_moon_equation(28 * lunar_anomaly)
 
-  floor(TIBETAN_ENOCH + mean + sun + moon)
+  floor(TIBETAN_EPOCH + mean + sun + moon)
 }
 
 # Allows days and months that do not exist
@@ -40,7 +35,7 @@ tibetan_from_fixed <- function(date) {
   date <- vec_data(date)
   # Tibetan lunar date corresponding to fixed date
   cap_Y <- 365 + 4975 / 18382 # Average Tibetan year
-  years <- ceiling((date - TIBETAN_ENOCH) / cap_Y)
+  years <- ceiling((date - TIBETAN_EPOCH) / cap_Y)
   # Search for year
   year0 <- final_value(years, function(y) {
     date >= tibetan_to_rd(y, 1, FALSE, 1, FALSE)
