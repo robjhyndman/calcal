@@ -44,3 +44,20 @@ test_that("lunar", {
     tolerance = .1
   )
 })
+
+test_that("moonset away from Greenwich", {
+  # Compare with Calendrica 4.0
+  dates <- gregorian_date(2025, 1, 5:9)
+  new_york <- location(40.7, -74, 10, -5)
+  auckland <- location(-36.85, 174.76, 0, 12)
+  expect_equal(
+    as.numeric(moonset(dates, new_york)),
+    c(23.3348, NA, 0.5510, 1.7875, 3.0674),
+    tolerance = 1e-4
+  )
+  expect_equal(
+    as.numeric(moonset(dates, auckland)),
+    c(23.1645, 23.5873, NA, 0.0414, 0.5558),
+    tolerance = 1e-4
+  )
+})

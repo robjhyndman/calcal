@@ -618,7 +618,7 @@ moonset <- function(date, location) {
     SIMPLIFY = TRUE
   )
   out <- pmax(standard_from_universal(set, lst$location), lst$date) # May be just before midnight.
-  out[set >= (lst$date + 1)] <- NA
+  out[set >= (tee + 1)] <- NA
   as_time_of_day(out)
 }
 
