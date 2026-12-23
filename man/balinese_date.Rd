@@ -56,6 +56,12 @@ weeks, of lengths 1, 2, ..., 10 days. The 210 day cycles are unnumbered,
 so a Balinese date does not identify a unique day. Instead, \code{balinese_date()}
 returns the latest matching day on or before a reference date.
 }
+\details{
+Dates are printed in the customary way, giving the names of the day in the
+7-day week (saptawara), the day in the 5-day week (pancawara), and the
+week within the 210-day cycle (wuku); for example, Buda-Keliwon-Dunggulan.
+These three names identify each of the 210 days.
+}
 \examples{
 gregorian_date(2025, 6, 1:10) |>
   as_balinese()

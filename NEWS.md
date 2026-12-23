@@ -13,6 +13,7 @@
 - `yom_ha_zikkaron()`, `sh_ela()` and `birkath_ha_hama()` give the dates of more Jewish holidays and special days.
 - `diwali()` gains a `method` argument, with `method = "sunset"` giving the day on which Diwali is usually celebrated.
 - `balinese_date()` gains an `on_or_before` argument, giving a reference date used to choose between repeated dates.
+- Balinese dates are now printed using the names of the saptawara, pancawara and wuku (e.g., Buda-Keliwon-Dunggulan).
 - `hindu_lunar_date()` is now exported.
 
 ## Bug fixes

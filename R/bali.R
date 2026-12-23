@@ -81,6 +81,57 @@ validate_balinese <- function(date) {
   )
 }
 
+format_balinese <- function(date) {
+  saptawara <- c(
+    "Redite",
+    "Soma",
+    "Anggara",
+    "Buda",
+    "Wraspati",
+    "Sukra",
+    "Saniscara"
+  )
+  pancawara <- c("Umanis", "Paing", "Pon", "Wage", "Keliwon")
+  wuku <- c(
+    "Sinta",
+    "Landep",
+    "Ukir",
+    "Kulantir",
+    "Taulu",
+    "Gumbreg",
+    "Wariga",
+    "Warigadian",
+    "Julungwangi",
+    "Sungsang",
+    "Dunggulan",
+    "Kuningan",
+    "Langkir",
+    "Medangsia",
+    "Pujut",
+    "Pahang",
+    "Krulut",
+    "Merakih",
+    "Tambir",
+    "Medangkungan",
+    "Matal",
+    "Uye",
+    "Menail",
+    "Parangbakat",
+    "Bala",
+    "Ugu",
+    "Wayang",
+    "Kelawu",
+    "Dukut",
+    "Watugunung"
+  )
+  paste(
+    saptawara[bali_saptawara_from_fixed(date)],
+    pancawara[bali_pancawara_from_fixed(date)],
+    wuku[bali_week_from_fixed(date)],
+    sep = "-"
+  )
+}
+
 #' @rdname new_calendar
 #' @format NULL
 #' @export
@@ -100,7 +151,7 @@ cal_balinese <- new_calendar(
     "dasawara"
   ),
   validate_balinese,
-  format_date,
+  format_balinese,
   bali_pawukon_from_fixed,
   fixed_from_bali
 )
@@ -111,6 +162,11 @@ cal_balinese <- new_calendar(
 #' weeks, of lengths 1, 2, ..., 10 days. The 210 day cycles are unnumbered,
 #' so a Balinese date does not identify a unique day. Instead, `balinese_date()`
 #' returns the latest matching day on or before a reference date.
+#'
+#' Dates are printed in the customary way, giving the names of the day in the
+#' 7-day week (saptawara), the day in the 5-day week (pancawara), and the
+#' week within the 210-day cycle (wuku); for example, Buda-Keliwon-Dunggulan.
+#' These three names identify each of the 210 days.
 #'
 #' @param luang A numeric vector
 #' @param dwiwara A numeric vector

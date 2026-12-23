@@ -63,3 +63,20 @@ test_that("balinese reference dates", {
   expect_equal(bali("2024-04-18"), rd - 210 * (1 + (rd - 210 > 738994)))
   expect_warning(bali(NULL), "on_or_before")
 })
+
+test_that("balinese format", {
+  # Saraswati, Pagerwesi, Galungan and Kuningan
+  dates <- gregorian_date(2025, c(2, 2, 4, 5), c(8, 12, 23, 3))
+  expect_equal(
+    format(as_balinese(dates)),
+    c(
+      "Saniscara-Umanis-Watugunung",
+      "Buda-Keliwon-Sinta",
+      "Buda-Keliwon-Dunggulan",
+      "Saniscara-Keliwon-Kuningan"
+    )
+  )
+  expect_equal(format(as_balinese(NA_real_)), "NA-NA-NA")
+  # Every day of the cycle has a different name
+  expect_length(unique(format(as_balinese(739000:739209))), 210)
+})
