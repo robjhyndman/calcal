@@ -15,6 +15,10 @@ oislamic_date(year = integer(), month = integer(), day = integer())
 
 as_oislamic(date)
 
+alt_oislamic_date(year = integer(), month = integer(), day = integer())
+
+as_alt_oislamic(date)
+
 saudi_date(year = integer(), month = integer(), day = integer())
 
 as_saudi(date)
@@ -44,11 +48,13 @@ An islamic vector object
 
 ## Details
 
-Three variations are implemented here. The standard Islamic calendar is
+Four variations are implemented here. The standard Islamic calendar is
 available using `as_islamic` and `islamic_date`. The Saudi Islamic
 calendar uses `as_saudi` and `saudi_date`, while the traditional
 observational Islamic calendar is available using `as_oislamic` and
-`oislamic_date`.
+`oislamic_date`. Months based on observation occasionally have 31 days.
+An alternative version, using `as_alt_oislamic` and `alt_oislamic_date`,
+limits months to 30 days by starting the next month early.
 
 ## See also
 

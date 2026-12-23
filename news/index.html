@@ -47,6 +47,20 @@
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>New astronomical Bahá’í calendar, followed since 2015: <code><a href="../reference/bahai.html">astro_bahai_date()</a></code>, <code><a href="../reference/bahai.html">as_astro_bahai()</a></code> and <code>cal_astro_bahai</code>.</li>
+<li>New astronomical Hindu solar and lunar calendars: <code><a href="../reference/astro_hindu_solar_date.html">astro_hindu_solar_date()</a></code>, <code><a href="../reference/astro_hindu_solar_date.html">astro_hindu_lunar_date()</a></code>, and the corresponding <code>as_</code> and <code>cal_</code> objects.</li>
+<li>New observational Islamic and Hebrew calendars with months limited to 30 days: <code><a href="../reference/islamic.html">alt_oislamic_date()</a></code>, <code><a href="../reference/hebrew.html">alt_ohebrew_date()</a></code>, and the corresponding <code>as_</code> and <code>cal_</code> objects.</li>
+<li>New Mayan Haab, Tzolkin and calendar round calendars: <code><a href="../reference/mayan_haab_date.html">mayan_haab_date()</a></code>, <code><a href="../reference/mayan_haab_date.html">mayan_tzolkin_date()</a></code>, <code><a href="../reference/mayan_haab_date.html">mayan_round_date()</a></code>, and the corresponding <code>as_</code> and <code>cal_</code> objects.</li>
+<li>
+<code><a href="../reference/mayan_year_bearer.html">mayan_year_bearer()</a></code> gives the name of the first day of the Mayan year.</li>
+<li>New Aztec Xihuitl, Tonalpohualli and calendar round calendars: <code><a href="../reference/aztec_xihuitl_date.html">aztec_xihuitl_date()</a></code>, <code><a href="../reference/aztec_xihuitl_date.html">aztec_tonalpohualli_date()</a></code>, <code><a href="../reference/aztec_xihuitl_date.html">aztec_round_date()</a></code>, and the corresponding <code>as_</code> and <code>cal_</code> objects.</li>
+<li>
+<code><a href="../reference/aztec_xiuhmolpilli.html">aztec_xiuhmolpilli()</a></code> gives the names of Aztec years.</li>
+<li>New Akan calendar: <code><a href="../reference/akan_date.html">akan_date()</a></code>, <code><a href="../reference/akan_date.html">as_akan()</a></code> and <code>cal_akan</code>.</li>
+<li>
+<code><a href="../reference/balinese_date.html">balinese_date()</a></code> has a new argument <code>on_or_before</code>, giving a reference date used to choose between repeated dates.</li>
+<li>New Jewish holidays and special days: <code><a href="../reference/jewish.html">yom_ha_zikkaron()</a></code>, <code><a href="../reference/jewish.html">sh_ela()</a></code> and <code><a href="../reference/jewish.html">birkath_ha_hama()</a></code>.</li>
+<li>
+<code><a href="../reference/diwali.html">diwali()</a></code> has a new argument <code>method</code>. Use <code>method = "sunset"</code> for the day on which Diwali is usually celebrated.</li>
 <li>
 <code><a href="../reference/hindu_solar_date.html">hindu_lunar_date()</a></code> is now exported.</li>
 <li>
@@ -63,6 +77,7 @@
 <li>Hindu lunar and solar dates are now correct when an event is within seconds of sunrise (about one date in 7,500).</li>
 <li>Old Hindu solar dates are no longer a day out for one month every 576 years.</li>
 <li>Holidays falling on 31 December are no longer omitted (e.g., <code>ramadan(1997)</code>).</li>
+<li>Holiday functions now return no dates when given no years, rather than an error.</li>
 <li>US holidays and <code><a href="../reference/christian.html">epiphany()</a></code> now return a date for every year given, not just the first.</li>
 <li>
 <code><a href="../reference/christian.html">astronomical_easter()</a></code> now returns a date for every year given, not just the first (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/robjhyndman/calcal/issues/32" class="external-link">#32</a>).</li>

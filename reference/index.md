@@ -9,6 +9,10 @@
 ## Create new calendars and dates
 
 - [`new_calendar()`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_akan`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_aztec_xihuitl`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_aztec_tonalpohualli`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_aztec_round`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_babylonian`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_bahai`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_astro_bahai`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
@@ -30,12 +34,19 @@
   [`cal_iso`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_julian`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_oislamic`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_alt_oislamic`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_saudi`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_ohebrew`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_alt_ohebrew`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_samaritan`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_mayan`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_mayan_haab`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_mayan_tzolkin`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_mayan_round`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_hindu_lunar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_hindu_solar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_astro_hindu_solar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+  [`cal_astro_hindu_lunar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_old_hindu_solar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_old_hindu_lunar`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
   [`cal_persian`](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
@@ -58,6 +69,24 @@
 - [`babylonian_date()`](https://pkg.robjhyndman.com/calcal/reference/babylonian_date.md)
   [`as_babylonian()`](https://pkg.robjhyndman.com/calcal/reference/babylonian_date.md)
   : Babylonian calendar dates
+
+## Akan calendar
+
+- [`akan_date()`](https://pkg.robjhyndman.com/calcal/reference/akan_date.md)
+  [`as_akan()`](https://pkg.robjhyndman.com/calcal/reference/akan_date.md)
+  : Akan calendar dates
+
+## Aztec calendars
+
+- [`aztec_xihuitl_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  [`aztec_tonalpohualli_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  [`aztec_round_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  [`as_aztec_xihuitl()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  [`as_aztec_tonalpohualli()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  [`as_aztec_round()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md)
+  : Aztec calendar dates
+- [`aztec_xiuhmolpilli()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xiuhmolpilli.md)
+  : Aztec year names
 
 ## Baháʼí calendar
 
@@ -115,6 +144,8 @@
   [`as_hebrew()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
   [`ohebrew_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
   [`as_ohebrew()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
+  [`alt_ohebrew_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
+  [`as_alt_ohebrew()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
   [`samaritan_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
   [`as_samaritan()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md)
   : Hebrew calendar dates
@@ -130,6 +161,11 @@
   [`as_old_hindu_solar()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
   [`as_old_hindu_lunar()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
   : Hindu solar and lunar calendar dates
+- [`astro_hindu_solar_date()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md)
+  [`astro_hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md)
+  [`as_astro_hindu_solar()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md)
+  [`as_astro_hindu_lunar()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md)
+  : Astronomical Hindu solar and lunar calendar dates
 
 ## Icelandic calendar
 
@@ -143,6 +179,8 @@
   [`as_islamic()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
   [`oislamic_date()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
   [`as_oislamic()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
+  [`alt_oislamic_date()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
+  [`as_alt_oislamic()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
   [`saudi_date()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
   [`as_saudi()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md)
   : Islamic calendar dates
@@ -164,6 +202,15 @@
 - [`mayan_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_date.md)
   [`as_mayan()`](https://pkg.robjhyndman.com/calcal/reference/mayan_date.md)
   : Mayan calendar dates
+- [`mayan_haab_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  [`mayan_tzolkin_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  [`mayan_round_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  [`as_mayan_haab()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  [`as_mayan_tzolkin()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  [`as_mayan_round()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
+  : Mayan Haab, Tzolkin and calendar round dates
+- [`mayan_year_bearer()`](https://pkg.robjhyndman.com/calcal/reference/mayan_year_bearer.md)
+  : Mayan year bearers
 
 ## Persian calendar
 
@@ -214,6 +261,9 @@
   [`rosh_hashanah()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
   [`sukkot()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
   [`shavuot()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
+  [`yom_ha_zikkaron()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
+  [`sh_ela()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
+  [`birkath_ha_hama()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
   : Jewish Holidays
 - [`islamic_new_year()`](https://pkg.robjhyndman.com/calcal/reference/islamic_holidays.md)
   [`mawlid()`](https://pkg.robjhyndman.com/calcal/reference/islamic_holidays.md)

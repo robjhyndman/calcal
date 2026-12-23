@@ -19,6 +19,44 @@
   [`astro_bahai_date()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md),
   [`as_astro_bahai()`](https://pkg.robjhyndman.com/calcal/reference/bahai.md)
   and `cal_astro_bahai`.
+- New astronomical Hindu solar and lunar calendars:
+  [`astro_hindu_solar_date()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md),
+  [`astro_hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md),
+  and the corresponding `as_` and `cal_` objects.
+- New observational Islamic and Hebrew calendars with months limited to
+  30 days:
+  [`alt_oislamic_date()`](https://pkg.robjhyndman.com/calcal/reference/islamic.md),
+  [`alt_ohebrew_date()`](https://pkg.robjhyndman.com/calcal/reference/hebrew.md),
+  and the corresponding `as_` and `cal_` objects.
+- New Mayan Haab, Tzolkin and calendar round calendars:
+  [`mayan_haab_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md),
+  [`mayan_tzolkin_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md),
+  [`mayan_round_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md),
+  and the corresponding `as_` and `cal_` objects.
+- [`mayan_year_bearer()`](https://pkg.robjhyndman.com/calcal/reference/mayan_year_bearer.md)
+  gives the name of the first day of the Mayan year.
+- New Aztec Xihuitl, Tonalpohualli and calendar round calendars:
+  [`aztec_xihuitl_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md),
+  [`aztec_tonalpohualli_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md),
+  [`aztec_round_date()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xihuitl_date.md),
+  and the corresponding `as_` and `cal_` objects.
+- [`aztec_xiuhmolpilli()`](https://pkg.robjhyndman.com/calcal/reference/aztec_xiuhmolpilli.md)
+  gives the names of Aztec years.
+- New Akan calendar:
+  [`akan_date()`](https://pkg.robjhyndman.com/calcal/reference/akan_date.md),
+  [`as_akan()`](https://pkg.robjhyndman.com/calcal/reference/akan_date.md)
+  and `cal_akan`.
+- [`balinese_date()`](https://pkg.robjhyndman.com/calcal/reference/balinese_date.md)
+  has a new argument `on_or_before`, giving a reference date used to
+  choose between repeated dates.
+- New Jewish holidays and special days:
+  [`yom_ha_zikkaron()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md),
+  [`sh_ela()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md)
+  and
+  [`birkath_ha_hama()`](https://pkg.robjhyndman.com/calcal/reference/jewish.md).
+- [`diwali()`](https://pkg.robjhyndman.com/calcal/reference/diwali.md)
+  has a new argument `method`. Use `method = "sunset"` for the day on
+  which Diwali is usually celebrated.
 - [`hindu_lunar_date()`](https://pkg.robjhyndman.com/calcal/reference/hindu_solar_date.md)
   is now exported.
 - [`day_of_year()`](https://pkg.robjhyndman.com/calcal/reference/gregorian-parts.md)
@@ -44,6 +82,8 @@
   years.
 - Holidays falling on 31 December are no longer omitted (e.g.,
   `ramadan(1997)`).
+- Holiday functions now return no dates when given no years, rather than
+  an error.
 - US holidays and
   [`epiphany()`](https://pkg.robjhyndman.com/calcal/reference/christian.md)
   now return a date for every year given, not just the first.

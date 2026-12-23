@@ -2,8 +2,9 @@
 
 The Balinese calendar repeats every 210 days. It has 10 concurrent
 weeks, of lengths 1, 2, ..., 10 days. The 210 day cycles are unnumbered,
-so there is no way to convert a Balinese date into a unique date on
-another calendar.
+so a Balinese date does not identify a unique day. Instead,
+`balinese_date()` returns the latest matching day on or before a
+reference date.
 
 ## Usage
 
@@ -18,7 +19,8 @@ balinese_date(
   saptawara = integer(),
   asatawara = integer(),
   sangawara = integer(),
-  dasawara = integer()
+  dasawara = integer(),
+  on_or_before = NULL
 )
 
 as_balinese(date)
@@ -66,6 +68,11 @@ as_balinese(date)
 
   A numeric vector
 
+- on_or_before:
+
+  Reference dates on any calendar. If `NULL`, the last occurrence in the
+  current Gregorian year is used, with a warning.
+
 - date:
 
   A vector of dates on some calendar.
@@ -89,4 +96,8 @@ gregorian_date(2025, 6, 1:10) |>
 #>  [5] TRUE-02-03-03-03-03-05-03-06-06  FALSE-01-01-04-04-04-06-04-07-01
 #>  [7] TRUE-02-02-01-05-05-07-05-08-08  FALSE-01-03-02-01-06-01-06-09-01
 #>  [9] TRUE-02-01-03-02-01-02-07-01-04  FALSE-01-02-04-03-02-03-08-02-01
+balinese_date(0, 1, 1, 1, 3, 1, 1, 5, 7, 3, on_or_before = "2025-12-31") |>
+  as_gregorian()
+#> <gregorian[1]>
+#> [1] 2025-Jun-15
 ```

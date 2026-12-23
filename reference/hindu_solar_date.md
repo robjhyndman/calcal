@@ -1,9 +1,12 @@
 # Hindu solar and lunar calendar dates
 
-There are four Hindu calendars implemented: modern Hindu solar and lunar
-calendars, and the old Hindu solar and lunar calendars. Hindu solar
-months are 1/12 of a solar year (approximately 30.44 days), while lunar
-months are based on the lunar cycle (approximately 29.53 days).
+There are six Hindu calendars implemented: modern Hindu solar and lunar
+calendars, the old Hindu solar and lunar calendars, and the astronomical
+versions described in
+[`astro_hindu_solar_date()`](https://pkg.robjhyndman.com/calcal/reference/astro_hindu_solar_date.md).
+Hindu solar months are 1/12 of a solar year (approximately 30.44 days),
+while lunar months are based on the lunar cycle (approximately 29.53
+days).
 
 ## Usage
 

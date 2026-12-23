@@ -62,6 +62,10 @@ or 13 months per year.</p>
 <span></span>
 <span><span class="fu">as_ohebrew</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">alt_ohebrew_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_alt_ohebrew</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">samaritan_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">as_samaritan</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span></code></pre></div>
@@ -95,7 +99,9 @@ or 13 months per year.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The observational Hebrew calendar ("ohebrew") is the classical calendar where the
 new month began with the reported observation of the crescent new moon. In this
-implementation, Haifa is taken as the point of observation.</p>
+implementation, Haifa is taken as the point of observation. Months based on
+observation occasionally have 31 days. An alternative version ("alt_ohebrew") limits
+months to 30 days by starting the next month early.</p>
 <p>The Samaritan calendar is similar, but the moment of new moon marking the start of
 each new month is based on a traditional reckoning of the lunar cycle,</p>
     </div>

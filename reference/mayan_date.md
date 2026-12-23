@@ -1,9 +1,9 @@
 # Mayan calendar dates
 
 There are three Mayan calendars: the famous "long count" calendar, the
-"Haab" calendar, and the "Tzolkin" calendar. Of these, only the long
-count calendar can be converted to and from other calendars, so it is
-the only one that has been implemented here.
+"Haab" calendar, and the "Tzolkin" calendar. Only long count dates
+identify unique days. For the others, see
+[`mayan_haab_date()`](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md).
 
 ## Usage
 
@@ -58,7 +58,8 @@ days (approximately 394 years).
 
 ## See also
 
-[cal_mayan](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md)
+[cal_mayan](https://pkg.robjhyndman.com/calcal/reference/new_calendar.md),
+[mayan_haab_date](https://pkg.robjhyndman.com/calcal/reference/mayan_haab_date.md)
 
 ## Examples
 

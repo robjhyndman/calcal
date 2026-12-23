@@ -3,9 +3,11 @@
 Hindu calendars.
 Hindu Lunar New Year is the first day of the lunar month of Caitra (month 1).
 The Birthday of Rama is on the 8th or 9th day of the first month (Caitra).
-Diwali is taken to be the first day of the month of Kartika (month 8), but
-is usually celebrated a day or two earlier, on the last day when the moon is
-in its 30th lunar day (tithi) at sunset.
+Diwali is taken to be the first day of the month of Kartika (month 8) by
+default, but is usually celebrated a day or two earlier, on the last day when
+the moon is in its 30th lunar day (tithi) at sunset. Use method = &quot;sunset&quot;
+to obtain this date, based on astronomical calculations. (If the 30th lunar
+day does not include a sunset, the last sunset before the new moon is used.)
 The Great Night of Shiva is at the end of the 11 month of Magha.
 Mesha Sankranti is the day when the sun enters the sign of Aries (Mesha).
 Sacred Wednesdays are the 8th day of the lunar month that falls on a Wednesday.
@@ -13,9 +15,11 @@ Dates may vary by a day or two due to variations of the lunar calendar and local
 Hindu calendars.
 Hindu Lunar New Year is the first day of the lunar month of Caitra (month 1).
 The Birthday of Rama is on the 8th or 9th day of the first month (Caitra).
-Diwali is taken to be the first day of the month of Kartika (month 8), but
-is usually celebrated a day or two earlier, on the last day when the moon is
-in its 30th lunar day (tithi) at sunset.
+Diwali is taken to be the first day of the month of Kartika (month 8) by
+default, but is usually celebrated a day or two earlier, on the last day when
+the moon is in its 30th lunar day (tithi) at sunset. Use method = &quot;sunset&quot;
+to obtain this date, based on astronomical calculations. (If the 30th lunar
+day does not include a sunset, the last sunset before the new moon is used.)
 The Great Night of Shiva is at the end of the 11 month of Magha.
 Mesha Sankranti is the day when the sun enters the sign of Aries (Mesha).
 Sacred Wednesdays are the 8th day of the lunar month that falls on a Wednesday.
@@ -61,9 +65,11 @@ Dates may vary by a day or two due to variations of the lunar calendar and local
 Hindu calendars.
 Hindu Lunar New Year is the first day of the lunar month of Caitra (month 1).
 The Birthday of Rama is on the 8th or 9th day of the first month (Caitra).
-Diwali is taken to be the first day of the month of Kartika (month 8), but
-is usually celebrated a day or two earlier, on the last day when the moon is
-in its 30th lunar day (tithi) at sunset.
+Diwali is taken to be the first day of the month of Kartika (month 8) by
+default, but is usually celebrated a day or two earlier, on the last day when
+the moon is in its 30th lunar day (tithi) at sunset. Use <code>method = "sunset"</code>
+to obtain this date, based on astronomical calculations. (If the 30th lunar
+day does not include a sunset, the last sunset before the new moon is used.)
 The Great Night of Shiva is at the end of the 11 month of Magha.
 Mesha Sankranti is the day when the sun enters the sign of Aries (Mesha).
 Sacred Wednesdays are the 8th day of the lunar month that falls on a Wednesday.
@@ -76,7 +82,7 @@ Dates may vary by a day or two due to variations of the lunar calendar and local
 <span></span>
 <span><span class="fu">mesha_sankranti</span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">diwali</span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
+<span><span class="fu">diwali</span><span class="op">(</span><span class="va">year</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"kartika"</span>, <span class="st">"sunset"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">shiva</span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
 <span></span>
@@ -91,6 +97,11 @@ Dates may vary by a day or two due to variations of the lunar calendar and local
 
 <dl><dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a></dt>
 <dd><p>A numeric vector of Gregorian years</p></dd>
+
+
+<dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
+<dd><p>Either <code>"kartika"</code> for the first day of Kartika, or <code>"sunset"</code>
+for the last day when the moon is in its 30th lunar day at sunset.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -119,6 +130,9 @@ Dates may vary by a day or two due to variations of the lunar calendar and local
 <span class="r-in"><span><span class="fu">diwali</span><span class="op">(</span><span class="fl">2025</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;gregorian[2]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2025-Oct-22 2026-Nov-10</span>
+<span class="r-in"><span><span class="fu">diwali</span><span class="op">(</span><span class="fl">2025</span><span class="op">:</span><span class="fl">2026</span>, method <span class="op">=</span> <span class="st">"sunset"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;gregorian[2]&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2025-Oct-20 2026-Nov-08</span>
 <span class="r-in"><span><span class="fu">sacred_wednesdays</span><span class="op">(</span><span class="fl">2025</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;gregorian[3]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2025-Feb-05 2025-Oct-29 2026-Jul-22</span>

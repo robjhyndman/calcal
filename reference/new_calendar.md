@@ -17,6 +17,14 @@ new_calendar(
   to_rd
 )
 
+cal_akan
+
+cal_aztec_xihuitl
+
+cal_aztec_tonalpohualli
+
+cal_aztec_round
+
 cal_babylonian
 
 cal_bahai
@@ -59,17 +67,31 @@ cal_julian
 
 cal_oislamic
 
+cal_alt_oislamic
+
 cal_saudi
 
 cal_ohebrew
+
+cal_alt_ohebrew
 
 cal_samaritan
 
 cal_mayan
 
+cal_mayan_haab
+
+cal_mayan_tzolkin
+
+cal_mayan_round
+
 cal_hindu_lunar
 
 cal_hindu_solar
+
+cal_astro_hindu_solar
+
+cal_astro_hindu_lunar
 
 cal_old_hindu_solar
 

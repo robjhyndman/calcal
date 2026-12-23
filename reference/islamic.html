@@ -59,6 +59,10 @@ religion is Islam.</p>
 <span></span>
 <span><span class="fu">as_oislamic</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">alt_oislamic_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_alt_oislamic</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">saudi_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>, day <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">as_saudi</span><span class="op">(</span><span class="va">date</span><span class="op">)</span></span></code></pre></div>
@@ -90,10 +94,13 @@ religion is Islam.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Three variations are implemented here. The standard Islamic calendar
+    <p>Four variations are implemented here. The standard Islamic calendar
 is available using <code>as_islamic</code> and <code>islamic_date</code>. The Saudi Islamic calendar
 uses <code>as_saudi</code> and <code>saudi_date</code>, while the traditional observational
-Islamic calendar is available using <code>as_oislamic</code> and <code>oislamic_date</code>.</p>
+Islamic calendar is available using <code>as_oislamic</code> and <code>oislamic_date</code>.
+Months based on observation occasionally have 31 days. An alternative version,
+using <code>as_alt_oislamic</code> and <code>alt_oislamic_date</code>, limits months to 30 days by
+starting the next month early.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -17,6 +17,10 @@ ohebrew_date(year = integer(), month = integer(), day = integer())
 
 as_ohebrew(date)
 
+alt_ohebrew_date(year = integer(), month = integer(), day = integer())
+
+as_alt_ohebrew(date)
+
 samaritan_date(year = integer(), month = integer(), day = integer())
 
 as_samaritan(date)
@@ -49,7 +53,9 @@ A hebrew vector object
 The observational Hebrew calendar ("ohebrew") is the classical calendar
 where the new month began with the reported observation of the crescent
 new moon. In this implementation, Haifa is taken as the point of
-observation.
+observation. Months based on observation occasionally have 31 days. An
+alternative version ("alt_ohebrew") limits months to 30 days by starting
+the next month early.
 
 The Samaritan calendar is similar, but the moment of new moon marking
 the start of each new month is based on a traditional reckoning of the
