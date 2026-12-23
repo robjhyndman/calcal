@@ -295,9 +295,10 @@ passover <- function(year) {
 }
 
 omer <- function(date) {
-  u <- date - passover(gregorian_year_from_fixed(date))
+  date <- vec_data(date)
+  u <- date - vec_data(passover(gregorian_year_from_fixed(date)))
   u[u < 1 | u > 49] <- NA
-  c(u %/% 7, u %% 7)
+  list(weeks = u %/% 7, days = u %% 7)
 }
 
 #' @rdname jewish

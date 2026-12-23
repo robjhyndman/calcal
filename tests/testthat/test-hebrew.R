@@ -290,3 +290,12 @@ test_that("hebrew validation messages list the invalid dates", {
   expect_error(hebrew_date(5784:5786, 13, 1), "the year 5785, 5786$")
   expect_error(hebrew_date(5784:5785, 2:3, 30), "in month 5784 - 2$")
 })
+
+test_that("omer", {
+  # Values from the Lisp code
+  date <- as_gregorian(c(738995, 739000, 739010, 739045, 739050))
+  expect_equal(
+    omer(date),
+    list(weeks = c(NA, 0, 1, 6, NA), days = c(NA, 1, 4, 4, NA))
+  )
+})
