@@ -299,3 +299,29 @@ test_that("omer", {
     list(weeks = c(NA, 0, 1, 6, NA), days = c(NA, 1, 4, 4, NA))
   )
 })
+
+test_that("yahrzeit", {
+  # Values from the Lisp code for 5784 (a leap year) and 5785
+  deaths <- hebrew_date(
+    c(5700, 5700, 5700, 5700, 5701, 5710),
+    c(8, 9, 12, 13, 12, 1),
+    c(30, 30, 30, 14, 29, 15)
+  )
+  y5784 <- c(738837, 738867, 738955, 738969, 738954, 738999)
+  y5785 <- c(739221, 739251, 739310, 739324, 739339, 739354)
+  expect_equal(vec_data(yahrzeit(deaths, 5784)), y5784)
+  expect_equal(vec_data(yahrzeit(deaths, 5785)), y5785)
+  # Several years for one date
+  for (i in seq_along(deaths)) {
+    expect_equal(
+      vec_data(yahrzeit(deaths[i], 5784:5785)),
+      c(y5784[i], y5785[i])
+    )
+  }
+  # Dates on other calendars
+  expect_equal(yahrzeit(as_gregorian(deaths), 5785), yahrzeit(deaths, 5785))
+  expect_equal(
+    yahrzeit_in_gregorian(deaths[4], 2024),
+    as_gregorian(738969)
+  )
+})

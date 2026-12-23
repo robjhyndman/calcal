@@ -362,43 +362,26 @@ hebrew_birthday_in_gregorian <- function(birthdate, g_year) {
 }
 
 yahrzeit <- function(death_date, h_year) {
-  lst <- base_granularities(death_date)
-  death_day <- lst$day
-  death_month <- lst$month
-  death_year <- lst$year
-
-  out <- hebrew_date(h_year, death_month, 1) + death_day - 1
-  case1 <- death_month == MARHESHVAN &
-    death_day == 30 &
-    !long_marheshvan(death_year + 1)
-  case2 <- !case1 &
-    death_month == KISLEV &
-    death_day == 30 &
-    short_kislev(death_year + 1)
-  case3 <- !case1 &
-    !case2 &
-    death_month == ADARII
-  case4 <- !case1 &
-    !case2 &
-    !case3 &
-    death_day == 30 &
-    death_month == ADAR &
-    !hebrew_leap_year(h_year)
-  case5 <- !case1 &
-    !case2 &
-    !case3 &
-    !case4 &
-    death_month == ADAR &
-    hebrew_leap_year(h_year)
-  out[case1] <- hebrew_date(h_year, KISLEV, 1) - 1
-  out[case2] <- hebrew_date(h_year, TEVET, 1) - 1
-  out[case3] <- hebrew_date(
-    h_year,
-    last_month_of_hebrew_year(h_year),
-    death_day
+  lst <- vec_recycle_common(
+    !!!base_granularities(as_hebrew(death_date)),
+    h_year = h_year
   )
-  out[case4] <- hebrew_date(h_year, SHEVAT, 30)
-  out
+  h_year <- lst$h_year
+  day <- lst$day
+  month <- lst$month
+  fixed <- function(m, d) {
+    fixed_from_hebrew(vec_recycle_common(year = h_year, month = m, day = d))
+  }
+  case1 <- month == MARHESHVAN & day == 30 & !long_marheshvan(lst$year + 1)
+  case2 <- month == KISLEV & day == 30 & short_kislev(lst$year + 1)
+  case3 <- month == ADARII
+  case4 <- month == ADAR & day == 30 & !hebrew_leap_year(h_year)
+  out <- fixed(month, 1) + day - 1
+  out[case1] <- fixed(KISLEV, 1)[case1] - 1
+  out[case2] <- fixed(TEVET, 1)[case2] - 1
+  out[case3] <- fixed(last_month_of_hebrew_year(h_year), day)[case3]
+  out[case4] <- fixed(SHEVAT, 30)[case4]
+  as_hebrew(out)
 }
 
 yahrzeit_in_gregorian <- function(death_date, g_year) {
