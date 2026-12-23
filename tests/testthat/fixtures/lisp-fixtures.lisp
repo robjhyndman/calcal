@@ -46,6 +46,9 @@
 (defun mayan-round-from-fixed (date)
   (append (mayan-tzolkin-from-fixed date) (mayan-haab-from-fixed date)))
 
+(defun aztec-round-from-fixed (date)
+  (append (aztec-tonalpohualli-from-fixed date) (aztec-xihuitl-from-fixed date)))
+
 (defparameter *calendars*
   '((gregorian gregorian-from-fixed fixed-from-gregorian)
     (julian julian-from-fixed fixed-from-julian)
@@ -68,6 +71,9 @@
     (mayan_haab mayan-haab-from-fixed)
     (mayan_tzolkin mayan-tzolkin-from-fixed)
     (mayan_round mayan-round-from-fixed)
+    (aztec_xihuitl aztec-xihuitl-from-fixed)
+    (aztec_tonalpohualli aztec-tonalpohualli-from-fixed)
+    (aztec_round aztec-round-from-fixed)
     (balinese bali-pawukon-from-fixed)
     (old_hindu_solar old-hindu-solar-from-fixed fixed-from-old-hindu-solar)
     (old_hindu_lunar old-hindu-lunar-from-fixed fixed-from-old-hindu-lunar)

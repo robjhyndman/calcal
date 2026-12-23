@@ -45,6 +45,15 @@ reference:
     contents:
       - babylonian_date
       - as_babylonian
+  - title: Aztec calendars
+    contents:
+      - aztec_xihuitl_date
+      - aztec_tonalpohualli_date
+      - aztec_round_date
+      - as_aztec_xihuitl
+      - as_aztec_tonalpohualli
+      - as_aztec_round
+      - aztec_xiuhmolpilli
   - title: Baháʼí calendar
     contents:
       - bahai_date
