@@ -50,6 +50,12 @@ validate_babylonian <- function(date) {
     babylonian_from_fixed,
     fixed_from_babylonian
   )
+  validate_exists(
+    date,
+    date$leap_month == 1,
+    babylonian_from_fixed,
+    fixed_from_babylonian
+  )
 }
 
 format_babylonian <- function(x, ...) {

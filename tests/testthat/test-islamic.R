@@ -88,6 +88,6 @@ test_that("islamic validation", {
     short <- which(parts$day == 29 & c(diff(parts$day) < 0, FALSE))[1]
     bad <- lapply(parts, `[`, short)
     bad$day <- 30
-    expect_error(as_date(bad, cal), "enough days")
+    expect_error(as_date(bad, cal), "does not exist")
   }
 })

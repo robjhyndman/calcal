@@ -46,14 +46,7 @@ validate_observational <- function(date, max_month, from_rd, to_rd) {
   if (any(date$day < 1 | date$day > 31)) {
     stop("day must be between 1 and 31")
   }
-  j <- which(date$day >= 30 | date$month == 13)
-  if (length(j) > 0L) {
-    date <- lapply(date, function(x) x[j])
-    check <- from_rd(to_rd(date))
-    if (any(check$month != date$month | check$day != date$day)) {
-      stop("month does not exist or does not have enough days")
-    }
-  }
+  validate_exists(date, date$day >= 30 | date$month == 13, from_rd, to_rd)
 }
 
 # Register format method for islamic_date
