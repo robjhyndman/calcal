@@ -184,7 +184,7 @@ cal_oislamic <- new_calendar(
   "oislamic",
   "OHij",
   c("year", "month", "day"),
-  validate_islamic,
+  validate_oislamic,
   format_islamic,
   observational_islamic_from_fixed,
   fixed_from_observational_islamic
@@ -197,7 +197,7 @@ cal_saudi <- new_calendar(
   "saudi",
   "SHij",
   c("year", "month", "day"),
-  validate_islamic,
+  validate_saudi,
   format_islamic,
   saudi_islamic_from_fixed,
   fixed_from_saudi_islamic

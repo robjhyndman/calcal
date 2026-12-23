@@ -50,13 +50,13 @@ test_that("oislamic", {
 })
 
 test_that("saudi", {
-  expect_equal(saudi_date(1446, 6, 30), as_saudi("2025-01-01"))
+  expect_equal(saudi_date(1446, 7, 1), as_saudi("2025-01-01"))
   expect_equal(
-    as.Date(as_gregorian(saudi_date(1446, 6, 30))),
+    as.Date(as_gregorian(saudi_date(1446, 7, 1))),
     as.Date("2025-01-01")
   )
   expect_equal(
-    vec_data(saudi_date(1446, 6, 30)),
+    vec_data(saudi_date(1446, 7, 1)),
     vec_data(gregorian_date(2025, 1, 1))
   )
   expect_error(saudi_date(1446, 13, 1))
@@ -69,4 +69,25 @@ test_that("holidays on 31 December are included", {
   expect_true(dec31(2006) %in% eid_al_adha(2006))
   expect_true(dec31(2073) %in% islamic_new_year(2073))
   expect_length(islamic_new_year(2074), 1)
+})
+
+test_that("islamic validation", {
+  # 1445 is a leap year
+  expect_equal(islamic_date(1445, 12, 30) + 1, islamic_date(1446, 1, 1))
+  expect_equal(islamic_date(1446, 12, 29) + 1, islamic_date(1447, 1, 1))
+  expect_error(islamic_date(1446, 12, 30), "29 days")
+  expect_error(islamic_date(1446, 2, 30), "29 days")
+  # All valid dates are accepted, but only existing 30th days
+  for (cal in list(cal_oislamic, cal_saudi)) {
+    rd <- 739000:739400
+    parts <- cal$from_rd(rd)
+    expect_equal(vec_data(as_date(parts, cal)), rd)
+    # Lengths of complete months
+    lengths <- parts$day[which(diff(parts$day) < 0)]
+    expect_setequal(lengths, 29:30)
+    short <- which(parts$day == 29 & c(diff(parts$day) < 0, FALSE))[1]
+    bad <- lapply(parts, `[`, short)
+    bad$day <- 30
+    expect_error(as_date(bad, cal), "enough days")
+  }
 })

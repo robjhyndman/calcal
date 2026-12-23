@@ -54,7 +54,7 @@ tibble::tibble(
   y = as_islamic(x)
 )
 islamic_date(2025, 5, 1:10) |> day_of_week()
-islamic_date(2025, 4, 19:30)
+islamic_date(2025, 4, 19:29)
 }
 \seealso{
 \link{cal_islamic}, \link{ramadan}

@@ -11,6 +11,49 @@ validate_islamic <- function(date) {
   if (any(date$day < 1 | date$day > 30)) {
     stop("day must be between 1 and 30")
   }
+  short <- date$month %% 2 == 0 &
+    !(date$month == 12 & islamic_leap_year(date$year))
+  if (any(date$day == 30 & short)) {
+    stop("day must be between 1 and 29 in months with 29 days")
+  }
+}
+
+validate_oislamic <- function(date) {
+  validate_observational(
+    date,
+    12,
+    observational_islamic_from_fixed,
+    fixed_from_observational_islamic
+  )
+}
+
+validate_saudi <- function(date) {
+  validate_observational(
+    date,
+    12,
+    saudi_islamic_from_fixed,
+    fixed_from_saudi_islamic
+  )
+}
+
+# When months are based on observation, their lengths can only be checked by
+# converting dates. This is slow, so is only done for days and months that
+# may not exist
+validate_observational <- function(date, max_month, from_rd, to_rd) {
+  if (any(date$month < 1 | date$month > max_month)) {
+    stop("month must be between 1 and ", max_month)
+  }
+  if (any(date$day < 1 | date$day > 31)) {
+    stop("day must be between 1 and 31")
+  }
+  j <- which(date$day >= 30 | date$month == 13)
+  if (length(j) > 0L) {
+    date <- lapply(date, function(x) x[j])
+    check <- from_rd(to_rd(date))
+    if (any(check$month != date$month | check$day != date$day)) {
+      stop("month does not exist or does not have enough days")
+    }
+  }
 }
 
 # Register format method for islamic_date
@@ -88,7 +131,7 @@ cal_islamic <- new_calendar(
 #' )
 #' islamic_date(2025, 5, 1:10) |> day_of_week()
 #' @examples
-#' islamic_date(2025, 4, 19:30)
+#' islamic_date(2025, 4, 19:29)
 #' @seealso [cal_islamic], [ramadan]
 #' @rdname islamic
 #' @param year A numeric vector of years
