@@ -136,11 +136,23 @@ find_holidays <- function(traditions, year) {
 }
 
 ui <- page_navbar(
-  title = "calcal",
+  title = tagList(img(src = "logo.png", alt = ""), "calcal"),
+  window_title = "calcal",
+  theme = bs_theme(
+    primary = "#003036",
+    "link-color" = "#00666b",
+    base_font = font_google("Fira Sans", local = FALSE)
+  ),
+  navbar_options = navbar_options(bg = "#003036", theme = "dark"),
+  header = tags$head(tags$link(rel = "stylesheet", href = "styles.css")),
   fillable = FALSE,
   nav_panel(
     "Convert a date",
-    dateInput("date", "Gregorian date"),
+    div(
+      class = "date-panel",
+      dateInput("date", "Gregorian date"),
+      p("Choose a date to see it in every calendar supported by calcal.")
+    ),
     layout_column_wrap(
       width = "550px",
       heights_equal = "row",
@@ -177,10 +189,14 @@ ui <- page_navbar(
 
 server <- function(input, output, session) {
   iwalk(unname(calendars), \(cals, i) {
-    output[[paste0("group", i)]] <- renderTable({
-      req(input$date)
-      convert(cals, input$date)
-    })
+    output[[paste0("group", i)]] <- renderTable(
+      {
+        req(input$date)
+        convert(cals, input$date)
+      },
+      hover = TRUE,
+      width = "100%"
+    )
   })
 
   output$timeline <- renderPlot({

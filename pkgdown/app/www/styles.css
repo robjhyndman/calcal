@@ -1,0 +1,106 @@
+/* Colours from the hex sticker */
+:root {
+  --calcal-dark: #003036;
+  --calcal-teal: #64b8b4;
+  --calcal-pale: #e6f3f2;
+}
+
+body {
+  background-color: #f6fafa;
+}
+
+/* Navbar */
+.navbar.navbar {
+  border-bottom: 4px solid var(--calcal-teal) !important;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.navbar-brand img {
+  height: 56px;
+}
+
+.navbar-nav a {
+  color: rgb(255 255 255 / 85%) !important;
+}
+
+.navbar-nav a:is(:hover, :focus, .active) {
+  color: var(--calcal-teal) !important;
+}
+
+/* Date picker */
+.date-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--calcal-pale);
+  border-left: 6px solid var(--calcal-teal);
+  border-radius: 0.5rem;
+}
+
+.date-panel p,
+.date-panel .form-group {
+  margin-bottom: 0;
+}
+
+.control-label {
+  color: var(--calcal-dark);
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  overflow: hidden;
+  border-color: #cfe5e3;
+}
+
+.card > .card-header {
+  background-color: var(--calcal-pale);
+  border-bottom: 2px solid var(--calcal-teal);
+  color: var(--calcal-dark);
+  font-size: 1.1rem !important;
+  font-weight: 700;
+}
+
+/* Tables */
+.card .shiny-table {
+  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.shiny-table th {
+  color: var(--calcal-dark);
+}
+
+.shiny-table td:nth-child(2) {
+  color: var(--calcal-dark);
+  font-weight: 600;
+}
+
+.shiny-table td:nth-child(3) {
+  color: #56696c;
+  font-size: 0.875rem;
+}
+
+/* Keep dates on one line where there is room */
+@media (min-width: 576px) {
+  .shiny-table td:nth-child(2) {
+    white-space: nowrap;
+  }
+}
+
+/* Holidays */
+.bslib-sidebar-layout {
+  --_sidebar-bg: var(--calcal-pale);
+  background-color: #fff;
+}
