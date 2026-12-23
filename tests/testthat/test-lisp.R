@@ -46,3 +46,22 @@ test_that("calendars match the Lisp code in both directions", {
     }
   }
 })
+
+test_that("holidays match the Lisp code", {
+  lisp <- utils::read.csv(
+    test_path("fixtures", "lisp-holidays.csv"),
+    header = FALSE,
+    col.names = c("holiday", "year", "rd")
+  )
+  # Some holidays fall on 31 December
+  expect_true(vec_data(gregorian_date(1997, 12, 31)) %in% lisp$rd)
+  expect_setequal(holidays, lisp$holiday)
+  for (holiday in holidays) {
+    dates <- lisp[lisp$holiday == holiday, ]
+    expect_equal(
+      vec_data(get(holiday)(unique(dates$year))),
+      dates$rd,
+      info = holiday
+    )
+  }
+})
