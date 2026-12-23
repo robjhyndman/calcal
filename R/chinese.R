@@ -627,6 +627,7 @@ korean_location <- function(date) {
     !case2 &
     !case3 &
     tee < 716097 # vec_data(gregorian_date(1961, AUGUST, 10))
+  z[case1] <- 3809 / 450
   z[case2 | case4] <- 8.5
   location(angle(37, 34, 0), angle(126, 58, 0), mt(0), z)
 }

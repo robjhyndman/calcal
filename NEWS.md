@@ -19,6 +19,7 @@
 * `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar which gives an error.
 * Converting dates to and from the astronomical calendars is much faster, especially for the Babylonian, observational Hebrew, observational Islamic, Saudi and Samaritan calendars.
 * Astronomical calculations for 2051-2150 were up to two minutes out, due to an error in the original code that is corrected in the [published errata](https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/errors.pdf).
+* Korean dates before April 1908 now use local time in Seoul.
 
 # calcal 1.0.4
 * Fixed test

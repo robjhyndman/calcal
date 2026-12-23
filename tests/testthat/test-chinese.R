@@ -75,3 +75,43 @@ test_that("dates near leap months that differ from the Chinese calendar", {
   rd <- vec_data(gregorian_date(1997, 1, 1:31))
   expect_equal(cal_vietnamese$to_rd(cal_vietnamese$from_rd(rd)), rd)
 })
+
+test_that("korean dates before 1908 match Calendrica 4.0", {
+  rd <- c(
+    600041,
+    605816,
+    615452,
+    624509,
+    634394,
+    641619,
+    648282,
+    656371,
+    663819,
+    670869,
+    678468,
+    687615
+  )
+  parts <- list(
+    year = c(
+      3976,
+      3992,
+      4018,
+      4043,
+      4070,
+      4090,
+      4108,
+      4130,
+      4151,
+      4170,
+      4191,
+      4216
+    ),
+    month = c(9, 7, 12, 9, 10, 7, 10, 12, 5, 9, 6, 7),
+    leap_month = as.logical(c(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)),
+    day = c(28, 15, 24, 16, 8, 27, 16, 14, 20, 12, 22, 15)
+  )
+  expect_equal(cal_korean$from_rd(rd), parts)
+  expect_equal(cal_korean$to_rd(parts), rd)
+  # Time zone was not used
+  expect_equal(zone(korean_location(696607:696608)), c(3809 / 450, 8.5))
+})
