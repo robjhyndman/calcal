@@ -31,5 +31,5 @@ A vector containing "time_of_day" objects
 ``` r
 as_time_of_day(Sys.time())
 #> <time_of_day[1]>
-#> [1] 10:58:33.99
+#> [1] 11:04:21.29
 ```
