@@ -37,3 +37,12 @@ test_that("day_of_year and days_remaining", {
   expect_error(day_of_year(as_roman("2025-01-01")), "Roman")
   expect_error(day_of_year(as_mayan("2025-01-01")), "years")
 })
+
+test_that("weeks are based on Gregorian dates", {
+  date <- gregorian_date(2025, 1, 1:31)
+  for (f in list(week_of_year, week_of_month)) {
+    for (as_other in list(as_hebrew, as_islamic, as_julian, as_chinese)) {
+      expect_equal(f(as_other(date)), f(date))
+    }
+  }
+})

@@ -55,6 +55,9 @@ begin in the previous calendar year.
 4 days in the month; equivalently, it is the week containing the 4th day of the month. There is no week 0;
 instead week 1 of a month may begin in the previous calendar month.
 
+Both week functions use Gregorian years and months. Dates on other calendars are converted
+to Gregorian dates first.
+
 \code{days_remaining()} returns the number of days remaining in the year.
 
 Other functions should be self-explanatory.

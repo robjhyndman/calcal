@@ -22,6 +22,7 @@
 * Korean dates before April 1908 now use local time in Seoul.
 * Observational Hebrew years sometimes started a month early.
 * `new_moons()`, `unlucky_fridays()` and `sacred_wednesdays()` now only return dates in the requested years.
+* `week_of_year()` and `week_of_month()` now work for dates on any calendar, by converting them to Gregorian dates.
 
 # calcal 1.0.4
 * Fixed test
