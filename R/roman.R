@@ -145,7 +145,7 @@ roman_from_fixed <- function(date, ...) {
 #' @format NULL
 #' @export
 cal_roman <- new_calendar(
-  name = "roman",
+  name = "roman_date", # To avoid utils::roman class
   short_name = "Rom",
   granularities = c("year", "month", "event", "count", "leap_day"),
   validate_granularities = validate_roman,
