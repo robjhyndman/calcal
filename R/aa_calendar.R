@@ -98,7 +98,7 @@ as_date.numeric <- function(date, calendar) {
 #' @export
 as_date.Date <- function(date, calendar) {
   new_rdvec(
-    as.numeric(date) + as.numeric(gregorian_date(1970, 1, 1)),
+    floor(as.numeric(date)) + as.numeric(gregorian_date(1970, 1, 1)),
     calendar
   )
 }

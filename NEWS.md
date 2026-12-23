@@ -40,6 +40,7 @@
 - `ohebrew_date()`, `samaritan_date()` and `babylonian_date()` no longer reject some valid dates.
 - `as_chinese()` and `chinese_new_year()` now work with dates both before and after 1929 (@mitchelloharawild, #28).
 - Conversions for the astronomical calendars are much faster, including the Chinese, Babylonian, observational Hebrew, observational Islamic, Saudi and Samaritan calendars.
+- `Date` objects containing a fraction of a day are now rounded down when converted.
 - Coptic months Paope and Paone are now abbreviated as "Paop" and "Paon", rather than both being "Pao".
 - Bug fixes.
 - Documentation improvements.

@@ -58,3 +58,10 @@ test_that("as.Date", {
   expect_equal(as_gregorian(as.Date(x)), x)
   expect_equal(as.Date(as_hebrew("2025-04-19")), as.Date("2025-04-19"))
 })
+
+test_that("fractional Dates are rounded down", {
+  expect_equal(
+    as_gregorian(as.Date(c("2025-01-01", "1969-12-31")) + 0.7),
+    gregorian_date(c(2025, 1969), c(1, 12), c(1, 31))
+  )
+})
