@@ -64,68 +64,54 @@ final_value <- function(initial, condition_fn) {
   return(index - 1)
 }
 
-binary_search_single <- function(lo, hi, test_fn, end_fn) {
-  # Bisection search for x in [lo, hi] such that condition 'end_fn' holds.
-  # test_fn determines when to go left
-  x <- (hi + lo) / 2
-  while (!end_fn(lo, hi)) {
-    # Determine direction based on test function
-    if (test_fn(x)) {
-      hi <- x
-    } else {
-      lo <- x
-    }
-    x <- (hi + lo) / 2
-  }
-  return(x)
-}
-
 binary_search <- function(lo, hi, test_fn, end_fn) {
-  # Bisection search
-  mapply(
-    function(l, h) {
-      binary_search_single(l, h, test_fn, end_fn)
-    },
-    lo,
-    hi,
-    SIMPLIFY = TRUE
-  )
+  # Bisection search for x in [lo, hi], for all elements at once.
+  # test_fn(x, j) determines when to go left, where x contains the current
+  # values for the elements j for which end_fn(lo, hi) does not yet hold.
+  j <- which(!end_fn(lo, hi))
+  while (length(j) > 0L) {
+    x <- (hi[j] + lo[j]) / 2
+    left <- test_fn(x, j)
+    hi[j[left]] <- x[left]
+    lo[j[!left]] <- x[!left]
+    j <- j[!end_fn(lo[j], hi[j])]
+  }
+  (hi + lo) / 2
 }
 
 invert_angular <- function(f, y, a, b) {
   # Find inverse of angular function 'f' at 'y' within interval [a,b].
   # Default precision is 0.00001
-  # Bisection search
   lst <- vctrs::vec_cast_common(y = y, a = a, b = b)
   lst <- vctrs::vec_recycle_common(!!!lst)
-  output <- rep(NA_real_, length(lst$y))
-  epsilon <- 1 / 100000
-  miss <- is.na(lst$y) | is.na(lst$a) | is.na(lst$b)
-  for (i in seq_along(output)) {
-    if (!miss[i]) {
-      output[i] <- binary_search(
-        lo = lst$a[i],
-        hi = lst$b[i],
-        test_fn = function(x) {
-          ((f(x) - lst$y[i]) %% 360) < 180
-        },
-        end_fn = function(lo, hi) {
-          (hi - lo) < epsilon
-        }
-      )
-    }
-  }
-  output
+  lst$a[is.na(lst$y)] <- NA
+  binary_search(
+    lo = lst$a,
+    hi = lst$b,
+    test_fn = function(x, j) {
+      ((f(x) - lst$y[j]) %% 360) < 180
+    },
+    end_fn = function(lo, hi) (hi - lo) < 1 / 100000
+  )
 }
 
+# Apply vectorized function f to x, computing repeated values only once
+on_unique <- function(x, f) {
+  if (length(x) == 0L) {
+    return(x)
+  }
+  ux <- unique(x)
+  f(ux)[match(x, ux)]
+}
 
 # Polynomial function with coefficients in a
 # return a[1] + a[2]*x + a[3]*x^2 + ... + a[n]*x^n
 poly <- function(x, a) {
-  if (length(a) == 0) {
-    return(0)
+  out <- 0
+  for (coef in rev(a)) {
+    out <- coef + x * out
   }
-  a[1] + x * poly(x, a[-1])
+  out
 }
 
 day_of_week_from_fixed <- function(date) {

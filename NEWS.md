@@ -17,6 +17,7 @@
 * Japanese, Korean and Vietnamese dates near some leap months were converted to the wrong month.
 * Roman dates now have class `roman_date` rather than `roman`, as they clashed with the `utils::roman` class and could not be printed.
 * `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar which gives an error.
+* Converting dates to and from the astronomical calendars is much faster, especially for the Babylonian, observational Hebrew, observational Islamic, Saudi and Samaritan calendars.
 
 # calcal 1.0.4
 * Fixed test

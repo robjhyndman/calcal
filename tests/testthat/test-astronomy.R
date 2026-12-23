@@ -69,3 +69,25 @@ test_that("full_moons", {
     gregorian_date(2025, 1:12, c(13, 12, 14, 13, 12, 11, 10, 9, 7, 7, 5, 4))
   )
 })
+
+test_that("vectorized searches give the same results as single searches", {
+  tee <- c(738000.3, NA, -5000, 739250.9)
+  expect_equal(
+    lunar_phase_at_or_after(FULL, tee),
+    vapply(tee, \(x) lunar_phase_at_or_after(FULL, x), numeric(1))
+  )
+  loc <- location(c(40.7, 64.8), c(-74, -147.7), c(10, 100), c(-5, -9))
+  dates <- gregorian_date(2025, 1, 6:7)
+  expect_equal(
+    moonset(dates, loc),
+    c(moonset(dates[1], loc[1]), moonset(dates[2], loc[2]))
+  )
+  # Includes several dates in the same month and a missing value
+  rd <- c(739000:739004, NA, 739100)
+  for (cal in list(cal_ohebrew, cal_oislamic, cal_saudi, cal_babylonian)) {
+    parts <- cal$from_rd(rd)
+    single <- do.call(rbind, lapply(rd, \(x) as.data.frame(cal$from_rd(x))))
+    expect_equal(as.data.frame(parts), single)
+    expect_equal(cal$to_rd(parts), rd)
+  }
+})

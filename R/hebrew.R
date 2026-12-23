@@ -61,6 +61,9 @@ format_hebrew <- function(x, ...) {
 }
 
 fixed_from_hebrew <- function(date, ...) {
+  # Only compute once for each month
+  id <- paste(date$year, date$month)
+  first <- which(!duplicated(id))
   days_in_prior_months <- mapply(
     function(mth, yr) {
       if (is.na(mth) | is.na(yr)) {
@@ -84,10 +87,10 @@ fixed_from_hebrew <- function(date, ...) {
       }
       out
     },
-    date$month,
-    date$year,
+    date$month[first],
+    date$year[first],
     SIMPLIFY = TRUE
-  )
+  )[match(id, id[first])]
   hebrew_new_year(date$year) + days_in_prior_months + date$day - 1
 }
 

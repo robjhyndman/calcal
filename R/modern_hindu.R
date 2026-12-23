@@ -480,7 +480,7 @@ hindu_new_moon_before <- function(tee) {
   binary_search(
     tau - 1,
     pmin(tee, tau + 1),
-    function(x) {
+    function(x, j) {
       hindu_lunar_phase(x) < deg(180)
     },
     function(lo, hi) {
@@ -546,14 +546,7 @@ hindu_solar_longitude_at_or_after <- function(lambda, tee) {
   a <- pmax(tee, tau - 5)
   b <- tau + 5
 
-  mapply(
-    function(a, b) {
-      invert_angular(hindu_solar_longitude, lambda, a, b)
-    },
-    a,
-    b,
-    SIMPLIFY = TRUE
-  )
+  invert_angular(hindu_solar_longitude, lambda, a, b)
 }
 
 #' @rdname diwali

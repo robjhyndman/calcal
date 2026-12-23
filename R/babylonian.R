@@ -29,7 +29,10 @@ babylonian_from_fixed <- function(date) {
   year <- 1 + ((19 * months + 5) %/% 235)
   approx <- BABYLONIAN_EPOCH +
     round(((((year - 1) * 235 + 13) %/% 19) * MEAN_SYNODIC_MONTH))
-  new_year[!miss] <- babylonian_new_month_on_or_before(approx[!miss] + 15)
+  new_year[!miss] <- on_unique(
+    approx[!miss] + 15,
+    babylonian_new_month_on_or_before
+  )
   month1 <- 1 + round((crescent - new_year) / 29.5)
   special <- (year %% 19) == 18 & !miss
   leap <- month1 == 13
@@ -161,8 +164,11 @@ babylonian_new_month_on_or_before <- function(date) {
     date
   ))
   age <- date - moon
-  tau <- moon - 30 * as.numeric(age <= 3 & !babylonian_criterion(date))
-  next_value(tau, function(x) {
-    babylonian_criterion(x)
-  })
+  tau <- moon
+  # Not yet visible, so use previous month
+  j <- which(age <= 3)
+  if (length(j) > 0L) {
+    tau[j] <- moon[j] - 30 * !babylonian_criterion(date[j])
+  }
+  on_unique(tau, function(x) next_value(x, babylonian_criterion))
 }

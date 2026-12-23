@@ -606,18 +606,11 @@ moonset <- function(date, location) {
     as.numeric(0.5 * !waxing) +
     offset * as.numeric(-1 + 2 * waxing) +
     as.numeric(waxing & (offset <= 0))
-  set <- mapply(
-    function(approx, loc) {
-      binary_search_single(
-        approx - hr(6), # lo
-        approx + hr(6), # hi
-        function(x) observed_lunar_altitude(x, loc) < deg(0), # test_fn
-        function(lo, hi) (hi - lo) < mn(1) # end_fn
-      )
-    },
-    approx,
-    lst$location,
-    SIMPLIFY = TRUE
+  set <- binary_search(
+    approx - hr(6),
+    approx + hr(6),
+    function(x, j) observed_lunar_altitude(x, lst$location[j]) < deg(0),
+    function(lo, hi) (hi - lo) < mn(1)
   )
   out <- pmax(standard_from_universal(set, lst$location), lst$date) # May be just before midnight.
   out[set >= (tee + 1)] <- NA
@@ -646,18 +639,11 @@ moonrise <- function(date, location) {
     as.numeric(0.5 * (!waning)) +
     offset * as.numeric(1 - 2 * waning) +
     as.numeric(waning & (offset > 0))
-  rise <- mapply(
-    function(approx, loc) {
-      binary_search_single(
-        approx - hr(6), # lo
-        approx + hr(6), # hi
-        function(x) observed_lunar_altitude(x, loc) > deg(0), # test_fn
-        function(lo, hi) (hi - lo) < mn(1) # end_fn
-      )
-    },
-    approx,
-    lst$location,
-    SIMPLIFY = TRUE
+  rise <- binary_search(
+    approx - hr(6),
+    approx + hr(6),
+    function(x, j) observed_lunar_altitude(x, lst$location[j]) > deg(0),
+    function(lo, hi) (hi - lo) < mn(1)
   )
 
   out <- pmax(standard_from_universal(rise, lst$location), lst$date) # May be just before midnight.

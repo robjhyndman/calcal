@@ -93,7 +93,10 @@ fixed_from_observational_hebrew <- function(h_date) {
   start <- vec_data(hebrew_date(year1, NISAN, 1))
   g_year <- gregorian_year_from_fixed(start + 60)
   new_year <- rep(NA_real_, length(g_year))
-  new_year[!miss] <- observational_hebrew_first_of_nisan(g_year[!miss])
+  new_year[!miss] <- on_unique(
+    g_year[!miss],
+    observational_hebrew_first_of_nisan
+  )
 
   # Middle of given month.
   midmonth <- new_year + round(29.5 * (h_date$month - 1)) + 15
@@ -118,12 +121,13 @@ observational_hebrew_from_fixed <- function(date) {
 
   g_year <- gregorian_year_from_fixed(date)
   ny <- rep(NA_real_, length(g_year))
-  ny[!miss] <- observational_hebrew_first_of_nisan(g_year[!miss])
+  ny[!miss] <- on_unique(g_year[!miss], observational_hebrew_first_of_nisan)
 
   new_year <- ny
   if (any(date < ny, na.rm = TRUE)) {
-    new_year[date < ny & !miss] <- observational_hebrew_first_of_nisan(
-      g_year[date < ny & !miss] - 1
+    new_year[date < ny & !miss] <- on_unique(
+      g_year[date < ny & !miss] - 1,
+      observational_hebrew_first_of_nisan
     )
   }
 
@@ -144,7 +148,7 @@ samaritan_from_fixed <- function(date) {
   moon <- new_year <- rep(NA_real_, length(date))
   # First of month
   moon[!miss] <- samaritan_new_moon_at_or_before(samaritan_noon(date[!miss]))
-  new_year[!miss] <- samaritan_new_year_on_or_before(moon[!miss])
+  new_year[!miss] <- on_unique(moon[!miss], samaritan_new_year_on_or_before)
   month <- 1 + round((moon - new_year) / 29.5)
   year <- round((new_year - SAMARITAN_EPOCH) / 365.25) +
     ceiling((month - 5) / 8)
@@ -158,12 +162,13 @@ fixed_from_samaritan <- function(s_date) {
   # Fixed date of Samaritan date.
   miss <- is.na(s_date$year) | is.na(s_date$month) | is.na(s_date$day)
   ny <- nm <- rep(NA_real_, length(s_date$year))
-  ny[!miss] <- samaritan_new_year_on_or_before(
+  ny[!miss] <- on_unique(
     floor(
       SAMARITAN_EPOCH +
         50 +
         365.25 * (s_date$year[!miss] - ceiling((s_date$month[!miss] - 5) / 8))
-    )
+    ),
+    samaritan_new_year_on_or_before
   )
   nm[!miss] <- samaritan_new_moon_at_or_before(
     ny[!miss] + 29.5 * (s_date$month[!miss] - 1) + 15
@@ -321,8 +326,13 @@ saudi_new_month_on_or_before <- function(date) {
     date
   ))
   age <- date - moon
-  tau <- moon - 30 * (age <= 3 & !saudi_criterion(date))
-  next_value(tau, saudi_criterion)
+  tau <- moon
+  # Not yet visible, so use previous month
+  j <- which(age <= 3)
+  if (length(j) > 0L) {
+    tau[j] <- moon[j] - 30 * !saudi_criterion(date[j])
+  }
+  on_unique(tau, function(x) next_value(x, saudi_criterion))
 }
 
 
@@ -558,7 +568,20 @@ phasis_on_or_before <- function(date, location) {
     lst$date
   ))
   age <- lst$date - moon
-  tau <- moon - 30 * (age <= 3 & !visible_crescent(lst$date, lst$location))
+  tau <- moon
+  # Not yet visible, so use previous month
+  j <- which(age <= 3)
+  if (length(j) > 0L) {
+    tau[j] <- moon[j] - 30 * !visible_crescent(lst$date[j], lst$location[j])
+  }
+  if (length(location) == 1L) {
+    # Dates in the same month share the same search
+    return(on_unique(tau, function(tau) {
+      next_value(tau, function(x) {
+        visible_crescent(x, rep(location, length(x)))
+      })
+    }))
+  }
   next_value2(tau, function(x) {
     visible_crescent(x, lst$location)
   })
