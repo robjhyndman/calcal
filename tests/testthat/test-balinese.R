@@ -20,3 +20,14 @@ test_that("balinese", {
   expect_equal(diff(kk2025), rep(15, 24))
   expect_equal(kk2025[1], gregorian_date(2025, 1, 3))
 })
+
+test_that("Gregorian years include 31 December but not 1 January", {
+  # Every year from 1950 to 2050
+  years <- 1950:2050
+  for (f in list(kajeng_keliwon, tumpek, unlucky_fridays, sacred_wednesdays)) {
+    expect_equal(do.call(c, lapply(years, f)), f(years))
+  }
+  expect_true(any(
+    kajeng_keliwon(years) %in% gregorian_date(years, 12, 31)
+  ))
+})

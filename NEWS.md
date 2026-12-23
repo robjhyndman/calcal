@@ -8,6 +8,7 @@
 * `mawlid()` used the wrong month, so was about a month early.
 * Hindu lunar dates were sometimes converted to the wrong day, which also affected `diwali()` in some years.
 * US holidays and `epiphany()` returned `NA` for all but the first year when given several years.
+* Holidays falling on 31 December are no longer dropped (e.g., `ramadan(1997)`).
 
 # calcal 1.0.4
 * Fixed test

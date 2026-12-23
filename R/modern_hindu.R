@@ -785,7 +785,7 @@ sacred_wednesdays_in_range <- function(range) {
   # List of Wednesdays within $range$ of dates
   # that are day 8 of Hindu lunar months.
   a <- min(range)
-  b <- max(range)
+  b <- max(range) - 1
   wed <- kday_on_or_after(WEDNESDAY, a)
   wed <- seq(wed, b, by = 7)
   day8 <- granularity(as_hindu_lunar(wed), "day") == 8

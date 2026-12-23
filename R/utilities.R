@@ -184,15 +184,9 @@ list_range <- function(ell, range) {
 }
 
 positions_in_range <- function(p, cc, cap_delta, a, b) {
+  # Every cc days in [a, b)
   date <- mod3(p - cap_delta, a, a + cc)
-  if (any(date > b)) {
-    return(date[date <= b])
-  } else {
-    c(
-      date,
-      positions_in_range(p, cc, cap_delta, a + cc, b)
-    )
-  }
+  date + cc * (seq_len(max(0, ceiling((b - date) / cc))) - 1)
 }
 
 dates2_in_gregorian <- function(g_year, date0, date1) {

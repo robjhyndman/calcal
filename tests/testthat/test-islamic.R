@@ -62,3 +62,11 @@ test_that("saudi", {
   expect_error(saudi_date(1446, 13, 1))
   expect_error(saudi_date(2025, 2, 31))
 })
+
+test_that("holidays on 31 December are included", {
+  dec31 <- function(year) gregorian_date(year, 12, 31)
+  expect_true(dec31(1997) %in% ramadan(1997))
+  expect_true(dec31(2006) %in% eid_al_adha(2006))
+  expect_true(dec31(2073) %in% islamic_new_year(2073))
+  expect_length(islamic_new_year(2074), 1)
+})
