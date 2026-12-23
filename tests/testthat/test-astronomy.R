@@ -106,3 +106,22 @@ test_that("sunrise with polar and other locations", {
   )
   expect_equal(is.na(sunrise(date, loc)), c(FALSE, TRUE, FALSE))
 })
+
+test_that("sunset after midnight", {
+  # Compare with Calendrica 4.0
+  date <- 739423
+  fairbanks <- location(64.84, -147.72, 136, -8)
+  expect_equal(
+    sunset_moment(date, fairbanks) - date,
+    1.0460822,
+    tolerance = 1e-6
+  )
+  expect_equal(as.numeric(sunset(date, fairbanks)), 1.105974, tolerance = 1e-5)
+  new_york <- location(40.7, -74, 10, -5)
+  expect_equal(moonlag(739345, new_york), -0.71443885, tolerance = 1e-6)
+  expect_equal(
+    bruin_best_view(739345, new_york) - 739345,
+    0.65805674,
+    tolerance = 1e-6
+  )
+})

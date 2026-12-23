@@ -306,9 +306,7 @@ astronomical_easter <- function(year) {
 saudi_criterion <- function(date) {
   # TYPE fixed-date -> boolean
   # Saudi visibility criterion on eve of fixed date in Mecca.
-  set <- sunset(date - 1, MECCA)
-  set <- date - 1 + as.numeric(set) / 24
-  tee <- universal_from_standard(set, MECCA)
+  tee <- universal_from_standard(sunset_moment(date - 1, MECCA), MECCA)
   phase <- lunar_phase(tee)
 
   (NEW < phase & phase < FIRST_QUARTER) &
@@ -346,10 +344,9 @@ observational_hebrew_first_of_nisan <- function(g_year) {
 
   # Moment (UT) of sunset on day of equinox.
   set <- universal_from_standard(
-    as.numeric(sunset(floor(equinox), HEBREW_LOCATION)) / 24,
-    rep(HEBREW_LOCATION, length(g_year))
-  ) +
-    floor(equinox)
+    sunset_moment(floor(equinox), HEBREW_LOCATION),
+    HEBREW_LOCATION
+  )
   phasis_on_or_after(
     floor(equinox) - 13 - as.numeric(equinox < set),
     HEBREW_LOCATION
@@ -539,8 +536,8 @@ bruin_best_view <- function(date, location) {
   # TYPE (fixed-date location) -> moment
   # Best viewing time (UT) in the evening.
   # Yallop version, per Bruin (1977).
-  sun <- as.numeric(date) + as.numeric(sunset(date, location))
-  moon <- as.numeric(date) + as.numeric(moonset(date, location))
+  sun <- sunset_moment(date, location)
+  moon <- moonset_moment(date, location)
   # Best viewing time prior evening.
   best <- (5 / 9) * sun + (4 / 9) * moon
   best[is.na(best)] <- date[is.na(best)] + 1 # An arbitrary time

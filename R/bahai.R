@@ -181,8 +181,7 @@ bahai_new_year <- function(year) {
 
 bahai_sunset <- function(date) {
   universal_from_standard(
-    trunc(as.numeric(date)) +
-      as.numeric(sunset(date, BAHAI_LOCATION)) / 24,
+    sunset_moment(date, BAHAI_LOCATION),
     BAHAI_LOCATION
   )
 }

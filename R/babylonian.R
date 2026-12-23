@@ -131,9 +131,8 @@ as_babylonian <- function(date) {
 moonlag <- function(date, location) {
   # Time between sunset and moonset on date at location
   # Returns NA if there is no sunset on date
-  sun <- as.numeric(sunset(date, location))
-  moon <- as.numeric(moonset(date, location))
-  out <- (moon - sun) / 24
+  moon <- moonset_moment(date, location)
+  out <- moon - sunset_moment(date, location)
   out[is.na(moon)] <- hr(24) # Arbitrary
   out
 }
@@ -146,9 +145,7 @@ babylonian_leap_year_p <- function(b_year) {
 babylonian_criterion <- function(date) {
   # Moonlag criterion for visibility of crescent moon on
   # eve of date in Babylon
-  set <- sunset(date - 1, BABYLON)
-  set <- date - 1 + as.numeric(set) / 24
-  tee <- universal_from_standard(set, BABYLON)
+  tee <- universal_from_standard(sunset_moment(date - 1, BABYLON), BABYLON)
   phase <- lunar_phase(tee)
 
   (NEW < phase & phase < FIRST_QUARTER) &

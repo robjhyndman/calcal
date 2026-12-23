@@ -900,9 +900,9 @@ standard_from_sundial <- function(tee, location) {
 
   # Calculate standard time based on temporal hours
   out <- rep(NA_real_, length(date))
-  sunrise_today <- date + hr(sunrise(date, location))
-  sunset_today <- date + hr(sunset(date, location))
-  sunset_yesterday <- date - 1 + hr(sunset(date - 1, location))
+  sunrise_today <- sunrise_moment(date, location)
+  sunset_today <- sunset_moment(date, location)
+  sunset_yesterday <- sunset_moment(date - 1, location)
   if (any(daytime)) {
     out[daytime] <- sunrise_today[daytime] +
       (hour[daytime] - 6) * h[daytime]
@@ -920,12 +920,12 @@ standard_from_sundial <- function(tee, location) {
 
 daytime_temporal_hour <- function(date, location) {
   # Length of daytime temporal hour (in days) on fixed date at location.
-  hr((sunset(date, location) - sunrise(date, location)) %% 24) / 12
+  (sunset_moment(date, location) - sunrise_moment(date, location)) / 12
 }
 
 nighttime_temporal_hour <- function(date, location) {
   # Length of nighttime temporal hour (in days) on fixed date at location.
-  hr((sunrise(date + 1, location) - sunset(date, location)) %% 24) / 12
+  (sunrise_moment(date + 1, location) - sunset_moment(date, location)) / 12
 }
 
 sidereal_solar_longitude <- function(tee) {

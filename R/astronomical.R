@@ -195,6 +195,9 @@ refraction <- function(tee, loc) {
 #' time zone of the location is used as specified in the `location` object. No adjustments are made for
 #' daylight saving.
 #'
+#' Only the time of day is returned. At high latitudes, sunset can occur after midnight, in which case
+#' the time is on the day after `date`.
+#'
 #' @param date Vector of dates on some calendar.
 #' @param location Vector of locations of class "location", usually the output from the `location` function
 #' @return Time of sunrise
@@ -207,6 +210,11 @@ refraction <- function(tee, loc) {
 #' moonset(gregorian_date(2025, 1, 1), c(melbourne, sydney))
 #' @export
 sunrise <- function(date, location) {
+  as_time_of_day(sunrise_moment(date, location))
+}
+
+sunrise_moment <- function(date, location) {
+  # Standard time as a moment, including the date
   if (!inherits(date, "rdvec")) {
     # Convert to some calendar
     date <- as_gregorian(date)
@@ -218,13 +226,17 @@ sunrise <- function(date, location) {
     .size = max(length(date), length(location))
   )
   alpha <- refraction(lst$date + hr(6), lst$location) + mins(16)
-  output <- dawn(lst$date, lst$location, alpha)
-  as_time_of_day(output)
+  dawn(lst$date, lst$location, alpha)
 }
 
 #' @rdname sunrise
 #' @export
 sunset <- function(date, location) {
+  as_time_of_day(sunset_moment(date, location))
+}
+
+sunset_moment <- function(date, location) {
+  # Standard time as a moment, including the date
   if (!inherits(date, "rdvec")) {
     # Convert to some calendar
     date <- as_gregorian(date)
@@ -236,8 +248,7 @@ sunset <- function(date, location) {
     .size = max(length(date), length(location))
   )
   alpha <- refraction(lst$date + hr(18), lst$location) + mins(16)
-  output <- dusk(lst$date, lst$location, alpha)
-  as_time_of_day(output)
+  dusk(lst$date, lst$location, alpha)
 }
 
 jewish_dusk <- function(date, loc) {

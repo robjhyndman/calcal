@@ -589,6 +589,11 @@ observed_lunar_altitude <- function(tee, location) {
 #' @rdname sunrise
 #' @export
 moonset <- function(date, location) {
+  as_time_of_day(moonset_moment(date, location))
+}
+
+moonset_moment <- function(date, location) {
+  # Standard time as a moment, including the date
   if (!inherits(date, "rdvec")) {
     # Convert to some calendar
     date <- as_gregorian(date)
@@ -616,12 +621,17 @@ moonset <- function(date, location) {
   )
   out <- pmax(standard_from_universal(set, lst$location), lst$date) # May be just before midnight.
   out[set >= (tee + 1)] <- NA
-  as_time_of_day(out)
+  out
 }
 
 #' @rdname sunrise
 #' @export
 moonrise <- function(date, location) {
+  as_time_of_day(moonrise_moment(date, location))
+}
+
+moonrise_moment <- function(date, location) {
+  # Standard time as a moment, including the date
   if (!inherits(date, "rdvec")) {
     # Convert to some calendar
     date <- as_gregorian(date)
@@ -650,7 +660,7 @@ moonrise <- function(date, location) {
 
   out <- pmax(standard_from_universal(rise, lst$location), lst$date) # May be just before midnight.
   out[rise >= (tee + 1)] <- NA
-  as_time_of_day(out)
+  out
 }
 
 

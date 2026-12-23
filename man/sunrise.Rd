@@ -28,6 +28,10 @@ Calculate the time of sunrise, sunset, moonrise and moonset at a specific locati
 time zone of the location is used as specified in the \code{location} object. No adjustments are made for
 daylight saving.
 }
+\details{
+Only the time of day is returned. At high latitudes, sunset can occur after midnight, in which case
+the time is on the day after \code{date}.
+}
 \examples{
 melbourne <- location(-37.8136, 144.9631, 31, 10)
 sydney <- location(-33.8688, 151.2093, 3, 10)
