@@ -34,6 +34,7 @@ nth_kday <- function(n, k, date) {
   # If n<0, return the n-th k-day on or before date.
   # A k-day of 0 means Sunday, 1 means Monday, and so on.
   output <- rep(NA_integer_, length(date))
+  n <- rep_len(n, length(date))
   miss <- is.na(date)
   output[n > 0 & !miss] <- kday_before(k, date[n > 0 & !miss]) +
     7L * n[n > 0 & !miss]

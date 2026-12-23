@@ -6,3 +6,19 @@ test_that("us_holidays", {
   expect_equal(us_daylight_saving_start(2025), gregorian_date(2025, 3, 9))
   expect_equal(us_daylight_saving_end(2025), gregorian_date(2025, 11, 2))
 })
+
+test_that("holidays based on the nth weekday work for several years", {
+  years <- 2024:2026
+  expect_equal(us_labor_day(years), gregorian_date(years, 9, c(2, 1, 7)))
+  expect_equal(us_memorial_day(years), gregorian_date(years, 5, c(27, 26, 25)))
+  expect_equal(us_election_day(years), gregorian_date(years, 11, c(5, 4, 3)))
+  expect_equal(
+    us_daylight_saving_start(years),
+    gregorian_date(years, 3, c(10, 9, 8))
+  )
+  expect_equal(
+    us_daylight_saving_end(years),
+    gregorian_date(years, 11, c(3, 2, 1))
+  )
+  expect_equal(epiphany(years), gregorian_date(years, 1, c(7, 5, 4)))
+})

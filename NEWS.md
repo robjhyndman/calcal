@@ -7,6 +7,7 @@
 * `astronomical_easter()` now returns a date for every year given, not just the first (#32).
 * `mawlid()` used the wrong month, so was about a month early.
 * Hindu lunar dates were sometimes converted to the wrong day, which also affected `diwali()` in some years.
+* US holidays and `epiphany()` returned `NA` for all but the first year when given several years.
 
 # calcal 1.0.4
 * Fixed test
