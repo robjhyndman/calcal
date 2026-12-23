@@ -6,6 +6,9 @@ validate_iso <- function(date) {
   if (any(date$week < 1 | date$week > 53, na.rm = TRUE)) {
     stop("week must be between 1 and 53")
   }
+  if (any(date$week == 53 & !iso_long_year(date$year), na.rm = TRUE)) {
+    stop("week must be between 1 and 52 when not a long year")
+  }
   if (any(date$day < 1 | date$day > 7, na.rm = TRUE)) {
     stop("day must be between 1 and 7")
   }
