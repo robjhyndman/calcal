@@ -201,10 +201,31 @@ new_date <- function(..., calendar) {
 # Dates on calendars that repeat don't identify a unique day.
 # Find the latest day on or before a reference date, using find_rd(date, rd)
 new_cyclic_date <- function(date, calendar, find_rd, on_or_before) {
+  if (all(lengths(date) == 0L)) {
+    return(as_date(date, calendar))
+  }
   on_or_before <- vec_data(as_gregorian(on_or_before))
   args <- vec_recycle_common(!!!date, on_or_before = on_or_before)
   calendar$to_rd <- function(date) find_rd(date, args$on_or_before)
   as_date(args[names(date)], calendar)
+}
+
+# These calendars keep the original RD as an attribute so they can be inverted
+fixed_from_cycle <- function(date) {
+  fixed <- attr(date, "fixed")
+  if (is.null(fixed)) {
+    stop(
+      "Dates on this calendar repeat, so a reference date is needed. ",
+      "Use the `on_or_before` argument of the function for creating dates."
+    )
+  }
+  fixed
+}
+
+# Latest day on or before date, at given positions in the 365 day and 260 day
+# cycles used in the Mayan and Aztec calendars
+round_on_or_before <- function(count365, count260, date) {
+  date - (date - count365 - 365 * (count260 - count365)) %% 18980
 }
 
 new_rdvec <- function(rd = integer(), calendar = cal_gregorian) {

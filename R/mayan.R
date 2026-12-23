@@ -136,21 +136,11 @@ mayan_round_from_fixed <- function(date) {
 }
 
 mayan_round_on_or_before <- function(round, date) {
-  haab_count <- mayan_haab_ordinal(round) + MAYAN_HAAB_EPOCH
-  diff <- mayan_tzolkin_ordinal(round) + MAYAN_TZOLKIN_EPOCH - haab_count
-  date - (date - haab_count - 365 * diff) %% 18980
-}
-
-fixed_from_mayan_cycle <- function(date) {
-  fixed <- attr(date, "fixed")
-  if (is.null(fixed)) {
-    stop(
-      "Dates on this calendar repeat, so a reference date is needed. ",
-      "Use the `on_or_before` argument of mayan_haab_date(), ",
-      "mayan_tzolkin_date() or mayan_round_date()."
-    )
-  }
-  fixed
+  round_on_or_before(
+    mayan_haab_ordinal(round) + MAYAN_HAAB_EPOCH,
+    mayan_tzolkin_ordinal(round) + MAYAN_TZOLKIN_EPOCH,
+    date
+  )
 }
 
 validate_mayan_haab <- function(date) {
@@ -255,7 +245,7 @@ cal_mayan_haab <- new_calendar(
   validate_mayan_haab,
   format_mayan_haab,
   mayan_haab_from_fixed,
-  fixed_from_mayan_cycle
+  fixed_from_cycle
 )
 
 #' @rdname new_calendar
@@ -268,7 +258,7 @@ cal_mayan_tzolkin <- new_calendar(
   validate_mayan_tzolkin,
   format_mayan_tzolkin,
   mayan_tzolkin_from_fixed,
-  fixed_from_mayan_cycle
+  fixed_from_cycle
 )
 
 #' @rdname new_calendar
@@ -281,7 +271,7 @@ cal_mayan_round <- new_calendar(
   validate_mayan_round,
   format_mayan_round,
   mayan_round_from_fixed,
-  fixed_from_mayan_cycle
+  fixed_from_cycle
 )
 
 #' Mayan Haab, Tzolkin and calendar round dates
@@ -319,7 +309,7 @@ mayan_haab_date <- function(
   day = integer(),
   on_or_before
 ) {
-  new_mayan_date(
+  new_cyclic_date(
     list(month = month, day = day),
     cal_mayan_haab,
     mayan_haab_on_or_before,
@@ -336,7 +326,7 @@ mayan_tzolkin_date <- function(
   name = integer(),
   on_or_before
 ) {
-  new_mayan_date(
+  new_cyclic_date(
     list(number = number, name = name),
     cal_mayan_tzolkin,
     mayan_tzolkin_on_or_before,
@@ -353,19 +343,12 @@ mayan_round_date <- function(
   day = integer(),
   on_or_before
 ) {
-  new_mayan_date(
+  new_cyclic_date(
     list(number = number, name = name, month = month, day = day),
     cal_mayan_round,
     mayan_round_on_or_before,
     on_or_before
   )
-}
-
-new_mayan_date <- function(date, calendar, find_rd, on_or_before) {
-  if (all(lengths(date) == 0L)) {
-    return(as_date(date, calendar))
-  }
-  new_cyclic_date(date, calendar, find_rd, on_or_before)
 }
 
 #' @rdname mayan_haab_date

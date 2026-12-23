@@ -40,10 +40,11 @@ test_that("calendars match the Lisp code in both directions", {
       lapply(lisp$parts, as.numeric),
       info = name
     )
-    if (name == "balinese" || grepl("^mayan_", name)) {
+    constructor <- get(paste0(name, "_date"))
+    if ("on_or_before" %in% names(formals(constructor))) {
       # Dates repeat, so a reference date is needed
       args <- c(lisp$parts, list(on_or_before = lisp$rd))
-      date <- do.call(paste0(name, "_date"), args)
+      date <- do.call(constructor, args)
     } else {
       date <- as_date(lisp$parts, cal)
     }
