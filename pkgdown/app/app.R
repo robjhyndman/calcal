@@ -125,9 +125,22 @@ tradition_colours <- c(
   "Persian and Baháʼí" = "#56B4E9"
 )
 
+docs_url <- "https://pkg.robjhyndman.com/calcal/"
+
+# Links open in a new tab, so the app does not need to restart on return
+docs_link <- function(text, path = "") {
+  a(text, href = paste0(docs_url, path), target = "_blank", rel = "noopener")
+}
+
+# pkgdown redirects as_*.html to the help page for each calendar
+calendar_link <- function(name, cal) {
+  path <- paste0("reference/as_", sub("_date$", "", cal$name), ".html")
+  as.character(docs_link(name, path))
+}
+
 convert <- function(cals, date) {
   tibble(
-    Calendar = names(cals),
+    Calendar = imap_chr(cals, \(cal, name) calendar_link(name, cal)),
     Date = map_chr(cals, \(cal) format(as_date(date, cal))),
     Components = map_chr(cals, \(cal) {
       granularity_names(cal) |>
@@ -162,7 +175,10 @@ ui <- page_navbar(
     div(
       class = "date-panel",
       dateInput("date", "Gregorian date"),
-      p("Choose a date to see it in every calendar supported by calcal.")
+      p(
+        "Choose a date to see it in every calendar supported by calcal.",
+        "Calendar names link to their documentation, which opens in a new tab."
+      )
     ),
     layout_column_wrap(
       width = "550px",
@@ -195,7 +211,11 @@ ui <- page_navbar(
     )
   ),
   nav_spacer(),
-  nav_item(a("Documentation", href = "https://pkg.robjhyndman.com/calcal/"))
+  nav_item(docs_link(tagList(
+    "Documentation",
+    span("↗", `aria-hidden` = "true"),
+    span("(opens in a new tab)", class = "visually-hidden")
+  )))
 )
 
 server <- function(input, output, session) {
@@ -205,8 +225,8 @@ server <- function(input, output, session) {
         req(input$date)
         convert(cals, input$date)
       },
-      hover = TRUE,
-      width = "100%"
+      width = "100%",
+      sanitize.text.function = identity
     )
   })
 
