@@ -206,30 +206,16 @@ astro_bahai_new_year_on_or_before <- function(date) {
 fixed_from_astro_bahai <- function(date) {
   years <- 361 * (date$major - 1) + 19 * (date$cycle - 1) + date$year # Years from epoch
 
-  case1 <- date$month == 19
-  case2 <- date$month == AYYAM_I_HA
-  case3 <- !case1 & !case2
-  out <- date$day
-  # Last month of year
-  out[case1] <- out[case1] +
-    astro_bahai_new_year_on_or_before(
-      BAHAI_EPOCH + floor(MEAN_TROPICAL_YEAR * (years + 0.5))
-    ) -
-    20
+  last <- date$month == 19
+  # The last month is counted back from the next new year
+  new_year <- astro_bahai_new_year_on_or_before(
+    BAHAI_EPOCH + floor(MEAN_TROPICAL_YEAR * (years - 0.5 + last))
+  )
+  start <- (date$month - 1) * 19 - 1
+  start[which(last)] <- -20
   # Intercalary month, between 18th & 19th
-  out[case2] <-
-    astro_bahai_new_year_on_or_before(
-      BAHAI_EPOCH + floor(MEAN_TROPICAL_YEAR * (years - 0.5))
-    ) +
-    341
-  # Regular month
-  out[case3] <-
-    astro_bahai_new_year_on_or_before(
-      BAHAI_EPOCH + floor(MEAN_TROPICAL_YEAR * (years - 0.5))
-    ) +
-    (date$month - 1) * 19 -
-    1
-  out
+  start[which(date$month == AYYAM_I_HA)] <- 341
+  new_year + start + date$day
 }
 
 #' @rdname bahai_new_year

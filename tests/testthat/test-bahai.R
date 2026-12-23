@@ -38,3 +38,18 @@ test_that("bahai validation", {
   expect_error(bahai_date(1, 20, 10, 1, 1), "Cycle")
   expect_error(bahai_date(1, 10, 10, 21, 1), "between 1 and 20")
 })
+
+test_that("fixed_from_astro_bahai", {
+  # Values from the Lisp code
+  parts <- list(
+    major = c(1, 1, 1, 1, 1, 1),
+    cycle = c(10, 10, 10, 10, 10, 10),
+    year = c(8, 7, 8, 7, 7, 8),
+    month = c(20, 19, 19, 9, 18, 1),
+    day = c(2, 6, 15, 14, 13, 4)
+  )
+  expect_equal(
+    fixed_from_astro_bahai(parts),
+    c(738578, 738221, 738595, 738034, 738204, 738238)
+  )
+})
