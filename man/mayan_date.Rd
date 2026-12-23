@@ -33,8 +33,7 @@ A mayan vector object
 }
 \description{
 There are three Mayan calendars: the famous "long count" calendar, the "Haab" calendar, and the "Tzolkin" calendar.
-Of these, only the long count calendar can be converted to and from other calendars, so it is the only one that
-has been implemented here.
+Only long count dates identify unique days. For the others, see \code{\link[=mayan_haab_date]{mayan_haab_date()}}.
 }
 \details{
 The Mayan long count calendar is a vigesimal (base-20) calendar with five components: kin (1 day), uinal (20 kin), tun (18 uinal), katun (20 tun), and baktun (20 katun). So each baktun is 20x18x20x20 = 144,000 days (approximately 394 years).
@@ -44,5 +43,5 @@ gregorian_date(2012, 12, 10:30) |>
   as_mayan()
 }
 \seealso{
-\link{cal_mayan}
+\link{cal_mayan}, \link{mayan_haab_date}
 }

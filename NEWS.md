@@ -9,6 +9,7 @@
 ## New features
 
 - New astronomical Bahá'í calendar, followed since 2015: `astro_bahai_date()`, `as_astro_bahai()` and `cal_astro_bahai`.
+- New Mayan Haab, Tzolkin and calendar round calendars: `mayan_haab_date()`, `mayan_tzolkin_date()`, `mayan_round_date()`, and the corresponding `as_` and `cal_` objects.
 - `balinese_date()` has a new argument `on_or_before`, giving a reference date used to choose between repeated dates.
 - `hindu_lunar_date()` is now exported.
 - `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar.

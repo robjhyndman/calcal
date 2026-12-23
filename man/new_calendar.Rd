@@ -31,6 +31,9 @@
 \alias{cal_ohebrew}
 \alias{cal_samaritan}
 \alias{cal_mayan}
+\alias{cal_mayan_haab}
+\alias{cal_mayan_tzolkin}
+\alias{cal_mayan_round}
 \alias{cal_hindu_lunar}
 \alias{cal_hindu_solar}
 \alias{cal_old_hindu_solar}
@@ -100,6 +103,12 @@ cal_ohebrew
 cal_samaritan
 
 cal_mayan
+
+cal_mayan_haab
+
+cal_mayan_tzolkin
+
+cal_mayan_round
 
 cal_hindu_lunar
 

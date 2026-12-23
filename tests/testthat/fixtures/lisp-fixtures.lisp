@@ -43,6 +43,9 @@
    ;; Dates from 2023 to 2026
    (loop for d from 738521 to 739981 by 11 collect d)))
 
+(defun mayan-round-from-fixed (date)
+  (append (mayan-tzolkin-from-fixed date) (mayan-haab-from-fixed date)))
+
 (defparameter *calendars*
   '((gregorian gregorian-from-fixed fixed-from-gregorian)
     (julian julian-from-fixed fixed-from-julian)
@@ -62,6 +65,9 @@
     (samaritan samaritan-from-fixed fixed-from-samaritan)
     (babylonian babylonian-from-fixed fixed-from-babylonian)
     (mayan mayan-long-count-from-fixed fixed-from-mayan-long-count)
+    (mayan_haab mayan-haab-from-fixed)
+    (mayan_tzolkin mayan-tzolkin-from-fixed)
+    (mayan_round mayan-round-from-fixed)
     (balinese bali-pawukon-from-fixed)
     (old_hindu_solar old-hindu-solar-from-fixed fixed-from-old-hindu-solar)
     (old_hindu_lunar old-hindu-lunar-from-fixed fixed-from-old-hindu-lunar)

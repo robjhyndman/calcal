@@ -115,6 +115,12 @@ reference:
     contents:
       - mayan_date
       - as_mayan
+      - mayan_haab_date
+      - mayan_tzolkin_date
+      - mayan_round_date
+      - as_mayan_haab
+      - as_mayan_tzolkin
+      - as_mayan_round
   - title: Persian calendar
     contents:
       - persian_date
