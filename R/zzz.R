@@ -8,7 +8,8 @@ BAHAI_LOCATION <- location(
 )
 
 # Sidereal start constant - precession at Mesha Samkranti of 285 CE
-SIDEREAL_START <- 336.1361 # precession(
+# (The errata suggest using the autumn equinox of 285 CE, giving 336.1433.)
+SIDEREAL_START <- 336.13605103141117 # precession(
 # universal_from_local(
 #  mesha_sankranti(ce(285)),
 #  HINDU_LOCATION
