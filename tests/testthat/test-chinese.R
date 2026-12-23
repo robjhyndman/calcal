@@ -138,3 +138,12 @@ test_that("chinese, japanese, korean and vietnamese validation", {
   expect_error(korean_date(4358, 5, TRUE, 1), "does not exist")
   expect_error(chinese_date(78, 61, 5, FALSE, 1), "between 1 and 60")
 })
+
+test_that("chinese_new_year_on_or_before for vectors", {
+  # Before and after new year on 29 January 2025
+  rd <- vec_data(gregorian_date(2025, c(1, 7), 1))
+  expect_equal(
+    chinese_new_year_on_or_before(rd, chinese_location),
+    vec_data(gregorian_date(2024:2025, c(2, 1), c(10, 29)))
+  )
+})

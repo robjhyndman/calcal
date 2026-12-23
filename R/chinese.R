@@ -448,7 +448,7 @@ chinese_new_year_on_or_before <- function(date, locfn) {
   # go back half a year
   idx <- date < new_year
   if (any(idx)) {
-    new_year <- chinese_new_year_in_sui(date[idx] - 180, locfn)
+    new_year[idx] <- chinese_new_year_in_sui(date[idx] - 180, locfn)
   }
   new_year
 }
