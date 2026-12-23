@@ -10,7 +10,7 @@ read_lisp_calendar <- function(name, cal) {
   }
   parts <- as.list(lisp[2 + seq_along(cal$granularities)])
   names(parts) <- cal$granularities
-  if (name == "bahai") {
+  if (name %in% c("bahai", "astro_bahai")) {
     parts$month[parts$month == 0] <- AYYAM_I_HA
   } else if (name == "icelandic") {
     # Seasons are angles in the Lisp code

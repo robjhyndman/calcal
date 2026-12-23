@@ -25,6 +25,7 @@ reference:
     contents:
       - new_calendar
       - cal_bahai
+      - cal_astro_bahai
       - cal_balinese
       - cal_chinese
       - cal_gregorian
@@ -47,7 +48,9 @@ reference:
   - title: Baháʼí calendar
     contents:
       - bahai_date
+      - astro_bahai_date
       - as_bahai
+      - as_astro_bahai
   - title: Balinese calendar
     contents:
       - balinese_date

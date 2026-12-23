@@ -4,6 +4,7 @@ test_that("empty dates", {
   expect_no_error(armenian_date())
   expect_no_error(babylonian_date())
   expect_no_error(bahai_date())
+  expect_no_error(astro_bahai_date())
   expect_no_error(balinese_date())
   expect_no_error(chinese_date())
   expect_no_error(coptic_date())

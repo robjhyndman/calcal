@@ -22,7 +22,9 @@ birth_of_the_bab(year)
 A vector of dates on the Gregorian calendar
 }
 \description{
-Dates are returned as Gregorian dates
+Dates are returned as Gregorian dates. \code{bahai_new_year()} gives the new year on the
+arithmetic Bahá'í calendar, which is always 21 March. The other functions use the
+astronomical calendar, followed since 2015. See \code{\link[=astro_bahai_date]{astro_bahai_date()}}.
 }
 \examples{
 tibble::tibble(
@@ -34,5 +36,5 @@ tibble::tibble(
 )
 }
 \seealso{
-\link{bahai_date}
+\link{bahai_date}, \link{astro_bahai_date}
 }

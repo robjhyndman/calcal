@@ -53,3 +53,25 @@ test_that("fixed_from_astro_bahai", {
     c(738578, 738221, 738595, 738034, 738204, 738238)
   )
 })
+
+test_that("astro_bahai", {
+  # New year is 20 March in 2025, and 21 March on the arithmetic calendar
+  expect_equal(as_astro_bahai("2025-03-20"), astro_bahai_date(1, 10, 11, 1, 1))
+  expect_equal(as_bahai("2025-03-20"), bahai_date(1, 10, 10, 19, 19))
+  expect_equal(
+    as_astro_bahai(naw_ruz(2015:2064)),
+    astro_bahai_date(1, 10 + 0:49 %/% 19, 1 + 0:49 %% 19, 1, 1)
+  )
+  expect_equal(is.na(as_astro_bahai(c("2025-03-20", NA))), c(FALSE, TRUE))
+  # Years starting on 20 March 2017 and 21 March 2018
+  expect_equal(
+    astro_bahai_date(1, 10, 3, 20, 5) + 1,
+    astro_bahai_date(1, 10, 3, 19, 1)
+  )
+  expect_error(astro_bahai_date(1, 10, 4, 20, 5), "does not exist")
+  expect_error(astro_bahai_date(1, 10, 3, 20, 6), "does not exist")
+  expect_equal(
+    day_of_week(as_astro_bahai("2025-03-20")),
+    day_of_week(as_bahai("2025-03-20"))
+  )
+})

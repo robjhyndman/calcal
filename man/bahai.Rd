@@ -3,6 +3,8 @@
 \name{bahai_date}
 \alias{bahai_date}
 \alias{as_bahai}
+\alias{astro_bahai_date}
+\alias{as_astro_bahai}
 \title{Bahá'í calendar dates}
 \usage{
 bahai_date(
@@ -14,6 +16,16 @@ bahai_date(
 )
 
 as_bahai(date)
+
+astro_bahai_date(
+  major = integer(),
+  cycle = integer(),
+  year = integer(),
+  month = integer(),
+  day = integer()
+)
+
+as_astro_bahai(date)
 }
 \arguments{
 \item{major}{A numeric vector of major periods}
@@ -33,16 +45,32 @@ A bahai vector object
 }
 \description{
 The Bahá'í calendar is a solar calendar used in the Bahá'í faith comprising 18 months, with four or five
-intercalary days each year. The New Year is at the northern Spring equinox,
-corresponding to 21 March on the Gregorian calendar. Ayyám-i-Há is specified as month 20.
+intercalary days each year (Ayyám-i-Há, specified as month 20). There are two versions.
 }
+\details{
+\itemize{
+\item \code{bahai_date()} and \code{as_bahai()} use the arithmetic version, followed in Western
+countries before 2015, in which each year starts on 21 March on the Gregorian calendar.
+\item \code{astro_bahai_date()} and \code{as_astro_bahai()} use the astronomical version, followed
+by all Bahá'ís since 21 March 2015. Each year starts on the day (from sunset to
+sunset) containing the northern Spring equinox in Tehran.
+}
+}
+\section{Accuracy}{
+
+In 2026, the equinox was within a minute of sunset in Tehran. The official new year was
+21 March, but the calculation gives 20 March, so astronomical dates from
+1 March 2026 to 1 March 2027 are a day ahead of the official calendar.
+}
+
 \examples{
 tibble::tibble(
   gregorian = gregorian_date(2025, 2, 15) + 0:30,
-  bahai = as_bahai(gregorian)
+  bahai = as_bahai(gregorian),
+  astro_bahai = as_astro_bahai(gregorian)
 )
 bahai_date(1, 10, 11, 3, 5:7)
 }
 \seealso{
-\link{cal_bahai}, \link{bahai_new_year}
+\link{cal_bahai}, \link{cal_astro_bahai}, \link{bahai_new_year}
 }

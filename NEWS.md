@@ -8,6 +8,7 @@
 
 ## New features
 
+- New astronomical Bahá'í calendar, followed since 2015: `astro_bahai_date()`, `as_astro_bahai()` and `cal_astro_bahai`.
 - `hindu_lunar_date()` is now exported.
 - `day_of_year()` and `days_remaining()` now work for all calendars with years, except the Roman calendar.
 

@@ -71,6 +71,7 @@
     (persian persian-from-fixed fixed-from-persian)
     (apersian arithmetic-persian-from-fixed fixed-from-arithmetic-persian)
     (bahai bahai-from-fixed fixed-from-bahai)
+    (astro_bahai astro-bahai-from-fixed fixed-from-astro-bahai)
     (french french-from-fixed fixed-from-french)
     (afrench arithmetic-french-from-fixed fixed-from-arithmetic-french)
     (chinese chinese-from-fixed fixed-from-chinese)))

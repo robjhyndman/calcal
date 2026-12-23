@@ -8,6 +8,7 @@
 \alias{new_calendar}
 \alias{cal_babylonian}
 \alias{cal_bahai}
+\alias{cal_astro_bahai}
 \alias{cal_balinese}
 \alias{cal_chinese}
 \alias{cal_japanese}
@@ -53,6 +54,8 @@ new_calendar(
 cal_babylonian
 
 cal_bahai
+
+cal_astro_bahai
 
 cal_balinese
 
