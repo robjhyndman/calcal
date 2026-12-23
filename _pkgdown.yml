@@ -116,9 +116,11 @@ reference:
     contents:
       - islamic_date
       - oislamic_date
+      - alt_oislamic_date
       - saudi_date
       - as_islamic
       - as_oislamic
+      - as_alt_oislamic
       - as_saudi
   - title: ISO calendar
     contents:

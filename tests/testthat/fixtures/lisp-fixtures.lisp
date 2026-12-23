@@ -80,9 +80,13 @@
     (islamic islamic-from-fixed fixed-from-islamic)
     (oislamic observational-islamic-from-fixed
               fixed-from-observational-islamic)
+    (alt_oislamic alt-observational-islamic-from-fixed
+                  alt-fixed-from-observational-islamic)
     (saudi saudi-islamic-from-fixed fixed-from-saudi-islamic)
     (hebrew hebrew-from-fixed fixed-from-hebrew)
     (ohebrew observational-hebrew-from-fixed fixed-from-observational-hebrew)
+    (alt_ohebrew alt-observational-hebrew-from-fixed
+                 alt-fixed-from-observational-hebrew)
     (samaritan samaritan-from-fixed fixed-from-samaritan)
     (babylonian babylonian-from-fixed fixed-from-babylonian)
     (mayan mayan-long-count-from-fixed fixed-from-mayan-long-count)

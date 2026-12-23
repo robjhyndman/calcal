@@ -50,6 +50,8 @@ test_that("validation", {
   vslow <- paste0(
     "cal_",
     c(
+      "alt_ohebrew",
+      "alt_oislamic",
       "babylonian",
       "ohebrew",
       "oislamic",

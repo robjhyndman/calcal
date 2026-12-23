@@ -91,3 +91,26 @@ test_that("islamic validation", {
     expect_error(as_date(bad, cal), "does not exist")
   }
 })
+
+test_that("alternative observational months have at most 30 days", {
+  # Values from the Lisp code, for a month with 31 days
+  rd <- 658042:658045
+  expect_equal(
+    as_oislamic(rd),
+    oislamic_date(1217, c(4, 4, 5, 5), c(30, 31, 1, 2))
+  )
+  expect_equal(
+    as_alt_oislamic(rd),
+    alt_oislamic_date(1217, c(4, 5, 5, 5), c(30, 1, 2, 3))
+  )
+  expect_error(alt_oislamic_date(1217, 4, 31), "does not exist")
+  expect_equal(
+    as_ohebrew(rd),
+    ohebrew_date(5562, c(5, 5, 6, 6), c(30, 31, 1, 2))
+  )
+  expect_equal(
+    as_alt_ohebrew(rd),
+    alt_ohebrew_date(5562, c(5, 6, 6, 6), c(30, 1, 2, 3))
+  )
+  expect_error(alt_ohebrew_date(5562, 5, 31), "does not exist")
+})

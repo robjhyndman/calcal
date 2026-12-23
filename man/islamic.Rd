@@ -5,6 +5,8 @@
 \alias{as_islamic}
 \alias{oislamic_date}
 \alias{as_oislamic}
+\alias{alt_oislamic_date}
+\alias{as_alt_oislamic}
 \alias{saudi_date}
 \alias{as_saudi}
 \title{Islamic calendar dates}
@@ -16,6 +18,10 @@ as_islamic(date)
 oislamic_date(year = integer(), month = integer(), day = integer())
 
 as_oislamic(date)
+
+alt_oislamic_date(year = integer(), month = integer(), day = integer())
+
+as_alt_oislamic(date)
 
 saudi_date(year = integer(), month = integer(), day = integer())
 
@@ -40,10 +46,13 @@ for Islamic holidays, and in countries where the predominant
 religion is Islam.
 }
 \details{
-Three variations are implemented here. The standard Islamic calendar
+Four variations are implemented here. The standard Islamic calendar
 is available using \code{as_islamic} and \code{islamic_date}. The Saudi Islamic calendar
 uses \code{as_saudi} and \code{saudi_date}, while the traditional observational
 Islamic calendar is available using \code{as_oislamic} and \code{oislamic_date}.
+Months based on observation occasionally have 31 days. An alternative version,
+using \code{as_alt_oislamic} and \code{alt_oislamic_date}, limits months to 30 days by
+starting the next month early.
 }
 \examples{
 islamic_date(2025, 5, 1:30)

@@ -20,35 +20,77 @@ SAMARITAN_EPOCH <- -598573 # vec_data(julian_date(bce(1639), MARCH, 15))
 fixed_from_observational_islamic <- function(i_date) {
   # TYPE islamic-date -> fixed-date
   # Fixed date equivalent to Observational Islamic date.
-  # Middle of given month.
-  midmonth <- ISLAMIC_EPOCH +
-    floor(((i_date$year - 1) * 12 + i_date$month - 1 / 2) * MEAN_SYNODIC_MONTH)
+  fixed_from_month(oislamic_midmonth(i_date), i_date$day, ISLAMIC_LOCATION)
+}
 
-  # First day of month.
+# Middle of given month.
+oislamic_midmonth <- function(i_date) {
+  ISLAMIC_EPOCH +
+    floor(((i_date$year - 1) * 12 + i_date$month - 1 / 2) * MEAN_SYNODIC_MONTH)
+}
+
+# Fixed date of a day in the month starting with the first visible crescent at
+# or before midmonth. If capped, months are never longer than 30 days.
+fixed_from_month <- function(midmonth, day, location, capped = FALSE) {
   out <- rep(NA_integer_, length(midmonth))
   miss <- is.na(midmonth)
-  out[!miss] <- phasis_on_or_before(midmonth[!miss], ISLAMIC_LOCATION) +
-    i_date$day[!miss] -
-    1
+  out[!miss] <- phasis_on_or_before(midmonth[!miss], location) + day[!miss] - 1
+  if (capped) {
+    out[!miss] <- out[!miss] -
+      on_unique(midmonth[!miss], function(x) early_month_p(x, location))
+  }
   out
 }
 
-observational_islamic_from_fixed <- function(date) {
+# Find the month containing each date, returning the date of the first visible
+# crescent, the day of the month, and a date in the month.
+# If capped, months are never longer than 30 days. A 31st day becomes the first
+# day of the next month, which can force later months to start early as well.
+month_from_fixed <- function(date, location, capped = FALSE) {
+  ok <- which(!is.na(date))
+  crescent <- rep(NA_real_, length(date))
+  extra <- rep(0, length(date))
+  crescent[ok] <- phasis_on_or_before(date[ok], location)
+  if (capped) {
+    # Every date in a month gives the same result, apart from a 31st day
+    is_early <- function(x) early_month_p(x, location)
+    early <- ok[
+      date[ok] - crescent[ok] >= 30 | on_unique(crescent[ok], is_early)
+    ]
+    len <- on_unique(crescent[early], function(x) month_length(x, location))
+    long <- early[len > 29]
+    date[long] <- date[long] + 1
+    crescent[long] <- phasis_on_or_before(date[long], location)
+    extra[setdiff(early, long)] <- 1
+  }
+  list(date = date, crescent = crescent, day = date - crescent + 1 + extra)
+}
+
+observational_islamic_from_fixed <- function(date, capped = FALSE) {
   # TYPE fixed-date -> islamic-date
   # Observational Islamic date (year month day)
   # corresponding to fixed date.
-  date <- vec_data(date)
-  miss <- is.na(date)
-  # Most recent new moon.
-  crescent <- rep(NA_real_, length(date))
-  crescent[!miss] <- phasis_on_or_before(date[!miss], ISLAMIC_LOCATION)
+  month <- month_from_fixed(vec_data(date), ISLAMIC_LOCATION, capped)
+  elapsed_months <- round((month$crescent - ISLAMIC_EPOCH) / MEAN_SYNODIC_MONTH)
 
-  elapsed_months <- round((crescent - ISLAMIC_EPOCH) / MEAN_SYNODIC_MONTH)
-  year <- 1 + floor(elapsed_months / 12)
-  month <- 1 + (elapsed_months %% 12)
-  day <- 1 + (date - crescent)
+  list(
+    year = 1 + elapsed_months %/% 12,
+    month = 1 + elapsed_months %% 12,
+    day = month$day
+  )
+}
 
-  list(year = year, month = month, day = day)
+fixed_from_alt_observational_islamic <- function(i_date) {
+  fixed_from_month(
+    oislamic_midmonth(i_date),
+    i_date$day,
+    ISLAMIC_LOCATION,
+    capped = TRUE
+  )
+}
+
+alt_observational_islamic_from_fixed <- function(date) {
+  observational_islamic_from_fixed(date, capped = TRUE)
 }
 
 
@@ -94,6 +136,15 @@ validate_ohebrew <- function(date) {
   )
 }
 
+validate_alt_ohebrew <- function(date) {
+  validate_observational(
+    date,
+    13,
+    alt_observational_hebrew_from_fixed,
+    fixed_from_alt_observational_hebrew
+  )
+}
+
 validate_samaritan <- function(date) {
   validate_observational(
     date,
@@ -106,6 +157,20 @@ validate_samaritan <- function(date) {
 fixed_from_observational_hebrew <- function(h_date) {
   # TYPE hebrew-date -> fixed-date
   # Fixed date equivalent to Observational Hebrew date.
+  fixed_from_month(ohebrew_midmonth(h_date), h_date$day, HEBREW_LOCATION)
+}
+
+fixed_from_alt_observational_hebrew <- function(h_date) {
+  fixed_from_month(
+    ohebrew_midmonth(h_date),
+    h_date$day,
+    HEBREW_LOCATION,
+    capped = TRUE
+  )
+}
+
+# Middle of given month.
+ohebrew_midmonth <- function(h_date) {
   miss <- is.na(h_date$year) | is.na(h_date$month) | is.na(h_date$day)
   year1 <- h_date$year - (h_date$month >= TISHRI)
   start <- vec_data(hebrew_date(year1, NISAN, 1))
@@ -116,26 +181,20 @@ fixed_from_observational_hebrew <- function(h_date) {
     observational_hebrew_first_of_nisan
   )
 
-  # Middle of given month.
-  midmonth <- new_year + round(29.5 * (h_date$month - 1)) + 15
-
-  # First day of month.
-  out <- rep(NA_integer_, length(midmonth))
-  out[!miss] <- phasis_on_or_before(midmonth[!miss], HEBREW_LOCATION) +
-    h_date$day[!miss] -
-    1
-  out
+  new_year + round(29.5 * (h_date$month - 1)) + 15
 }
 
-observational_hebrew_from_fixed <- function(date) {
+alt_observational_hebrew_from_fixed <- function(date) {
+  observational_hebrew_from_fixed(date, capped = TRUE)
+}
+
+observational_hebrew_from_fixed <- function(date, capped = FALSE) {
   # TYPE fixed-date -> hebrew-date
   # Observational Hebrew date (year month day)
   # corresponding to fixed date.
-  date <- vec_data(date)
+  h_month <- month_from_fixed(vec_data(date), HEBREW_LOCATION, capped)
+  date <- h_month$date
   miss <- is.na(date)
-  # Most recent new moon.
-  crescent <- rep(NA_real_, length(date))
-  crescent[!miss] <- phasis_on_or_before(date[!miss], HEBREW_LOCATION)
 
   g_year <- gregorian_year_from_fixed(date)
   ny <- rep(NA_real_, length(g_year))
@@ -149,12 +208,11 @@ observational_hebrew_from_fixed <- function(date) {
     )
   }
 
-  month <- 1 + round((crescent - new_year) / 29.5)
+  month <- 1 + round((h_month$crescent - new_year) / 29.5)
   year <- hebrew_from_fixed(new_year)$year +
     (month >= TISHRI)
-  day <- date - crescent + 1
 
-  list(year = year, month = month, day = day)
+  list(year = year, month = month, day = h_month$day)
 }
 
 
@@ -211,6 +269,19 @@ cal_oislamic <- new_calendar(
 #' @rdname new_calendar
 #' @format NULL
 #' @export
+cal_alt_oislamic <- new_calendar(
+  "alt_oislamic",
+  "AOHij",
+  c("year", "month", "day"),
+  validate_alt_oislamic,
+  format_islamic,
+  alt_observational_islamic_from_fixed,
+  fixed_from_alt_observational_islamic
+)
+
+#' @rdname new_calendar
+#' @format NULL
+#' @export
 cal_saudi <- new_calendar(
   "saudi",
   "SHij",
@@ -232,6 +303,19 @@ cal_ohebrew <- new_calendar(
   format_hebrew,
   observational_hebrew_from_fixed,
   fixed_from_observational_hebrew
+)
+
+#' @rdname new_calendar
+#' @format NULL
+#' @export
+cal_alt_ohebrew <- new_calendar(
+  "alt_ohebrew",
+  "AOHeb",
+  c("year", "month", "day"),
+  validate_alt_ohebrew,
+  format_hebrew,
+  alt_observational_hebrew_from_fixed,
+  fixed_from_alt_observational_hebrew
 )
 
 #' @rdname new_calendar
@@ -265,6 +349,22 @@ as_oislamic <- function(date) {
 
 #' @rdname islamic
 #' @export
+alt_oislamic_date <- function(
+  year = integer(),
+  month = integer(),
+  day = integer()
+) {
+  new_date(year = year, month = month, day = day, calendar = cal_alt_oislamic)
+}
+
+#' @rdname islamic
+#' @export
+as_alt_oislamic <- function(date) {
+  as_date(date, calendar = cal_alt_oislamic)
+}
+
+#' @rdname islamic
+#' @export
 saudi_date <- function(year = integer(), month = integer(), day = integer()) {
   new_date(year = year, month = month, day = day, calendar = cal_saudi)
 }
@@ -285,6 +385,22 @@ ohebrew_date <- function(year = integer(), month = integer(), day = integer()) {
 #' @export
 as_ohebrew <- function(date) {
   as_date(date, calendar = cal_ohebrew)
+}
+
+#' @rdname hebrew
+#' @export
+alt_ohebrew_date <- function(
+  year = integer(),
+  month = integer(),
+  day = integer()
+) {
+  new_date(year = year, month = month, day = day, calendar = cal_alt_ohebrew)
+}
+
+#' @rdname hebrew
+#' @export
+as_alt_ohebrew <- function(date) {
+  as_date(date, calendar = cal_alt_ohebrew)
 }
 
 #' @rdname hebrew

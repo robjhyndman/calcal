@@ -145,7 +145,9 @@ cal_hebrew <- new_calendar(
 #'
 #' The observational Hebrew calendar ("ohebrew") is the classical calendar where the
 #' new month began with the reported observation of the crescent new moon. In this
-#' implementation, Haifa is taken as the point of observation.
+#' implementation, Haifa is taken as the point of observation. Months based on
+#' observation occasionally have 31 days. An alternative version ("alt_ohebrew") limits
+#' months to 30 days by starting the next month early.
 #'
 #' The Samaritan calendar is similar, but the moment of new moon marking the start of
 #' each new month is based on a traditional reckoning of the lunar cycle,

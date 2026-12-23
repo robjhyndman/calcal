@@ -31,8 +31,10 @@
 \alias{cal_iso}
 \alias{cal_julian}
 \alias{cal_oislamic}
+\alias{cal_alt_oislamic}
 \alias{cal_saudi}
 \alias{cal_ohebrew}
+\alias{cal_alt_ohebrew}
 \alias{cal_samaritan}
 \alias{cal_mayan}
 \alias{cal_mayan_haab}
@@ -110,9 +112,13 @@ cal_julian
 
 cal_oislamic
 
+cal_alt_oislamic
+
 cal_saudi
 
 cal_ohebrew
+
+cal_alt_ohebrew
 
 cal_samaritan
 

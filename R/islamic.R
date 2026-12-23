@@ -27,6 +27,15 @@ validate_oislamic <- function(date) {
   )
 }
 
+validate_alt_oislamic <- function(date) {
+  validate_observational(
+    date,
+    12,
+    alt_observational_islamic_from_fixed,
+    fixed_from_alt_observational_islamic
+  )
+}
+
 validate_saudi <- function(date) {
   validate_observational(
     date,
@@ -109,10 +118,13 @@ cal_islamic <- new_calendar(
 #' for Islamic holidays, and in countries where the predominant
 #' religion is Islam.
 #'
-#' Three variations are implemented here. The standard Islamic calendar
+#' Four variations are implemented here. The standard Islamic calendar
 #' is available using `as_islamic` and `islamic_date`. The Saudi Islamic calendar
 #' uses `as_saudi` and `saudi_date`, while the traditional observational
 #' Islamic calendar is available using `as_oislamic` and `oislamic_date`.
+#' Months based on observation occasionally have 31 days. An alternative version,
+#' using `as_alt_oislamic` and `alt_oislamic_date`, limits months to 30 days by
+#' starting the next month early.
 #'
 #' @examples
 #' islamic_date(2025, 5, 1:30)
