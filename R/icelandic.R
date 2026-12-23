@@ -27,7 +27,7 @@ icelandic_from_fixed <- function(date) {
   approx <- (date - ICELANDIC_EPOCH + 369) %/% (146097 / 400)
   year <- approx - (date < icelandic_summer(approx))
   season <- iWINTER - (date < icelandic_winter(year))
-  start <- rep(0, length(date[[1]]))
+  start <- rep(0, length(date))
   start[season == iSUMMER & !miss] <- icelandic_summer(year[
     season == iSUMMER & !miss
   ])

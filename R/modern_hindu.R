@@ -811,7 +811,6 @@ sacred_wednesdays_in_range <- function(range) {
   wed <- kday_on_or_after(WEDNESDAY, a)
   wed <- seq(wed, b, by = 7)
   day8 <- granularity(as_hindu_lunar(wed), "day") == 8
-  h_date <- hindu_lunar_from_fixed(wed)
   as_gregorian(wed[day8])
 }
 
