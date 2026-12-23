@@ -25,36 +25,37 @@ fixed_from_tibetan <- function(t_date) {
   floor(TIBETAN_ENOCH + mean + sun + moon)
 }
 
+# Allows days and months that do not exist
+tibetan_to_rd <- function(year, month, leap_month, day, leap_day) {
+  fixed_from_tibetan(list(
+    year = year,
+    month = month,
+    leap_month = leap_month,
+    day = day,
+    leap_day = leap_day
+  ))
+}
+
 tibetan_from_fixed <- function(date) {
   date <- vec_data(date)
   # Tibetan lunar date corresponding to fixed date
   cap_Y <- 365 + 4975 / 18382 # Average Tibetan year
   years <- ceiling((date - TIBETAN_ENOCH) / cap_Y)
-  # The searches use days and months that may not exist
-  to_rd <- function(year, month, leap_month, day, leap_day) {
-    fixed_from_tibetan(list(
-      year = year,
-      month = month,
-      leap_month = leap_month,
-      day = day,
-      leap_day = leap_day
-    ))
-  }
   # Search for year
   year0 <- final_value(years, function(y) {
-    date >= to_rd(y, 1, FALSE, 1, FALSE)
+    date >= tibetan_to_rd(y, 1, FALSE, 1, FALSE)
   })
   # Search for month
   month0 <- final_value(rep(1, length(date)), function(m) {
-    date >= to_rd(year0, m, FALSE, 1, FALSE)
+    date >= tibetan_to_rd(year0, m, FALSE, 1, FALSE)
   })
 
   # Estimated day
-  est <- date - to_rd(year0, month0, FALSE, 1, FALSE)
+  est <- date - tibetan_to_rd(year0, month0, FALSE, 1, FALSE)
 
   # Search for day
   day0 <- final_value(est - 2, function(d) {
-    date >= to_rd(year0, month0, FALSE, d, FALSE)
+    date >= tibetan_to_rd(year0, month0, FALSE, d, FALSE)
   })
 
   leap_month <- day0 > 30
@@ -65,7 +66,7 @@ tibetan_from_fixed <- function(date) {
   case1 <- day > day0 & month0 == 1
   case2 <- leap_month & month0 == 12
   year <- year0 - case1 + case2
-  leap_day <- (date == to_rd(year, month, leap_month, day, TRUE))
+  leap_day <- (date == tibetan_to_rd(year, month, leap_month, day, TRUE))
 
   list(
     year = year,
@@ -103,6 +104,13 @@ validate_tibetan <- function(date) {
   if (any(date$day < 1 | date$day > 30)) {
     stop("Day must be between 1 and 30")
   }
+  # Any day can be skipped
+  validate_exists(
+    date,
+    rep(TRUE, length(date$day)),
+    tibetan_from_fixed,
+    fixed_from_tibetan
+  )
 }
 
 #' @rdname new_calendar
@@ -236,27 +244,19 @@ tibetan_moon_equation <- function(alpha) {
 tibetan_leap_month_p <- function(t_year, t_month) {
   # True if t_month is leap in Tibetan year t_year
   t_month ==
-    granularity(
-      tibetan_date(t_year, t_month, TRUE, 2, FALSE),
-      "month"
-    )
+    tibetan_from_fixed(tibetan_to_rd(t_year, t_month, TRUE, 2, FALSE))$month
 }
 
 tibetan_leap_day_p <- function(t_year, t_month, t_day) {
   # True if t_day is leap in Tibetan month t_month and year t_year
-  (t_day ==
-    tibetan_date(t_year, t_month, FALSE, t_day, TRUE) |>
-      granularity("day")) |
+  leap_month <- tibetan_leap_month_p(t_year, t_month)
+  t_day ==
+    tibetan_from_fixed(tibetan_to_rd(t_year, t_month, FALSE, t_day, TRUE))$day |
     # Check also in leap month if there is one
-    (t_day ==
-      tibetan_date(
-        t_year,
-        t_month,
-        tibetan_leap_month_p(t_year, t_month),
-        t_day,
-        TRUE
-      ) |>
-        granularity("day"))
+    t_day ==
+      tibetan_from_fixed(
+        tibetan_to_rd(t_year, t_month, leap_month, t_day, TRUE)
+      )$day
 }
 
 #' Tibetan holidays
@@ -285,7 +285,8 @@ tibetan_new_year <- function(year) {
 #' @export
 losar <- function(t_year) {
   t_leap <- tibetan_leap_month_p(t_year, 1)
-  as_gregorian(tibetan_date(t_year, 1, t_leap, 1, FALSE))
+  # Day 1 may be skipped
+  as_gregorian(tibetan_to_rd(t_year, 1, t_leap, 1, FALSE))
 }
 
 
