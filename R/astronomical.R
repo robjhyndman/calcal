@@ -133,7 +133,7 @@ approx_moment_of_depression <- function(tee, loc, alpha, early) {
   value <- try_val
   gt1 <- abs(try_val) > 1 & !is.na(try_val)
   if (any(gt1)) {
-    value[gt1] <- sine_offset(alt[gt1], loc, alpha)
+    value[gt1] <- sine_offset(alt[gt1], loc[gt1], alpha[gt1])
   }
   value[value > 1] <- NA_real_
   offset <- mod3(arcsin_degrees(value) / 360, hr(-12), hr(12))
@@ -144,6 +144,10 @@ approx_moment_of_depression <- function(tee, loc, alpha, early) {
 }
 
 moment_of_depression <- function(approx, loc, alpha, early) {
+  lst <- vec_recycle_common(approx = approx, loc = loc, alpha = alpha)
+  approx <- lst$approx
+  loc <- lst$loc
+  alpha <- lst$alpha
   tee <- approx_moment_of_depression(approx, loc, alpha, early)
   iter <- abs(approx - tee) >= sec(30) & !is.na(tee)
   iter[is.na(alpha)] <- FALSE

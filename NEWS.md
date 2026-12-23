@@ -24,6 +24,7 @@
 * `new_moons()`, `unlucky_fridays()` and `sacred_wednesdays()` now only return dates in the requested years.
 * `week_of_year()` and `week_of_month()` now work for dates on any calendar, by converting them to Gregorian dates.
 * `as.Date()` now works for empty and missing dates, and for years before 0 or after 9999.
+* `sunrise()` and `sunset()` gave wrong times at high latitudes when several locations were used together.
 
 # calcal 1.0.4
 * Fixed test

@@ -96,3 +96,13 @@ test_that("ephemeris_correction has no jumps between 2050 and 2151", {
   tee <- vec_data(gregorian_date(2045:2155, 7, 1))
   expect_true(all(abs(diff(ephemeris_correction(tee))) * 86400 < 5))
 })
+
+test_that("sunrise with polar and other locations", {
+  date <- gregorian_date(2025, 6, 21)
+  loc <- location(c(-37.8, 69.6, 40.7), c(145, 18.9, -74), 10, c(10, 1, -5))
+  expect_equal(
+    as.numeric(sunrise(date, loc)),
+    vapply(1:3, \(i) as.numeric(sunrise(date, loc[i])), numeric(1))
+  )
+  expect_equal(is.na(sunrise(date, loc)), c(FALSE, TRUE, FALSE))
+})
