@@ -44,12 +44,12 @@ babylonian_from_fixed <- function(date) {
 }
 
 validate_babylonian <- function(date) {
-  if (any(date$month < 1 | date$month > 12)) {
-    stop("month must be between 1 and 12")
-  }
-  if (any(date$day < 1 | date$day > 30)) {
-    stop("day must be between 1 and 30")
-  }
+  validate_observational(
+    date,
+    12,
+    babylonian_from_fixed,
+    fixed_from_babylonian
+  )
 }
 
 format_babylonian <- function(x, ...) {

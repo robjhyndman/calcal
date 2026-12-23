@@ -247,3 +247,19 @@ test_that("observational Nisan matches Calendrica 4.0", {
     c(664835, 685655, 699533, 739341, 755051)
   )
 })
+
+test_that("observational dates are validated using their own months", {
+  # Valid dates that do not exist on the Hebrew calendar
+  expect_error(hebrew_date(5781, 6, 30))
+  expect_no_error(ohebrew_date(5781, 6, 30))
+  for (cal in list(cal_ohebrew, cal_samaritan, cal_babylonian)) {
+    rd <- 738500:739600
+    parts <- cal$from_rd(rd)
+    expect_equal(vec_data(as_date(parts, cal)), rd)
+    short <- which(parts$day == 29 & c(diff(parts$day) < 0, FALSE))[1]
+    bad <- lapply(parts, `[`, short)
+    bad$day <- 30
+    expect_error(as_date(bad, cal), "enough days")
+  }
+  expect_error(ohebrew_date(5785, 14, 1), "between 1 and 13")
+})

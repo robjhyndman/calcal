@@ -30,6 +30,7 @@
 * `hindu_lunar_date()` is now exported.
 * Impossible dates that were previously converted to a different date now give an error. This affects the ISO, Roman, Coptic, Ethiopic, Islamic, observational Islamic, Saudi, Persian, Bahá'í, French, Tibetan and Julian calendars.
 * Vectors of Roman dates can now include both leap days and other days.
+* `ohebrew_date()`, `samaritan_date()` and `babylonian_date()` no longer reject some valid dates.
 
 # calcal 1.0.4
 * Fixed test

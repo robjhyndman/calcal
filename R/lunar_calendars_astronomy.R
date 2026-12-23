@@ -85,6 +85,24 @@ saudi_islamic_from_fixed <- function(date) {
   list(year = year, month = month, day = day)
 }
 
+validate_ohebrew <- function(date) {
+  validate_observational(
+    date,
+    13,
+    observational_hebrew_from_fixed,
+    fixed_from_observational_hebrew
+  )
+}
+
+validate_samaritan <- function(date) {
+  validate_observational(
+    date,
+    13,
+    samaritan_from_fixed,
+    fixed_from_samaritan
+  )
+}
+
 fixed_from_observational_hebrew <- function(h_date) {
   # TYPE hebrew-date -> fixed-date
   # Fixed date equivalent to Observational Hebrew date.
@@ -210,7 +228,7 @@ cal_ohebrew <- new_calendar(
   "ohebrew",
   "OHeb",
   c("year", "month", "day"),
-  validate_hebrew,
+  validate_ohebrew,
   format_hebrew,
   observational_hebrew_from_fixed,
   fixed_from_observational_hebrew
@@ -223,7 +241,7 @@ cal_samaritan <- new_calendar(
   "samaritan",
   "Sam",
   c("year", "month", "day"),
-  validate_hebrew,
+  validate_samaritan,
   format_hebrew,
   samaritan_from_fixed,
   fixed_from_samaritan
