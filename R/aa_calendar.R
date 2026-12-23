@@ -101,7 +101,7 @@ as_date <- function(date, calendar) {
 
 #' @export
 as_date.numeric <- function(date, calendar) {
-  new_rdvec(trunc(date), calendar)
+  new_rdvec(floor(date), calendar)
 }
 
 #' @export
@@ -147,7 +147,7 @@ as_date.list <- function(date, calendar) {
 
 #' @export
 as_date.rdvec <- function(date, calendar) {
-  new_rdvec(trunc(vec_data(date)), calendar)
+  new_rdvec(floor(vec_data(date)), calendar)
 }
 
 #' @export
