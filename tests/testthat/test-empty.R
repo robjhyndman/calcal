@@ -28,3 +28,25 @@ test_that("empty dates", {
   expect_no_error(tibetan_date())
   expect_no_error(vietnamese_date())
 })
+
+test_that("missing and empty dates on all calendars", {
+  for (cal in as.list(.calendar_registry)) {
+    expect_no_warning(x <- as_date(c(NA_real_, NA_real_), cal))
+    expect_no_warning(parts <- as.list(x))
+    expect_named(parts, granularity_names(cal))
+    expect_true(all(is.na(unlist(parts))))
+    expect_match(format(x), "NA")
+    expect_true(all(is.na(as_date(parts, cal))))
+    expect_length(as.list(as_date(numeric(), cal))[[1]], 0)
+  }
+})
+
+test_that("missing dates are formatted with leap months and days", {
+  # Leap day, ordinary day and missing
+  x <- as_roman(c("2024-03-09", "2024-03-10", NA))
+  expect_match(format(x)[1], "*", fixed = TRUE)
+  expect_match(format(x)[3], "NA")
+  x <- as_chinese(c("2025-08-01", "2025-01-29", NA))
+  expect_match(format(x)[1], "*", fixed = TRUE)
+  expect_match(format(x)[3], "NA")
+})

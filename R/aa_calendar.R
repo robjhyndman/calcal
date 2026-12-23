@@ -136,6 +136,8 @@ as_date.list <- function(date, calendar) {
   # Convert to RD
   if (all(unlist(lapply(lst, length)) == 0L)) {
     rd <- integer()
+  } else if (length(lst_nomissing[[1]]) == 0L) {
+    rd <- rep(NA_real_, length(lst[[1]]))
   } else {
     rd <- calendar$to_rd(lst)
   }
@@ -159,7 +161,16 @@ as_date.default <- function(date, calendar) {
 }
 
 base_granularities <- function(date) {
-  get_calendar(date)$from_rd(vec_data(date))
+  calendar <- get_calendar(date)
+  if (all(is.na(date))) {
+    # Many conversions need at least one date
+    gran <- granularity_names(calendar)
+    out <- lapply(gran, function(x) {
+      rep(if (grepl("^leap", x)) NA else NA_integer_, length(date))
+    })
+    return(stats::setNames(out, gran))
+  }
+  calendar$from_rd(vec_data(date))
 }
 
 #' @export
@@ -209,23 +220,17 @@ format_date <- function(date, month_name = NULL) {
   }
   if ("leap_year" %in% names(parts)) {
     parts[["year"]] <- as.character(parts[["year"]])
-    parts[["year"]][parts[["leap_year"]]] <- paste0(
-      parts[["year"]][parts[["leap_year"]]],
-      "*"
-    )
+    leap <- which(as.logical(parts[["leap_year"]]))
+    parts[["year"]][leap] <- paste0(parts[["year"]][leap], "*")
   }
   if ("leap_month" %in% names(parts)) {
-    parts[["month"]][parts[["leap_month"]]] <- paste0(
-      parts[["month"]][parts[["leap_month"]]],
-      "*"
-    )
+    leap <- which(as.logical(parts[["leap_month"]]))
+    parts[["month"]][leap] <- paste0(parts[["month"]][leap], "*")
   }
   if ("leap_day" %in% names(parts)) {
     parts[["day"]] <- as.character(parts[["day"]])
-    parts[["day"]][parts[["leap_day"]]] <- paste0(
-      parts[["day"]][parts[["leap_day"]]],
-      "*"
-    )
+    leap <- which(as.logical(parts[["leap_day"]]))
+    parts[["day"]][leap] <- paste0(parts[["day"]][leap], "*")
   }
   # Drop leap year and leap Month
   parts <- parts[!(names(parts) %in% c("leap_year", "leap_month", "leap_day"))]

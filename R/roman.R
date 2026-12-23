@@ -45,7 +45,7 @@ format_roman <- function(x, ...) {
   output <- gsub("  ", " ", output)
   output <- gsub(" ", "_", output)
   out <- paste(lst$year, month.abb[lst$month], output, sep = "-")
-  leap_days <- lst$leap_day
+  leap_days <- which(lst$leap_day)
   out[leap_days] <- paste0(out[leap_days], "*")
   out
 }

@@ -26,6 +26,7 @@
 * `as.Date()` now works for empty and missing dates, and for years before 0 or after 9999.
 * `sunrise()` and `sunset()` gave wrong times at high latitudes when several locations were used together.
 * Times are no longer shown with 60 seconds, and `as_time_of_day()` no longer fails for some exact times.
+* Vectors containing only missing dates now work for all calendars.
 
 # calcal 1.0.4
 * Fixed test
