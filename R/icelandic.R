@@ -71,6 +71,13 @@ validate_icelandic <- function(date) {
   if (any(date$season == iWINTER & date$week > 26)) {
     stop("Winter weeks must be between 1 and 26")
   }
+  # Seasons have different lengths
+  validate_exists(
+    date,
+    date$week >= 25,
+    icelandic_from_fixed,
+    fixed_from_icelandic
+  )
 }
 
 #' @rdname new_calendar
