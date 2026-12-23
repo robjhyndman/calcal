@@ -20,7 +20,7 @@ test_that("hindu_lunar", {
   )
   expect_equal(
     as_hindu_lunar(0),
-    hindu_lunar_date(57, 10, FALSE, 19, FALSE)
+    hindu_lunar_date(57, 11, FALSE, 19, FALSE)
   )
   expect_equal(
     vec_data(gregorian_date(2025, 7, 15)),
@@ -129,4 +129,33 @@ test_that("old_hindu_lunar", {
 
 test_that("hindu_lunar_date is exported", {
   expect_true("hindu_lunar_date" %in% getNamespaceExports("calcal"))
+})
+
+test_that("hindu validation", {
+  rd <- 739000:740100
+  # Lunar days can be skipped
+  for (cal in list(cal_hindu_lunar, cal_old_hindu_lunar)) {
+    parts <- cal$from_rd(rd)
+    expect_equal(vec_data(as_date(parts, cal)), rd)
+    bad <- lapply(parts, `[`, which(diff(parts$day) == 2)[1])
+    bad$day <- bad$day + 1
+    expect_error(as_date(bad, cal), "does not exist")
+  }
+  # Solar months have different lengths
+  for (cal in list(cal_hindu_solar, cal_old_hindu_solar)) {
+    parts <- cal$from_rd(rd)
+    expect_equal(vec_data(as_date(parts, cal)), rd)
+    bad <- lapply(parts, `[`, which(diff(parts$day) == -29)[1])
+    bad$day <- 31
+    expect_error(as_date(bad, cal), "does not exist")
+  }
+  # Month 10 was skipped in year 57
+  expect_error(hindu_lunar_date(57, 10, FALSE, 19, FALSE), "does not exist")
+  # There was no leap month 1 in 2082
+  expect_error(hindu_lunar_date(2082, 1, TRUE, 5, FALSE), "does not exist")
+})
+
+test_that("full-moon scheme", {
+  rd <- 739000:740100
+  expect_equal(fixed_from_hindu_fullmoon(hindu_fullmoon_from_fixed(rd)), rd)
 })

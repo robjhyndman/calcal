@@ -142,21 +142,32 @@ fixed_from_hindu_solar <- function(s_date) {
 
 
 validate_hindu_solar <- function(date) {
+  validate_solar(date, hindu_solar_from_fixed, fixed_from_hindu_solar)
+}
+
+validate_hindu_lunar <- function(date) {
+  validate_lunar(date, hindu_lunar_from_fixed, fixed_from_hindu_lunar)
+}
+
+validate_solar <- function(date, from_rd, to_rd) {
   if (any(date$month < 1 | date$month > 12)) {
     stop("month must be between 1 and 12")
   }
   if (any(date$day < 1 | date$day > 32)) {
     stop("day must be between 1 and 32")
   }
+  validate_exists(date, date$day >= 29, from_rd, to_rd)
 }
 
-validate_hindu_lunar <- function(date) {
+validate_lunar <- function(date, from_rd, to_rd) {
   if (any(date$month < 1 | date$month > 12)) {
     stop("month must be between 1 and 12")
   }
   if (any(date$day < 1 | date$day > 30)) {
     stop("day must be between 1 and 30")
   }
+  # Any day can be skipped
+  validate_exists(date, rep(TRUE, length(date$day)), from_rd, to_rd)
 }
 
 format_hindu_lunar <- function(date) {
@@ -610,19 +621,22 @@ hindu_lunar_holiday <- function(l_month, l_day, g_year) {
 hindu_date_occur <- function(l_year, l_month, l_day) {
   # Make all the same length
   date <- vec_recycle_common(year = l_year, month = l_month, day = l_day)
-  lunar <- hindu_lunar_date(date$year, date$month, FALSE, date$day, FALSE)
-  try_date <- vec_data(lunar)
+  # The date may not exist
+  try_date <- fixed_from_hindu_lunar(c(
+    date,
+    list(leap_month = FALSE, leap_day = FALSE)
+  ))
 
   mid <- hindu_lunar_from_fixed(try_date - 5 * as.numeric(date$day > 15))
   expunged <- (date$month != mid$month)
   out <- try_date
   if (any(expunged)) {
-    l_date <- hindu_lunar_date(
-      mid$year[expunged],
-      mid$month[expunged],
-      mid$leap_month[expunged],
-      date$day[expunged],
-      FALSE
+    l_date <- list(
+      year = mid$year[expunged],
+      month = mid$month[expunged],
+      leap_month = mid$leap_month[expunged],
+      day = date$day[expunged],
+      leap_day = FALSE
     )
     # Find next occurrence
     d <- try_date[expunged]
@@ -658,7 +672,13 @@ hindu_fullmoon_from_fixed <- function(date) {
   if (any(day >= 16)) {
     m[day >= 16] <- hindu_lunar_from_fixed(date[day >= 16] + 20)$month
   }
-  hindu_lunar_date(year, m, leap_month, day, leap_day)
+  list(
+    year = year,
+    month = m,
+    leap_month = leap_month,
+    day = day,
+    leap_day = leap_day
+  )
 }
 
 hindu_expunged <- function(l_year, l_month) {
@@ -668,9 +688,13 @@ hindu_expunged <- function(l_year, l_month) {
   # is expunged.
   l_month !=
     hindu_lunar_from_fixed(
-      vec_data(
-        hindu_lunar_date(l_year, l_month, FALSE, 15, FALSE)
-      )
+      fixed_from_hindu_lunar(list(
+        year = l_year,
+        month = l_month,
+        leap_month = FALSE,
+        day = rep(15, length(l_year)),
+        leap_day = FALSE
+      ))
     )$month
 }
 
@@ -683,15 +707,8 @@ fixed_from_hindu_fullmoon <- function(l_date) {
   cond2 <- !cond1 & (hindu_expunged(l_date$year, amod(l_date$month - 1, 12)))
   m[cond2] <- amod(l_date$month[cond2] - 2, 12)
   m[!cond1 & !cond2] <- amod(l_date$month[!cond1 & !cond2] - 1, 12)
-  vec_data(
-    hindu_lunar_date(
-      l_date$year,
-      m,
-      l_date$leap_month,
-      l_date$day,
-      l_date$leap_day
-    )
-  )
+  l_date$month <- m
+  fixed_from_hindu_lunar(l_date)
 }
 
 

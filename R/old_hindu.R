@@ -63,6 +63,14 @@ fixed_from_old_hindu_lunar <- function(date) {
   return(ceiling(result))
 }
 
+validate_old_hindu_solar <- function(date) {
+  validate_solar(date, old_hindu_solar_from_fixed, fixed_from_old_hindu_solar)
+}
+
+validate_old_hindu_lunar <- function(date) {
+  validate_lunar(date, old_hindu_lunar_from_fixed, fixed_from_old_hindu_lunar)
+}
+
 #' @rdname new_calendar
 #' @format NULL
 #' @export
@@ -70,7 +78,7 @@ cal_old_hindu_solar <- new_calendar(
   "old_hindu_solar",
   "OHinS",
   c("year", "month", "day"),
-  validate_hindu_solar,
+  validate_old_hindu_solar,
   format_hindu_solar,
   old_hindu_solar_from_fixed,
   fixed_from_old_hindu_solar
@@ -83,7 +91,7 @@ cal_old_hindu_lunar <- new_calendar(
   "old_hindu_lunar",
   "OHinL",
   c("year", "month", "leap_month", "day"),
-  validate_hindu_lunar,
+  validate_old_hindu_lunar,
   format_hindu_lunar,
   old_hindu_lunar_from_fixed,
   fixed_from_old_hindu_lunar
