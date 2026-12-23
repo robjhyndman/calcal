@@ -127,9 +127,8 @@ tradition_colours <- c(
 
 docs_url <- "https://pkg.robjhyndman.com/calcal/"
 
-# Links open in a new tab, so the app does not need to restart on return
 docs_link <- function(text, path = "") {
-  a(text, href = paste0(docs_url, path), target = "_blank", rel = "noopener")
+  a(text, href = paste0(docs_url, path))
 }
 
 # pkgdown redirects as_*.html to the help page for each calendar
@@ -177,7 +176,7 @@ ui <- page_navbar(
       dateInput("date", "Gregorian date"),
       p(
         "Choose a date to see it in every calendar supported by calcal.",
-        "Calendar names link to their documentation, which opens in a new tab."
+        "Calendar names link to their documentation."
       )
     ),
     layout_column_wrap(
@@ -211,11 +210,7 @@ ui <- page_navbar(
     )
   ),
   nav_spacer(),
-  nav_item(docs_link(tagList(
-    "Documentation",
-    span("↗", `aria-hidden` = "true"),
-    span("(opens in a new tab)", class = "visually-hidden")
-  )))
+  nav_item(docs_link("Documentation"))
 )
 
 server <- function(input, output, session) {
