@@ -128,7 +128,7 @@ time_from_moment <- function(tee) {
 }
 
 from_radix <- function(a, b) {
-  mult <- rev(cumprod(c(1, b)))
+  mult <- rev(cumprod(c(1, rev(b))))
   if (!is.matrix(a)) {
     a <- matrix(a, nrow = 1)
   }
@@ -140,7 +140,7 @@ to_radix <- function(x, b, c = NULL) {
     if (is.null(b)) {
       return(x)
     } else {
-      place_values <- rev(cumprod(c(1, b)))
+      place_values <- rev(cumprod(c(1, rev(b))))
       digits <- matrix(0, nrow = length(x), ncol = length(place_values))
       remainder <- x
       for (i in seq_along(place_values)) {
@@ -155,8 +155,8 @@ to_radix <- function(x, b, c = NULL) {
 }
 
 clock_from_moment <- function(tee) {
-  result <- to_radix(tee, NULL, c(24, 60, 60))
-  return(result[-1]) # Skip the first element
+  # Hours, minutes and seconds in columns, omitting the day
+  to_radix(tee, NULL, c(24, 60, 60))[, -1]
 }
 
 # Basic interval functions
