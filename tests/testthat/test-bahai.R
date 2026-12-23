@@ -28,3 +28,13 @@ test_that("bahai_new_year", {
     gregorian_date(2023:2027, c(10, 11, 10, 11, 10), c(16, 2, 22, 10, 30))
   )
 })
+
+test_that("bahai validation", {
+  # Years starting in March 2023 and March 2024
+  expect_equal(bahai_date(1, 10, 9, 20, 5) + 1, bahai_date(1, 10, 9, 19, 1))
+  expect_equal(bahai_date(1, 10, 10, 20, 4) + 1, bahai_date(1, 10, 10, 19, 1))
+  expect_error(bahai_date(1, 10, 9, 20, 6), "Ayyam-i-Ha")
+  expect_error(bahai_date(1, 10, 10, 20, 5), "Ayyam-i-Ha")
+  expect_error(bahai_date(1, 20, 10, 1, 1), "Cycle")
+  expect_error(bahai_date(1, 10, 10, 21, 1), "between 1 and 20")
+})

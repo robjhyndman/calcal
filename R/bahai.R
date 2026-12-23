@@ -7,17 +7,32 @@ AYYAM_I_HA <- 20 # Signifies intercalary period of 4 or 5 days
 
 validate_bahai <- function(date) {
   if (any(date$cycle < 1 | date$cycle > 19)) {
-    stop("Year must be between 1 and 19")
+    stop("Cycle must be between 1 and 19")
   }
   if (any(date$year < 1 | date$year > 19)) {
     stop("Year must be between 1 and 19")
   }
   if (any(date$month < 1 | date$month > 20)) {
-    stop("Month must be between 0 and 20")
+    stop("Month must be between 1 and 20")
   }
   if (any(date$day < 1 | date$day > 19)) {
     stop("Day must be between 1 and 19")
   }
+  # Ayyam-i-Ha is at the end of February in the following Gregorian year
+  long <- gregorian_leap_year(bahai_gregorian_year(date) + 1)
+  if (any(date$month == AYYAM_I_HA & date$day > 4 + long)) {
+    stop("Ayyam-i-Ha can only have 4 days, or 5 days in leap years")
+  }
+}
+
+# Gregorian year in which Baha'i year starts
+bahai_gregorian_year <- function(date) {
+  361 *
+    (date$major - 1) +
+    19 * (date$cycle - 1) +
+    date$year -
+    1 +
+    gregorian_year_from_fixed(BAHAI_EPOCH)
 }
 
 format_bahai <- function(x, ...) {
@@ -49,12 +64,7 @@ format_bahai <- function(x, ...) {
 }
 
 fixed_from_bahai <- function(date) {
-  g_year <- 361 *
-    (date$major - 1) +
-    19 * (date$cycle - 1) +
-    date$year -
-    1 +
-    gregorian_year_from_fixed(BAHAI_EPOCH)
+  g_year <- bahai_gregorian_year(date)
 
   # Start of year
   out <- as.numeric(gregorian_date(g_year, MARCH, 20))
