@@ -45,21 +45,25 @@ validate_time <- function(args) {
     stop("hour must be between 0 and 23")
   }
   if (any(minute < 0 | minute > 59, na.rm = TRUE)) {
-    stop("minute must be between 0 and 23")
+    stop("minute must be between 0 and 59")
   }
   if (any(second < 0 | second >= 60, na.rm = TRUE)) {
-    stop("second must be between 0 and 23")
+    stop("second must be at least 0 and less than 60")
   }
 }
 
 #' @export
 format.time_of_day <- function(x, ...) {
-  sprintf(
-    "%.2d:%.2d:%.2f",
-    field(x, "hour"),
-    field(x, "minute"),
-    field(x, "second")
+  # Round total seconds so that 59.999 seconds is not shown as 60.00
+  second <- pmin(round(3600 * vec_cast(x, double()), 2), 86399.99)
+  out <- sprintf(
+    "%.2d:%.2d:%05.2f",
+    second %/% 3600,
+    (second %/% 60) %% 60,
+    second %% 60
   )
+  out[is.na(second)] <- "NA:NA:NA"
+  out
 }
 
 #' Convert to time of day
@@ -85,11 +89,9 @@ as_time_of_day.default <- function(x, ...) {
 # Convert final partial day to hours, minutes, seconds
 #' @export
 as_time_of_day.numeric <- function(x, ...) {
-  x <- 24 * (x %% 1)
-  h <- trunc(x)
-  m <- trunc((x - h) * 60)
-  s <- (x - h - m / 60) * 3600
-  time_of_day(h, m, s)
+  # RD moments are only accurate to about 1e-5 seconds
+  s <- round((x %% 1) * 86400, 5) %% 86400
+  time_of_day(s %/% 3600, (s %/% 60) %% 60, s %% 60)
 }
 
 #' @export
