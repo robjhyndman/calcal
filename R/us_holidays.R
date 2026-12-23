@@ -47,14 +47,14 @@ us_election_day <- function(year) {
 #' @rdname us_holidays
 #' @export
 us_daylight_saving_start <- function(year) {
-  # Fixed date of the start of United States daylight saving time in Gregorian year--the first Sunday in April
+  # Fixed date of the start of United States daylight saving time in Gregorian year--the second Sunday in March
   as_gregorian(nth_kday(2, SUNDAY, gregorian_date(year, MARCH, 1)))
 }
 
 #' @rdname us_holidays
 #' @export
 us_daylight_saving_end <- function(year) {
-  # Fixed date of the end of United States daylight saving time in Gregorian year--the last Sunday in October
+  # Fixed date of the end of United States daylight saving time in Gregorian year--the first Sunday in November
   as_gregorian(first_kday(SUNDAY, gregorian_date(year, NOVEMBER, 1)))
 }
 

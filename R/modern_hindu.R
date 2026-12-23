@@ -245,7 +245,7 @@ cal_hindu_solar <- new_calendar(
 #' @param year A numeric vector of years
 #' @param month A numeric vector of months
 #' @param day A numeric vector of days
-#' @param leap_month A logical vector indicating if year is a leap year
+#' @param leap_month A logical vector indicating if month is a leap month
 #' @param leap_day A logical vector indicating if day is a leap day
 #' @param date A date vector on some calendar
 #' @return A vector object of Hindu dates.

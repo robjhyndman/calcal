@@ -39,7 +39,7 @@ as_old_hindu_lunar(date)
 
 \item{day}{A numeric vector of days}
 
-\item{leap_month}{A logical vector indicating if year is a leap year}
+\item{leap_month}{A logical vector indicating if month is a leap month}
 
 \item{leap_day}{A logical vector indicating if day is a leap day}
 

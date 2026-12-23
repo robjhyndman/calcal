@@ -22,8 +22,9 @@ A date vector of class "rdvec" with the specified calendar.
 \description{
 New dates can be calculated using \code{new_date()} for any calendar. Dates can be
 converted from one calendar to another using \code{as_date()}. \code{as_date()} also works
-with the native R \code{Date} class and several other classes. When applied to
-integers, the conversion is from the RD day number (with day 1 being
+with the native R \code{Date} class, character strings that can be converted by
+\code{\link[=as.Date]{as.Date()}}, and lists of granularities. When applied to
+numbers, the conversion is from the RD day number (with day 1 being
 01-01-01 on the Gregorian calendar).
 }
 \examples{
