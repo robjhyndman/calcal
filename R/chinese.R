@@ -141,6 +141,8 @@ korean_from_fixed <- function(date) {
 }
 
 fixed_from_korean <- function(date) {
+  # The whole year is included in the (fractional) cycle, as
+  # fixed_from_asian() only uses 60 * cycle + year
   date$cycle <- (date$year + 364) / 60
   date$year <- 0
   fixed_from_asian(date, korean_location)
