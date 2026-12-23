@@ -115,3 +115,9 @@ test_that("korean dates before 1908 match Calendrica 4.0", {
   # Time zone was not used
   expect_equal(zone(korean_location(696607:696608)), c(3809 / 450, 8.5))
 })
+
+test_that("korean years before 0", {
+  rd <- c(-946000, -900000, -854973)
+  expect_equal(cal_korean$from_rd(rd)$year, c(-257, -131, -7))
+  expect_equal(cal_korean$to_rd(cal_korean$from_rd(rd)), rd)
+})

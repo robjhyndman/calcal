@@ -31,6 +31,7 @@
 * Impossible dates that were previously converted to a different date now give an error. This affects the ISO, Roman, Coptic, Ethiopic, Islamic, observational Islamic, Saudi, Persian, Bahá'í, French, Tibetan and Julian calendars.
 * Vectors of Roman dates can now include both leap days and other days.
 * `ohebrew_date()`, `samaritan_date()` and `babylonian_date()` no longer reject some valid dates.
+* Korean dates in years before 0 were converted to the wrong day.
 
 # calcal 1.0.4
 * Fixed test

@@ -135,7 +135,7 @@ korean_from_fixed <- function(date) {
 
 fixed_from_korean <- function(date) {
   date$cycle <- (date$year + 364) / 60
-  date$year <- (date$year) %/% (60 * date$cycle)
+  date$year <- 0
   fixed_from_asian(date, korean_location)
 }
 
