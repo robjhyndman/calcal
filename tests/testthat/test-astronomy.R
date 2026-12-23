@@ -125,3 +125,16 @@ test_that("sunset after midnight", {
     tolerance = 1e-6
   )
 })
+
+test_that("solar altitude and arc of vision", {
+  # Values from the Lisp code
+  tee <- c(738000, 739250.25)
+  expect_equal(
+    solar_altitude(tee, UJJAIN),
+    c(-6.401389048343162, 41.5125389399841)
+  )
+  expect_equal(
+    arc_of_vision(tee, BABYLON),
+    c(77.0037831084754, 0.5487005074937201)
+  )
+})

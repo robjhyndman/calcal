@@ -467,7 +467,7 @@ solar_altitude <- function(tee, location) {
   # Sidereal time.
   theta0 <- sidereal_from_moment(tee)
   # Local hour angle.
-  cap_H <- (theta0 - psi - alpha) %% 360
+  cap_H <- (theta0 + psi - alpha) %% 360
 
   altitude <- arcsin_degrees(
     sin_degrees(phi) *
