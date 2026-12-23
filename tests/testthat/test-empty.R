@@ -27,6 +27,8 @@ test_that("empty dates", {
   expect_no_error(saudi_date())
   expect_no_error(tibetan_date())
   expect_no_error(vietnamese_date())
+  # Omitted arguments are an error, not an empty date
+  expect_error(gregorian_date(2025, 1))
 })
 
 test_that("missing and empty dates on all calendars", {
