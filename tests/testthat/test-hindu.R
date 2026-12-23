@@ -189,3 +189,26 @@ test_that("Hindu events close to sunrise", {
   )
   expect_equal(rama(1848), gregorian_date(1848, 4, 11))
 })
+
+test_that("old Hindu solar months starting at sunrise", {
+  # Values from the Lisp code
+  expect_equal(
+    as_old_hindu_solar(c(
+      "2227-04-19",
+      "2227-04-20",
+      "2227-05-20",
+      "2227-05-21"
+    )),
+    old_hindu_solar_date(
+      c(5327, 5328, 5328, 5328),
+      c(12, 1, 1, 2),
+      c(30, 1, 31, 1)
+    )
+  )
+  expect_no_error(old_hindu_solar_date(144, 1, 1:31))
+  rd <- HINDU_EPOCH + 365 * 144 + 0:100
+  expect_equal(
+    fixed_from_old_hindu_solar(old_hindu_solar_from_fixed(rd)),
+    rd
+  )
+})

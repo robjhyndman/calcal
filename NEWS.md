@@ -19,6 +19,7 @@
 - `shiva()` and `rama()` are no longer a day late in many years (@mitchelloharawild, #31).
 - `diwali()` is no longer a day late in some years, due to a fix in converting Hindu lunar dates.
 - Hindu lunar and solar dates are now correct when an event is within seconds of sunrise (about one date in 7,500).
+- Old Hindu solar dates are no longer a day out for one month every 576 years.
 - Holidays falling on 31 December are no longer omitted (e.g., `ramadan(1997)`).
 - US holidays and `epiphany()` now return a date for every year given, not just the first.
 - `astronomical_easter()` now returns a date for every year given, not just the first (@mitchelloharawild, #32).

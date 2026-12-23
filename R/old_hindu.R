@@ -9,10 +9,11 @@ ARYA_LUNAR_DAY <- ARYA_LUNAR_MONTH / 30
 ARYA_JOVIAN_PERIOD <- 1577917500 / 364224
 
 old_hindu_solar_from_fixed <- function(date) {
-  sun <- hindu_day_count(vec_data(date)) + hr(6)
-  year <- sun %/% ARYA_SOLAR_YEAR
-  month <- 1 + (sun %/% ARYA_SOLAR_MONTH) %% 12
-  day <- 1 + floor(sun %% ARYA_SOLAR_MONTH)
+  # A solar month is 210389 / 6912 days, so count in units of 1 / 6912 day
+  sun <- 6912 * hindu_day_count(vec_data(date)) + 1728
+  year <- sun %/% (12 * 210389)
+  month <- 1 + (sun %/% 210389) %% 12
+  day <- 1 + (sun %% 210389) %/% 6912
 
   list(year = year, month = month, day = day)
 }
