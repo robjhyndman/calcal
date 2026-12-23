@@ -276,3 +276,12 @@ test_that("molad", {
     )
   )
 })
+
+test_that("hebrew_birthday", {
+  # Values from the Lisp code. The second birthdate is in the last month
+  birthday <- function(rd) {
+    vec_data(hebrew_birthday(as_gregorian(rd), c(5790, 5795)))
+  }
+  expect_equal(birthday(738000), c(741308, 743140))
+  expect_equal(birthday(738200), c(741124, 742956))
+})

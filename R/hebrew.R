@@ -328,14 +328,14 @@ tishah_be_av <- function(year) {
 # Hebrew birthdays
 #
 # @rdname hebrew_birthday
-# @param birthdate A gregorian date
+# @param birthdate A date on any calendar
 # @param h_year A numeric vector of Hebrew years
 # @export
 hebrew_birthday <- function(birthdate, h_year) {
   if (length(birthdate) > 1) {
     stop("birthdate must be a single date")
   } else {
-    birthdate <- as_gregorian(birthdate)
+    birthdate <- as_hebrew(birthdate)
   }
 
   lst <- base_granularities(birthdate)
